@@ -42,7 +42,7 @@ ClaimTombstone (standalone)     Achievement 1-* UserAchievement
 |---|---|---|---|
 | I1 | A balance is never negative | `planLedger` returns `INSUFFICIENT_RESOURCES` | `CHECK (amount >= 0)`; guarded `UPDATE ... WHERE amount + :delta >= 0` |
 | I2 | A balance never overflows `integer` | `planLedger` returns `BALANCE_OVERFLOW` | `CHECK (amount <= 2000000000)` |
-| I3 | Balance equals the sum of its ledger lines | Same transaction writes both | View `devtown_ledger_drift` must be empty (test + nightly check) |
+| I3 | Balance equals the sum of its ledger lines | Same transaction writes both | View `commitopia_ledger_drift` must be empty (test + nightly check) |
 | I4 | The ledger is append-only | No update path in code | Trigger blocks `UPDATE`; `DELETE` only inside account deletion |
 | I5 | A command applies at most once | `CommandRecord` lookup | `PRIMARY KEY (cityId, idempotencyKey)`; `UNIQUE (cityId, LedgerEntry.idempotencyKey)` |
 | I6 | Two buildings never overlap | Placement rule | `BuildingCell PRIMARY KEY (cityId, x, y)` |

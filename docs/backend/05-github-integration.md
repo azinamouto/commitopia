@@ -65,7 +65,7 @@ Browser                    Commitopia API                          GitHub
   |                         |<-- access_token, refresh_token, expires_in, scope
   |                         | GraphQL viewer { databaseId login name avatarUrl }
   |                         | transaction: upsert User + GitHubAccount(enc tokens), create city if new
-  |                         | new session id; Set-Cookie __Host-dt_session
+  |                         | new session id; Set-Cookie __Host-commitopia_session
   |<-- 302 returnTo --------|
 ```
 

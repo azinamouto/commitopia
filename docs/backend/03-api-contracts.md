@@ -7,7 +7,7 @@ This extends `docs/API_CONTRACT.md`. The ten routes there are kept at the same p
 ## Conventions
 
 - Base path `/api/v1`. JSON only (`application/json; charset=utf-8`). Timestamps ISO 8601 UTC. Numbers are integers.
-- Auth: cookie `__Host-dt_session` (HttpOnly, Secure, SameSite=Lax, Path=/). No bearer tokens in v1.
+- Auth: cookie `__Host-commitopia_session` (HttpOnly, Secure, SameSite=Lax, Path=/). No bearer tokens in v1.
 - CSRF: every non-GET request needs header `X-CSRF-Token` (value from `GET /auth/session`) and an `Origin` equal to `PUBLIC_ORIGIN`. Else `403 CSRF_REJECTED`.
 - Commands (marked **cmd**) also need header `Idempotency-Key: <uuid v4>` and body field `expectedRevision`.
 - Errors: `{ "error": { "code", "message", "requestId", "details?", "currentRevision?", "retryAfterSeconds?" } }`. Codes and statuses are in `errors.ts`. Clients branch on `code`.

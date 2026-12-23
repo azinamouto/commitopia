@@ -58,10 +58,13 @@ export async function createTestDatabase(): Promise<TestDatabase> {
   if (!ADMIN_URL) throw new Error('DATABASE_URL is not set');
   const name = `cm_test_${randomBytes(6).toString('hex')}`;
   await withClient(ADMIN_URL, async (c) => {
+    // Test files run in parallel processes; role DDL is cluster-wide and must not interleave.
+    await c.query('SELECT pg_advisory_lock(424242)');
     await c.query(readFileSync(ROLES_SQL, 'utf8').split('REVOKE ALL ON SCHEMA')[0]!); // role creation only; grants run after migration
     await c.query(`ALTER ROLE commitopia_migrate PASSWORD '${ROLE_PASSWORD}' CREATEDB`);
     await c.query(`ALTER ROLE commitopia_app PASSWORD '${ROLE_PASSWORD}'`);
     await c.query(`CREATE DATABASE ${name} OWNER commitopia_migrate`);
+    await c.query('SELECT pg_advisory_unlock(424242)');
   });
   const adminDbUrl = withCredentials(ADMIN_URL, null, null, name);
   const migrateUrl = withCredentials(ADMIN_URL, 'commitopia_migrate', ROLE_PASSWORD, name);

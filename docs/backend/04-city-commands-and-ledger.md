@@ -113,7 +113,7 @@ Lock order rule: **always `City` row first, then child rows.** Sprint 6 team cit
 - Only `LedgerService` writes `ResourceBalance`, `LedgerEntry`, `LedgerLine`. Its API takes a typed intent (`spend`, `grant`, `refund`) plus an idempotency key and returns the lines or a typed failure. Grants are not exposed to controllers; only `contributions`, level rewards and city creation call `grant`.
 - `idempotencyKey` formats: `cmd:<uuid>`, `claim:<eventId>:<consumedQuantity>`, `level:<cityId>:<level>`, `starter:<cityId>`.
 - Integer arithmetic only. `MAX_BALANCE = 2,000,000,000`. A grant that would exceed it is **rejected as `BALANCE_OVERFLOW` and logged**; it is not clamped, because silent clamping hides a bug. At the current economy (daily caps) reaching it would take longer than the project's life; the check exists for corruption.
-- Reconciliation: the view `devtown_ledger_drift` returns rows where balance differs from the line sum. It must be empty after every integration test and in a nightly check that alerts on any row.
+- Reconciliation: the view `commitopia_ledger_drift` returns rows where balance differs from the line sum. It must be empty after every integration test and in a nightly check that alerts on any row.
 - Reading the ledger never locks the city.
 
 ## Not proposed

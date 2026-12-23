@@ -27,7 +27,7 @@ The existing `prisma/schema.prisma` was never migrated (it is labeled "not execu
 
 ```
 release:  1. take a backup (managed snapshot)
-          2. run migrate deploy as devtown_migrate
+          2. run migrate deploy as commitopia_migrate
           3. run idempotent seeds (catalog, achievements)
           4. start the new app version (readiness checks migrations and catalog)
 rollback: roll the app back if the migration was additive (old code ignores new columns);

@@ -41,7 +41,7 @@ Format: `AC-<ticket>.<n>` is a testable statement. Test layer from 07 in bracket
 - AC-402.3 Every invariant I1 to I12 in 02 has a constraint or index and a failing-insert test. [L2]
 - AC-402.4 Seeded `BuildingDefinition` rows equal `BUILDING_DEFINITIONS` (compared field by field). [L3]
 - AC-402.5 An upgrade test applies migration N-1 with seeded data, then N, and passes the drift view. (From the second migration onward.) [L9]
-- AC-402.6 Runtime role `devtown_app` cannot `CREATE`, `DROP`, `TRUNCATE`. [L2]
+- AC-402.6 Runtime role `commitopia_app` cannot `CREATE`, `DROP`, `TRUNCATE`. [L2]
 
 ### DT-403 Sessions and authorization
 
@@ -64,7 +64,7 @@ Format: `AC-<ticket>.<n>` is a testable statement. Test layer from 07 in bracket
 
 ### DT-405 Atomic resource ledger
 
-- AC-405.1 After every L3/L4 test, `devtown_ledger_drift` is empty. [L3, L4]
+- AC-405.1 After every L3/L4 test, `commitopia_ledger_drift` is empty. [L3, L4]
 - AC-405.2 Retrying any command with the same key never adds a second ledger entry. [L4]
 - AC-405.3 A simulated crash between ledger insert and commit leaves no balance, building or ledger change. [L4]
 - AC-405.4 No controller can reach a grant: an architecture test fails if anything but `contributions`, level reward code, or city creation calls `LedgerService.grant`. [L1]
@@ -82,7 +82,7 @@ Format: `AC-<ticket>.<n>` is a testable statement. Test layer from 07 in bracket
 ### DT-407 Security, reliability, operations baseline
 
 - AC-407.1 Rate limits in 03 return 429 with `Retry-After`. [L5]
-- AC-407.2 `devtown_app` / `devtown_migrate` separation verified; secrets scan passes in CI (SEC-14, SEC-16). [CI]
+- AC-407.2 `commitopia_app` / `commitopia_migrate` separation verified; secrets scan passes in CI (SEC-14, SEC-16). [CI]
 - AC-407.3 A backup restore drill is performed and recorded, and the restored database passes the drift view. [manual, recorded]
 - AC-407.4 Threat table in 06 reviewed; each row has a passing test or a documented accepted risk. [review]
 - AC-407.5 `EXPLAIN` reviewed for command, snapshot and sync-apply queries; no sequential scan on tables over 10,000 rows in test data. [L3]
@@ -178,7 +178,7 @@ Each row needs: DTO, guard set, error codes, integration test, authz test, rate 
 | Refactors in `src/game-rules` (id injection already exists; extract per-unit reward function; calendar rule change) | DT-404, 504 | Rule engine owner | The calendar change needs D-5 |
 | Client: `ServerCityRepository`, command queue, conflict UI, sign-in UI, sync UI | DT-406, 506 | Frontend owner | Parallel stream |
 | Root manifest/CI changes (add `server` check, Postgres service) | Sprint 4 | Repo owner | Not done here by instruction |
-| NestJS and related packages (`@nestjs/common`, `core`, `platform-express`, `config`, `throttler`, `schedule`, `prisma`, `@prisma/client`, `class-validator`, `class-transformer`, `helmet`, `nestjs-pino`; optional `@nestjs/swagger`; test: `supertest`) | DT-401 | Whoever implements | Dependencies live in `server/package.json`, not the root |
+| NestJS and related packages (`@nestjs/common`, `core`, `platform-express`, `config`, `throttler`, `schedule`, `prisma`, `@prisma/client`, `class-validator`, `class-transformer`, `helmet`, `nestjs-pino`; optional `@nestjs/swagger`; test: `supertest`) | DT-401 | Whoever implements | Dependencies live in `apps/api/package.json`, not the root |
 
 No Redis, queue broker, search engine, or separate worker service is proposed.
 

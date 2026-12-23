@@ -17,7 +17,7 @@ Trust boundaries: browser to API (untrusted input), API to GitHub (untrusted res
 
 ## 2. Authentication and sessions
 
-- Session cookie `__Host-dt_session`: `HttpOnly; Secure; SameSite=Lax; Path=/`; no `Domain`. Value is 32 random bytes (base64url). DB stores SHA-256 only, so a database read cannot be replayed as a cookie.
+- Session cookie `__Host-commitopia_session`: `HttpOnly; Secure; SameSite=Lax; Path=/`; no `Domain`. Value is 32 random bytes (base64url). DB stores SHA-256 only, so a database read cannot be replayed as a cookie.
 - Idle timeout 7 days, absolute lifetime 30 days. Each request updates `lastSeenAt` at most once a minute. Logout and account unlink revoke; credential reauth rotates the id.
 - CSRF: SameSite=Lax plus `Origin` check against `PUBLIC_ORIGIN` plus `X-CSRF-Token` (HMAC of the session id with `Session.csrfSecret`) on all non-GET requests. State-changing GETs do not exist (the OAuth callback changes state but is protected by the single-use `state` bound to a flow cookie).
 - OAuth: `state` and PKCE as in 05. Fixed `redirect_uri`. `returnTo` allow-list: relative path only.
@@ -66,7 +66,7 @@ Before sign-in the UI shows the permission summary (`GitHubPermissionSummary`): 
 - Secrets only from environment or the host's secret store. `.env.example` has names, no values. A CI check fails on committed strings matching `ghp_`, `gho_`, `ghu_`, `ghr_`, `github_pat_`, and PEM headers.
 - Token encryption: AES-256-GCM, random 96-bit IV per value, key version prefix, authenticated; keys are 32 random bytes. Key rotation procedure in 07. Decryption failures are errors, never silently ignored.
 - Logging: a redaction list (`authorization`, `cookie`, `set-cookie`, `access_token`, `refresh_token`, `client_secret`, `code`, `code_verifier`, `state`). A test logs a request containing each and asserts the output contains none.
-- Database roles: `devtown_migrate` (DDL, used only by the migrate step) and `devtown_app` (DML only, no DDL, no TRUNCATE). Created in the provisioning script, not in migrations.
+- Database roles: `commitopia_migrate` (DDL, used only by the migrate step) and `commitopia_app` (DML only, no DDL, no TRUNCATE). Created in the provisioning script, not in migrations.
 - Transport: HTTPS only in production, HSTS, `helmet` defaults, a strict `Content-Security-Policy` for the API's JSON responses. The static client's CSP is a client concern.
 
 ## 6. Unlink and deletion
@@ -81,7 +81,7 @@ Delete procedure, one transaction (after revoking the GitHub grant):
 
 1. Re-check the confirmation text. Mark `User.deletedAt`.
 2. Insert `ClaimTombstone` for each claim: `HMAC-SHA256(CLAIM_TOMBSTONE_SECRET, githubUserId || ':' || claimKey)`. The hash cannot be reversed to a GitHub account without the secret.
-3. `SET LOCAL devtown.allow_ledger_delete = 'on'`; delete the user (cascades to sessions, GitHub account, city and children, ledger, events, usage, achievements).
+3. `SET LOCAL commitopia.allow_ledger_delete = 'on'`; delete the user (cascades to sessions, GitHub account, city and children, ledger, events, usage, achievements).
 4. Commit. Append a non-identifying log line (`account_deleted`, random id).
 
 Before applying a new claim, the sync also checks `ClaimTombstone` for the same HMAC, so a deleted-and-recreated account cannot re-earn old activity. Backups age out per the backup retention policy (DT-407 states the period); deletion in the live database is immediate. This is stated honestly in the privacy text.
