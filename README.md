@@ -28,30 +28,41 @@ Real GitHub OAuth, server-side token storage, PostgreSQL persistence, and schedu
 
 ## Setup and scripts
 
-Requires Node >= 22 (`.nvmrc`). There is no `package-lock.json` (only `bun.lock`). A plain `npm install` fails with ERESOLVE (root `esbuild@^0.25` vs the `vite` peer range), so use:
+Requires Node >= 22 (`.nvmrc`). The only lockfile is `package-lock.json`. No extra flags are needed:
 
 ```
-npm install --legacy-peer-deps
+npm ci
 ```
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Vite dev server on port 3000 (`http://localhost:3000`) |
+| `npm run dev` | Vite dev server on port 3000 |
 | `npm run build` | Production build to `dist/` (warns: single JS chunk > 500 kB) |
-| `npm run lint` / `npm run typecheck` | `tsc --noEmit` (same command; tsconfig is not `strict`) |
-| `npm test` | `tsx --test src/game-rules/gameRules.test.ts` (16 tests) |
-| `npm run check` | lint, then test, then build |
+| `npm run lint` / `npm run typecheck` | `tsc --noEmit`. `tsconfig.json` has `strict: true` |
+| `npm test` | 38 unit tests: game rules, `LocalCityRepository`, store persistence and recovery |
+| `npm run test:e2e` | 10 Playwright scenarios in Chromium on port 3100 (first run: `npx playwright install chromium`) |
+| `npm run check` | typecheck, unit tests, build (does not run E2E) |
 
-`src/game-rules/dt002.repro.test.ts` is not in `npm test`: R11 fails on purpose until the economy owner rules on it.
+`src/game-rules/dt002.repro.test.ts` (3 tests) is not in `npm test`. Run it with `npx tsx --test src/game-rules/dt002.repro.test.ts`.
 `npm run clean` uses `rm -rf` and does not work in plain PowerShell.
+The E2E run sets `VITE_E2E=true`, which exposes a test-only tile-geometry bridge (`window.__DEVTOWN_E2E__`). Production builds do not contain it.
+
+## Saves
+
+Progress is stored in `localStorage` under `devtown.city_state.v1`. Import asks for confirmation before it replaces your town. A damaged save is never reset silently: the app copies it to `devtown.city_state.v1.corrupt_backup.<timestamp>`, pauses autosave, and offers download, import or a new town. Storage failures show an error and a "Retry save" banner. The recovery and banner flows are tested with a fake storage in node, not yet in a browser.
 
 ## CI
 
-`.github/workflows/ci.yml` runs `npm install --legacy-peer-deps`, `npm run lint`, `npm test`, `npm run build` on pull requests and pushes to `main`. It has never run: the workspace is not a git repository yet. Its `cache: npm` setting needs a lockfile, so the first run may fail.
+`.github/workflows/ci.yml` runs `npm ci`, typecheck, `npm test`, `npm run build`, Playwright browser install and `npm run test:e2e`. Every command was run locally in that order. **The workflow has never run on GitHub**: the repository has no remote. `actionlint` was not available, so only YAML syntax was checked.
 
-## Not implemented
+## Status and limits
 
-NestJS, PostgreSQL and live GitHub OAuth do not exist. The store holds authoritative state in the browser. No Prettier, ESLint or E2E (Playwright) tooling is installed. Known open defects: see `docs/ARCHITECTURE_AUDIT.md` and the DT-004 record in `docs/DEVTOWN_SPRINT_0_TO_7.md`.
+- Demo mode only. NestJS, PostgreSQL and live GitHub OAuth do not exist. The store holds authoritative state in the browser, so the economy can be edited by the player.
+- Asset licenses and authorship are not confirmed: see `docs/ASSET_PROVENANCE.md`. There is no `LICENSE` file.
+- Sprint 0 performance gate is not met: the baseline in `docs/PERFORMANCE_BASELINE.md` is from a dev machine, not the low-spec target.
+- E2E runs in Chromium only.
+- Open defects and risks: `docs/ARCHITECTURE_AUDIT.md`, `docs/ISSUE_TEST_MATRIX.md`, `docs/DECISION_LOG.md`.
+
 ## Documentation
 
-See `/AGENTS.md` and `/docs/` for full product, architecture, economy, security, database, API, and roadmap specifications.
+See `/AGENTS.md` and `/docs/`. Sprint 0 evidence: `docs/BASELINE_AUDIT.md`, `docs/GAMEPLAY_REPRO.md`, `docs/PERFORMANCE_BASELINE.md`, `docs/DEVTOWN_SPRINT_0_TO_7.md` (task thread). Product, architecture, economy, security, database, API and roadmap specifications are in the other files under `/docs/`.

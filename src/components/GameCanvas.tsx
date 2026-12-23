@@ -1,7 +1,19 @@
 import { useEffect, useRef } from 'react';
 import Phaser from 'phaser';
+import type { CityState } from '../contracts';
 import { DevTownScene } from '../game/DevTownScene';
 import { useGameStore } from '../store/useGameStore';
+
+declare global {
+  interface Window {
+    __DEVTOWN_E2E__?: {
+      tileToClient: (gx: number, gy: number) => { x: number; y: number };
+      camera: () => { scrollX: number; scrollY: number; zoom: number };
+      city: () => CityState;
+      store: () => ReturnType<typeof useGameStore.getState>;
+    };
+  }
+}
 
 /**
  * Isolated Phaser canvas host. Mounts the engine once and syncs discrete store
@@ -51,6 +63,17 @@ export function GameCanvas() {
       scene: [scene],
     });
     gameRef.current = game;
+
+    // Read-only test bridge, compiled in only when the dev server runs with VITE_E2E=true.
+    // It exposes tile geometry so E2E tests can click real canvas pixels; it never mutates state.
+    if (import.meta.env.VITE_E2E === 'true') {
+      window.__DEVTOWN_E2E__ = {
+        tileToClient: (gx, gy) => scene.getTileScreenPoint(gx, gy),
+        camera: () => scene.getCameraState(),
+        city: () => useGameStore.getState().city,
+        store: () => useGameStore.getState(),
+      };
+    }
 
     const handleContext = (e: MouseEvent) => e.preventDefault();
     el.addEventListener('contextmenu', handleContext);

@@ -1,0 +1,1216 @@
+{
+  "schema": 1,
+  "status": "candidate: not wired into the game; see docs/art/INTEGRATION_GUIDE.md",
+  "projection": {
+    "tile": {
+      "w": 64,
+      "h": 32
+    },
+    "ratio": "2:1",
+    "anchor": "south vertex of footprint diamond",
+    "light": "upper left; shadows fall to the right"
+  },
+  "contentDigestSha256": "5d0f46602009825aa652f6a4344577f4507352bae6a7238bdf7214708371ef26",
+  "atlases": [
+    {
+      "key": "terrain",
+      "image": "atlases/terrain.png",
+      "data": "atlases/terrain.json",
+      "width": 512,
+      "height": 512,
+      "frames": 76
+    },
+    {
+      "key": "nature",
+      "image": "atlases/nature.png",
+      "data": "atlases/nature.json",
+      "width": 128,
+      "height": 256,
+      "frames": 23
+    },
+    {
+      "key": "buildings",
+      "image": "atlases/buildings.png",
+      "data": "atlases/buildings.json",
+      "width": 1024,
+      "height": 1024,
+      "frames": 72
+    }
+  ],
+  "provenance": [
+    {
+      "id": "terrain-ground",
+      "title": "Ground tiles, water frames and island rim",
+      "method": "Per-pixel procedural generation in iso tile space with seeded noise and ordered dithering",
+      "author": "DevTown asset pipeline (tools/asset-pipeline), authored for ALZA.Net IT Solutions",
+      "sources": [
+        "tools/asset-pipeline/src",
+        "Palette anchored to existing identity colors listed in palette.ts"
+      ],
+      "thirdParty": "none",
+      "generativeAi": false,
+      "license": "Original work for the DevTown project. Rights holder: ALZA.Net IT Solutions (to be confirmed by the project owner; no repository LICENSE file exists yet).",
+      "openItem": "Project owner confirms the copyright holder and the repository license, then records it here.",
+      "spriteCount": 27
+    },
+    {
+      "id": "terrain-transition",
+      "title": "Shore, bank and terrain blend overlays",
+      "method": "Periodic edge profiles evaluated per pixel so joins repeat without a seam",
+      "author": "DevTown asset pipeline (tools/asset-pipeline), authored for ALZA.Net IT Solutions",
+      "sources": [
+        "tools/asset-pipeline/src",
+        "Palette anchored to existing identity colors listed in palette.ts"
+      ],
+      "thirdParty": "none",
+      "generativeAi": false,
+      "license": "Original work for the DevTown project. Rights holder: ALZA.Net IT Solutions (to be confirmed by the project owner; no repository LICENSE file exists yet).",
+      "openItem": "Project owner confirms the copyright holder and the repository license, then records it here.",
+      "spriteCount": 31
+    },
+    {
+      "id": "infrastructure",
+      "title": "Roads, intersections and bridges",
+      "method": "Road masks rasterised per pixel; bridges built from textured iso faces",
+      "author": "DevTown asset pipeline (tools/asset-pipeline), authored for ALZA.Net IT Solutions",
+      "sources": [
+        "tools/asset-pipeline/src",
+        "Palette anchored to existing identity colors listed in palette.ts"
+      ],
+      "thirdParty": "none",
+      "generativeAi": false,
+      "license": "Original work for the DevTown project. Rights holder: ALZA.Net IT Solutions (to be confirmed by the project owner; no repository LICENSE file exists yet).",
+      "openItem": "Project owner confirms the copyright holder and the repository license, then records it here.",
+      "spriteCount": 18
+    },
+    {
+      "id": "vegetation",
+      "title": "Trees, bushes, flowers, rocks, reeds and street props",
+      "method": "Sphere-lit dithered blobs and hand-coded pixel stamps",
+      "author": "DevTown asset pipeline (tools/asset-pipeline), authored for ALZA.Net IT Solutions",
+      "sources": [
+        "tools/asset-pipeline/src",
+        "Palette anchored to existing identity colors listed in palette.ts"
+      ],
+      "thirdParty": "none",
+      "generativeAi": false,
+      "license": "Original work for the DevTown project. Rights holder: ALZA.Net IT Solutions (to be confirmed by the project owner; no repository LICENSE file exists yet).",
+      "openItem": "Project owner confirms the copyright holder and the repository license, then records it here.",
+      "spriteCount": 23
+    },
+    {
+      "id": "buildings",
+      "title": "Buildings, upgrade variants and cast shadows",
+      "method": "Textured iso face rasteriser (walls, roofs, openings) with painter ordering",
+      "author": "DevTown asset pipeline (tools/asset-pipeline), authored for ALZA.Net IT Solutions",
+      "sources": [
+        "tools/asset-pipeline/src",
+        "Palette anchored to existing identity colors listed in palette.ts"
+      ],
+      "thirdParty": "none",
+      "generativeAi": false,
+      "license": "Original work for the DevTown project. Rights holder: ALZA.Net IT Solutions (to be confirmed by the project owner; no repository LICENSE file exists yet).",
+      "openItem": "Project owner confirms the copyright holder and the repository license, then records it here.",
+      "spriteCount": 72
+    }
+  ],
+  "sprites": [
+    {
+      "key": "terrain_grass_0",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_grass_1",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_grass_2",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_grass_3",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_grass_4",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_grass_5",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_grass_locked_0",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_grass_locked_1",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_sand_0",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_sand_1",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_sand_2",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_stone_0",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_stone_1",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_stone_2",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_dirt_0",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_dirt_1",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_water_a_0",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_water_a_1",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_water_a_2",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_water_a_3",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_water_b_0",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_water_b_1",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_water_b_2",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "terrain_water_b_3",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "shore_1",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "shore_2",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "shore_3",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "shore_4",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "shore_5",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "shore_6",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "shore_7",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "shore_8",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "shore_9",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "shore_10",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "shore_11",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "shore_12",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "shore_13",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "shore_14",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "shore_15",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "shore_corner_N",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "shore_corner_E",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "shore_corner_S",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "shore_corner_W",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "bank_NE",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "bank_SE",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "bank_SW",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "bank_NW",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "blend_sand_NE",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "blend_sand_SE",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "blend_sand_SW",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "blend_sand_NW",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "blend_stone_NE",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "blend_stone_SE",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "blend_stone_SW",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "blend_stone_NW",
+      "atlas": "terrain",
+      "provenance": "terrain-transition"
+    },
+    {
+      "key": "rim_both",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "rim_sw",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "rim_se",
+      "atlas": "terrain",
+      "provenance": "terrain-ground"
+    },
+    {
+      "key": "road_0",
+      "atlas": "terrain",
+      "provenance": "infrastructure"
+    },
+    {
+      "key": "road_1",
+      "atlas": "terrain",
+      "provenance": "infrastructure"
+    },
+    {
+      "key": "road_2",
+      "atlas": "terrain",
+      "provenance": "infrastructure"
+    },
+    {
+      "key": "road_3",
+      "atlas": "terrain",
+      "provenance": "infrastructure"
+    },
+    {
+      "key": "road_4",
+      "atlas": "terrain",
+      "provenance": "infrastructure"
+    },
+    {
+      "key": "road_5",
+      "atlas": "terrain",
+      "provenance": "infrastructure"
+    },
+    {
+      "key": "road_6",
+      "atlas": "terrain",
+      "provenance": "infrastructure"
+    },
+    {
+      "key": "road_7",
+      "atlas": "terrain",
+      "provenance": "infrastructure"
+    },
+    {
+      "key": "road_8",
+      "atlas": "terrain",
+      "provenance": "infrastructure"
+    },
+    {
+      "key": "road_9",
+      "atlas": "terrain",
+      "provenance": "infrastructure"
+    },
+    {
+      "key": "road_10",
+      "atlas": "terrain",
+      "provenance": "infrastructure"
+    },
+    {
+      "key": "road_11",
+      "atlas": "terrain",
+      "provenance": "infrastructure"
+    },
+    {
+      "key": "road_12",
+      "atlas": "terrain",
+      "provenance": "infrastructure"
+    },
+    {
+      "key": "road_13",
+      "atlas": "terrain",
+      "provenance": "infrastructure"
+    },
+    {
+      "key": "road_14",
+      "atlas": "terrain",
+      "provenance": "infrastructure"
+    },
+    {
+      "key": "road_15",
+      "atlas": "terrain",
+      "provenance": "infrastructure"
+    },
+    {
+      "key": "bridge_gx",
+      "atlas": "terrain",
+      "provenance": "infrastructure"
+    },
+    {
+      "key": "bridge_gy",
+      "atlas": "terrain",
+      "provenance": "infrastructure"
+    },
+    {
+      "key": "tree_oak_s",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "tree_oak_m",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "tree_oak_l",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "tree_oak_autumn",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "tree_blossom",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "tree_pine_s",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "tree_pine_l",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "tree_birch",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "bush_a",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "bush_berry",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "bush_blossom",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "flowers_mixed",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "flowers_wild",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "rock_a",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "rock_b",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "grass_tall",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "reeds",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "lily_pads",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "lamp_post",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "bench",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "shadow_tree_s",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "shadow_tree_m",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "shadow_tree_l",
+      "atlas": "nature",
+      "provenance": "vegetation"
+    },
+    {
+      "key": "bld_town_hall_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_town_hall_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_town_hall_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_town_hall_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_town_hall_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_town_hall_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_cottage_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_cottage_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_cottage_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_cottage_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_cottage_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_cottage_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_house_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_house_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_house_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_house_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_house_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_house_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_apartment_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_apartment_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_apartment_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_apartment_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_apartment_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_apartment_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_workshop_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_workshop_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_workshop_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_workshop_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_workshop_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_workshop_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_studio_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_studio_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_studio_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_studio_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_studio_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_studio_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_research_lab_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_research_lab_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_research_lab_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_research_lab_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_research_lab_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_research_lab_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_tech_hq_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_tech_hq_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_tech_hq_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_tech_hq_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_tech_hq_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_tech_hq_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_power_plant_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_power_plant_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_power_plant_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_power_plant_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_power_plant_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_power_plant_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_park_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_park_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_park_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_park_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_park_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_park_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_library_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_library_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_library_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_library_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_library_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_library_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_community_center_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_community_center_lv1",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_community_center_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_community_center_lv2",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "bld_community_center_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    },
+    {
+      "key": "shadow_community_center_lv3",
+      "atlas": "buildings",
+      "provenance": "buildings"
+    }
+  ],
+  "palette": {
+    "grass": [
+      "#222f19",
+      "#2e5a2c",
+      "#3e7a32",
+      "#5b9f40",
+      "#7cc04f",
+      "#a6dd6c"
+    ],
+    "grassLocked": [
+      "#1e2018",
+      "#243528",
+      "#324a38",
+      "#455f4a",
+      "#587a5e",
+      "#6f9374"
+    ],
+    "foliage": [
+      "#1c2518",
+      "#1f4228",
+      "#2c5e30",
+      "#3f8038",
+      "#5aa346",
+      "#84c85a"
+    ],
+    "pine": [
+      "#181f19",
+      "#14332c",
+      "#1e4d40",
+      "#2b6b55",
+      "#40906f",
+      "#66b88e"
+    ],
+    "leafWarm": [
+      "#401d13",
+      "#7a2e1c",
+      "#a8461f",
+      "#d4682a",
+      "#ec9238",
+      "#f7c05a"
+    ],
+    "blossom": [
+      "#47222c",
+      "#8a3a5a",
+      "#bf5a7c",
+      "#e07f9c",
+      "#f2a8bd",
+      "#fbd3de"
+    ],
+    "dirt": [
+      "#271c13",
+      "#3b2a1c",
+      "#59402a",
+      "#7d5a3a",
+      "#a07a4e",
+      "#c29c6a"
+    ],
+    "sand": [
+      "#52422b",
+      "#a68a58",
+      "#c4a76f",
+      "#dcc38b",
+      "#ecd9a8",
+      "#f7eccb"
+    ],
+    "stone": [
+      "#342c25",
+      "#5a5348",
+      "#7a7264",
+      "#a09684",
+      "#c4baa6",
+      "#e2dac8"
+    ],
+    "cobble": [
+      "#2d2620",
+      "#4a443c",
+      "#6a6256",
+      "#8b8272",
+      "#ada18c",
+      "#cdc2ab"
+    ],
+    "water": [
+      "#1a2831",
+      "#1b4a68",
+      "#28698a",
+      "#3b8cae",
+      "#5fb2d0",
+      "#98d9ea"
+    ],
+    "foam": [
+      "#495456",
+      "#8fb7c4",
+      "#b8d8e0",
+      "#d8eef2",
+      "#eaf8fa",
+      "#ffffff"
+    ],
+    "wood": [
+      "#271a10",
+      "#3b2514",
+      "#59371c",
+      "#7a5030",
+      "#9d6e44",
+      "#c28f5c"
+    ],
+    "bark": [
+      "#2d241e",
+      "#4a4038",
+      "#6e6258",
+      "#968a7e",
+      "#c0b8aa",
+      "#e6e0d4"
+    ],
+    "plaster": [
+      "#483d31",
+      "#8c7d68",
+      "#b3a386",
+      "#d9ccb2",
+      "#ece3cf",
+      "#faf5e6"
+    ],
+    "brick": [
+      "#341c16",
+      "#5a2a24",
+      "#7e3a2e",
+      "#a54c3a",
+      "#c76650",
+      "#e08868"
+    ],
+    "roofTerra": [
+      "#3a1c15",
+      "#6b2c22",
+      "#923a2b",
+      "#b84d36",
+      "#d9684a",
+      "#ee8a68"
+    ],
+    "roofSlate": [
+      "#202226",
+      "#2a3a4c",
+      "#3b5268",
+      "#52708a",
+      "#7195ae",
+      "#9bbbd0"
+    ],
+    "roofGreen": [
+      "#222821",
+      "#2d4a3e",
+      "#3e6655",
+      "#528a70",
+      "#6fae8e",
+      "#98d0b0"
+    ],
+    "roofGold": [
+      "#402f14",
+      "#7a5a1e",
+      "#a67c2c",
+      "#d09f3c",
+      "#e8c05a",
+      "#f6dc8e"
+    ],
+    "glass": [
+      "#181f21",
+      "#15323f",
+      "#1f5568",
+      "#2e83a0",
+      "#5cc5d8",
+      "#a8ecf0"
+    ],
+    "glow": [
+      "#472f13",
+      "#8a5a1c",
+      "#c48a2a",
+      "#f2c14e",
+      "#ffd978",
+      "#ffe49e"
+    ],
+    "metal": [
+      "#201e1f",
+      "#2a3139",
+      "#3f4a55",
+      "#5e6c7a",
+      "#8497a8",
+      "#b6c6d4"
+    ],
+    "concrete": [
+      "#3b3c3d",
+      "#6c7a86",
+      "#8d9ba6",
+      "#b2bec6",
+      "#d4dde2",
+      "#eef3f5"
+    ],
+    "solar": [
+      "#171c29",
+      "#122a52",
+      "#1c3f7a",
+      "#2a5aa6",
+      "#4a82cf",
+      "#86b4ec"
+    ],
+    "gold": [
+      "#3c280f",
+      "#6e4a12",
+      "#a77a1e",
+      "#d9a22c",
+      "#f2c14e",
+      "#ffe49e"
+    ],
+    "neon": [
+      "#1b2f2a",
+      "#1c5a56",
+      "#2f8f84",
+      "#4db38b",
+      "#66e0d4",
+      "#c4fff4"
+    ],
+    "red": [
+      "#3a1915",
+      "#6b2420",
+      "#963630",
+      "#c04440",
+      "#d9564e",
+      "#ee8a82"
+    ],
+    "purple": [
+      "#2d2035",
+      "#4a3470",
+      "#6a4a9a",
+      "#8e6bbf",
+      "#b094d8",
+      "#d6c4ee"
+    ],
+    "shadow": [
+      "#18181a",
+      "#16202e",
+      "#16202e",
+      "#16202e",
+      "#16202e",
+      "#16202e"
+    ]
+  }
+}

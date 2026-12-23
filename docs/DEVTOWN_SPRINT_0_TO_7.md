@@ -60,11 +60,11 @@ The target is **Sprint 7 completion**, not merely documentation or a frontend re
 
 **Goal:** Establish a trustworthy baseline before further development.
 
-- [ ] **DT-001 — Repository inventory and baseline (P0)**  
+- [x] **DT-001 — Repository inventory and baseline (P0)**  
   Inspect AGENTS.md, docs, dependency manifests, source layout, asset origins, persistence, game rules and tests. Record which reported features are implemented, partial, mock or missing in `docs/BASELINE_AUDIT.md`.  
   **Acceptance:** Reproducible setup and start commands; inventory includes source paths and actual test/build outcomes.
 
-- [ ] **DT-002 — Reproduce core gameplay (P0; depends DT-001)**  
+- [x] **DT-002 — Reproduce core gameplay (P0; depends DT-001)**  
   Verify starter city, pan/zoom, input, valid/invalid placement, upgrade, demolition/relocation if available, demo sync, deduplication, territory, save/export/import, showcase visits and day/dusk. Test browser reload and malformed imports.  
   **Acceptance:** Written scenario matrix with pass/fail evidence and reproduction steps for every failure.
 
@@ -72,7 +72,7 @@ The target is **Sprint 7 completion**, not merely documentation or a frontend re
   Trace state ownership between Phaser, React, Zustand and persistence. Identify duplicate logic, unsafe casts, mutable global state, memory leaks, hardcoded economy values and broken boundaries. Map existing interfaces to future API contracts.  
   **Acceptance:** Actual module diagram, prioritized defects and documented decisions; distinguish target architecture from current code.
 
-- [ ] **DT-004 — Repair critical baseline defects (P0; DT-002, DT-003)**  
+- [x] **DT-004 — Repair critical baseline defects (P0; DT-002, DT-003)**  
   Fix crashes, invalid grid selection, state inconsistencies, duplicate rewards, negative balances, invalid save restoration and broken controls discovered in the audit.  
   **Acceptance:** All P0 baseline scenarios pass; regression tests cover corrected defects.
 
@@ -448,3 +448,43 @@ The successful result is an original, reliable, fun city-building game where eli
 - Not verified: `npm run clean` (rm -rf, not run, documented as non-portable); CI workflow (never ran).
 - Limitations / open risks: no decision log, issue-to-test map or asset-provenance check was produced (acceptance not fully met); `ci.yml` uses `cache: npm` without a lockfile and may fail on first run; GITHUB_INTEGRATION, SECURITY, GAME_ECONOMY and other docs were not re-audited against code; unused deps express, dotenv, @google/genai remain; D2-D4 and R11 still open; not a git repo; tsconfig not strict.
 - Owner decisions needed: R11 ruling; whether to add a lockfile; whether to enable strict TS.
+
+
+### DT-004 persistence addendum (Phase 3, 2026-12-24)
+- Fixed D2 (import now stages via `requestImport`, replaced only after `confirmImport`; `cancelImport` leaves town and save untouched), D3 (`LocalCityRepository.load()` returns `corrupt` with the raw payload; the store backs it up under `devtown.city_state.v1.corrupt_backup.<ts>`, suspends autosave, and shows a blocking recovery dialog: download damaged data / import JSON / start new town), D4 (`save()` returns a typed result; failures raise an error toast plus a persistent banner with "Retry save").
+- Rules: autosave never writes while recovery is active; starting a new town is refused if no backup was stored and the damaged data was not downloaded; importing during recovery skips confirmation (no progress to overwrite).
+- Files: `src/contracts/index.ts`, `src/services/cityRepository.ts`, `src/store/useGameStore.ts`, `src/components/SaveDialogs.tsx` (new), `src/components/HudModals.tsx`, `src/App.tsx`, tests `src/services/cityRepository.test.ts`, `src/store/persistence.store.test.ts`, `src/store/persistence.recovery.test.ts`, helper `src/services/testSupport/fakeStorage.ts`, `package.json` (test script).
+- Limitations: verified with node tests and a fake localStorage only. The dialogs were not exercised in a real browser (Playwright is a later phase).
+
+
+---
+
+## Sprint 0 remediation close-out (Phase 6, 2026-12-24)
+
+Evidence run in Phase 6: `npx tsc --noEmit` exit 0 (strict). `npm test` 38 tests, 38 pass. `npx tsx --test src/game-rules/dt002.repro.test.ts` 3 pass. `npm run build` exit 0, 1.15 s, chunk warning. `npm run test:e2e` 10 passed (1.0 m), Chromium.
+
+### Ticket status (ticked only with cited evidence)
+| Ticket | Status | Evidence | Open items |
+|---|---|---|---|
+| DT-001 | **Done** (ticked) | `docs/BASELINE_AUDIT.md`: `npm ci` clean (tooling step), build, typecheck, tests, E2E reached the app in Chromium. Commit `b446686`. | `npm run dev` on port 3000 not re-run in Phase 6 (E2E uses Vite on port 3100). |
+| DT-002 | **Done** (ticked) | `docs/GAMEPLAY_REPRO.md`: S01 to S10 pass, 27 screenshots in `docs/screenshots/`, failures reproduced and tracked (D1 to D4, R11). | Chromium only. Corrupt-save dialog and storage banner not in the browser. |
+| DT-003 | Done (ticked earlier) | `docs/ARCHITECTURE_AUDIT.md` | Many audit items remain open; see `docs/ISSUE_TEST_MATRIX.md`. |
+| DT-004 | **Done** (ticked) | Regression tests `regression DT-004 R1..R9`, `R11` x3, `cityRepository.test.ts`, `persistence.*.test.ts` (38/38); E2E S01 to S10 (P0 baseline scenarios). | Persistence tests not run against old code. Recovery UI not browser-verified. Audit items 3, 5 to 9, 17 open (non-P0 here). |
+| DT-005 | **Not ticked** | Every CI command ran locally; `ci.yml` YAML passes yaml-lint. | **Blocked:** "CI is green" needs a GitHub remote; none exists. `actionlint`, `act`, docker unavailable. |
+| DT-006 | **Not ticked** | Written: `docs/DECISION_LOG.md`, `docs/ISSUE_TEST_MATRIX.md`, `docs/ASSET_PROVENANCE.md`; updated README, AGENTS.md, ARCHITECTURE, TESTING, GAME_ECONOMY, SECURITY, GITHUB_INTEGRATION. | Depends on DT-005. Asset licenses and authorship UNKNOWN. `GAME_DESIGN`, `API_CONTRACT`, `DATABASE_SCHEMA`, `UI_GUIDELINES`, `PRODUCT_SPEC`, `ROADMAP` not re-audited. |
+
+### Sprint 0 gate
+| Requirement | Result |
+|---|---|
+| Audited demo reproducible | Pass (local, Chromium). |
+| Critical gameplay stable | Pass for the 10 scenarios. |
+| CI passes | **Not verified. Blocked: no remote.** |
+| Performance baseline on target low-spec laptop or documented equivalent | **Not met.** Dev machine, headless software WebGL (`docs/PERFORMANCE_BASELINE.md`). |
+
+### Blockers and owner decisions
+See `docs/DECISION_LOG.md` "Owner decisions still needed": LICENSE and authorship, low-spec hardware, GitHub remote, unused dependencies, browsers, font hosting.
+
+### Handoff
+- Status: Blocked (gate items above). Sprint 1 not started. No remote added, nothing pushed.
+- Changed modules this phase: docs and `AGENTS.md`/`README.md` only.
+- Known limitations: demo mode, client-authoritative economy, Chromium only, 1.88 MB single chunk.

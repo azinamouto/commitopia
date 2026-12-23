@@ -25,6 +25,7 @@ Rules version: `1.0.0` (defined in `src/game-rules/definitions.ts`).
 
 1. **No negative balances**: Every debit checks affordability atomically.
 2. **Idempotency**: Every contribution event carries a stable `externalKey`; duplicate keys are recorded as deduplicated and grant `0` rewards.
+2a. **Capped events are consumed**: an eligible event over the daily cap earns nothing, but its key is stored in `processedEventKeys` (persisted), so replaying it on a later day never rewards. The forgone value is recorded apart from awarded rewards (`SyncSummary.cappedForgone`, per-detail `forgone`, per-day `CityState.dailyCappedCounts`). Tests: three `R11` tests in `gameRules.test.ts`.
 3. **No spam incentive**: Raw commit counts hit diminishing returns quickly and cap daily.
 4. **No decay punishment**: Missing days never destroys buildings or reduces city level.
 5. **No real-money mechanics**: Zero monetization, loot boxes, or randomized reward boxes.

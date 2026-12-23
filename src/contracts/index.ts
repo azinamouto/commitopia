@@ -162,6 +162,8 @@ export interface CityState {
   ledger: ResourceTransaction[];
   processedEventKeys: string[];
   dailyEventCounts: Record<string, Record<string, number>>;
+  /** Events consumed without reward because the hard daily cap was reached (R11); never rewarded later. */
+  dailyCappedCounts: Record<string, Record<string, number>>;
   calendarClaimedDays: string[];
   unlockedAchievements: string[];
   unlockedTechnologies: string[];
@@ -213,6 +215,8 @@ export interface SyncSummary {
   deduplicated: number;
   capped: number;
   rewarded: ResourceBundle;
+  /** Reward value forgone by capped events; kept apart from `rewarded`. */
+  cappedForgone: ResourceBundle;
   occurredAt: string;
   details: Array<{
     externalKey: string;
@@ -220,6 +224,7 @@ export interface SyncSummary {
     summary: string;
     status: 'rewarded' | 'duplicate' | 'capped' | 'calendar_conflict';
     reward: Partial<ResourceBundle>;
+    forgone?: Partial<ResourceBundle>;
   }>;
 }
 
@@ -231,10 +236,34 @@ export interface ContributionProvider {
   getAvailableBatchCount(): number;
 }
 
+export type StorageFailureReason = 'unavailable' | 'quota_exceeded' | 'write_failed';
+
+export type CityLoadResult =
+  | { kind: 'empty' }
+  | { kind: 'ok'; state: CityState }
+  /** `raw` is the untouched stored payload, kept so it can be backed up or exported. */
+  | { kind: 'corrupt'; reason: string; raw: string }
+  | { kind: 'storage_unavailable'; message: string };
+
+export type CitySaveResult =
+  | { ok: true }
+  | { ok: false; reason: StorageFailureReason; message: string };
+
+/** Set while a stored save failed to load. Autosave is suspended until the player resolves it. */
+export interface SaveRecovery {
+  reason: string;
+  raw: string;
+  backup: 'saved' | 'failed';
+  /** True once the raw payload was handed to the player as a download. */
+  exported: boolean;
+}
+
 export interface CityRepository {
-  load(): CityState | null;
-  save(state: CityState): void;
-  clear(): void;
+  load(): CityLoadResult;
+  save(state: CityState): CitySaveResult;
+  /** Copies a corrupt payload to a separate key; never touches the primary save. */
+  backupCorrupt(raw: string): CitySaveResult;
+  clear(): CitySaveResult;
 }
 
 export type ActiveTool =

@@ -11,12 +11,12 @@ test('R10 same externalKey twice in one batch rewards once', () => {
   const { summary } = ingestContributions(createStarterCityState(1000), [ev, ev], 'b', 1000);
   assert.equal(summary.ingested, 1);
 });
-test('R11 (design question) capped event keys are not burned (a capped event is not marked processed)', () => {
+test('R11 (approved ruling) capped event keys are consumed and persisted', () => {
   let st = createStarterCityState(1000);
   const evs: ContributionEventInput[] = Array.from({ length: 60 }, (_, i) => ({ externalKey: `c${i}`, source: 'demo', type: 'commit', occurredAt: '2026-01-01T00:00:00Z', dayKey: '2026-01-01', repository: 'a/b', summary: 's' }));
   const r = ingestContributions(st, evs, 'b', 1000);
   assert.ok(r.summary.capped > 0, 'cap reached');
-  assert.equal(r.state.processedEventKeys.length, r.summary.ingested, 'only rewarded keys recorded');
+  assert.equal(r.state.processedEventKeys.length, r.summary.ingested + r.summary.capped, 'rewarded and capped keys recorded');
 });
 test('R12 placing on an out-of-range tile fails with a message, never throws', () => {
   const st = createStarterCityState(1000);

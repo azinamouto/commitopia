@@ -272,6 +272,21 @@ export class DevTownScene extends Phaser.Scene {
     }
   }
 
+  /** Viewport-relative pixel of a tile center; used only by the opt-in E2E bridge. */
+  public getTileScreenPoint(gx: number, gy: number): { x: number; y: number } {
+    const cam = this.cameras.main;
+    const world = gridToIso(gx + 0.5, gy + 0.5, ORIGIN_X, ORIGIN_Y);
+    return {
+      x: (world.x - cam.midPoint.x) * cam.zoom + cam.width / 2,
+      y: (world.y - cam.midPoint.y) * cam.zoom + cam.height / 2,
+    };
+  }
+
+  public getCameraState(): { scrollX: number; scrollY: number; zoom: number } {
+    const cam = this.cameras.main;
+    return { scrollX: cam.scrollX, scrollY: cam.scrollY, zoom: cam.zoom };
+  }
+
   private clampCamera() {
     const cam = this.cameras.main;
     cam.scrollX = Phaser.Math.Clamp(cam.scrollX, -620, 620);

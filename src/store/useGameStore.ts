@@ -8,6 +8,7 @@ import type {
   CityState,
   LightingMode,
   NeighborTownPreview,
+  SaveRecovery,
   SyncSummary,
   ToastNotice,
 } from '../contracts';
@@ -32,13 +33,41 @@ const INITIAL_AUTOSTART =
   typeof window !== 'undefined' &&
   new URLSearchParams(window.location.search).get('autostart') === '1';
 
-function loadInitialCity(): CityState {
-  if (typeof window !== 'undefined') {
-    const saved = localCityRepository.load();
-    if (saved) return saved;
-  }
-  return createStarterCityState();
+interface InitialLoad {
+  city: CityState;
+  recovery: SaveRecovery | null;
+  storageIssue: string | null;
 }
+
+function loadInitialCity(): InitialLoad {
+  const fresh = (): InitialLoad => ({ city: createStarterCityState(), recovery: null, storageIssue: null });
+  if (typeof window === 'undefined') return fresh();
+  const loaded = localCityRepository.load();
+  switch (loaded.kind) {
+    case 'ok':
+      return { city: loaded.state, recovery: null, storageIssue: null };
+    case 'empty':
+      return fresh();
+    case 'storage_unavailable':
+      return { ...fresh(), storageIssue: loaded.message };
+    case 'corrupt': {
+      // Back up before anything can overwrite the primary key; autosave stays suspended while recovery is set.
+      const backup = localCityRepository.backupCorrupt(loaded.raw);
+      return {
+        city: createStarterCityState(),
+        recovery: {
+          reason: loaded.reason,
+          raw: loaded.raw,
+          backup: backup.ok ? 'saved' : 'failed',
+          exported: false,
+        },
+        storageIssue: backup.ok ? null : backup.message,
+      };
+    }
+  }
+}
+
+const INITIAL_LOAD = loadInitialCity();
 
 function makeToast(tone: ToastNotice['tone'], text: string): ToastNotice {
   return { id: `toast_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, tone, text };
@@ -58,6 +87,9 @@ interface GameStore {
   syncing: boolean;
   lastSyncSummary: SyncSummary | null;
   toasts: ToastNotice[];
+  recovery: SaveRecovery | null;
+  pendingImport: CityState | null;
+  storageIssue: string | null;
   cameraCommand: { type: 'zoom_in' | 'zoom_out' | 'recenter'; nonce: number } | null;
 
   startGame: () => void;
@@ -70,6 +102,12 @@ interface GameStore {
   triggerCamera: (type: 'zoom_in' | 'zoom_out' | 'recenter') => void;
   pushToast: (tone: ToastNotice['tone'], text: string) => void;
   dismissToast: (id: string) => void;
+  persistCity: (city: CityState) => boolean;
+  retrySave: () => void;
+  exportCorruptSave: () => string | null;
+  recoverStartNew: () => void;
+  confirmImport: () => void;
+  cancelImport: () => void;
 
   handleTileClick: (gx: number, gy: number, buildingIdAtTile: string | null) => void;
   performBuild: (definitionId: BuildingId, x: number, y: number) => void;
@@ -84,7 +122,7 @@ interface GameStore {
   visitNeighbor: (slug: string | null) => void;
   renameCity: (name: string) => void;
   resetCity: () => void;
-  importCityJson: (jsonText: string) => boolean;
+  requestImport: (jsonText: string) => boolean;
   exportCityJson: () => string;
 }
 
@@ -94,7 +132,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   activeCategory: 'residential',
   activeTool: { kind: 'select' },
   selectedBuildingId: null,
-  city: loadInitialCity(),
+  city: INITIAL_LOAD.city,
   neighbors: createNeighborTowns(),
   visitingSlug: null,
   lighting: 'day',
@@ -102,6 +140,9 @@ export const useGameStore = create<GameStore>((set, get) => ({
   syncing: false,
   lastSyncSummary: null,
   toasts: [],
+  recovery: INITIAL_LOAD.recovery,
+  pendingImport: null,
+  storageIssue: INITIAL_LOAD.storageIssue,
   cameraCommand: null,
 
   startGame: () => {
@@ -169,6 +210,79 @@ export const useGameStore = create<GameStore>((set, get) => ({
   dismissToast: (id) =>
     set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
 
+  persistCity: (city) => {
+    // Overwriting the primary key now would destroy the corrupt payload before the player decided what to do with it.
+    if (get().recovery) return false;
+    const res = localCityRepository.save(city);
+    if (res.ok) {
+      if (get().storageIssue) set({ storageIssue: null });
+      return true;
+    }
+    if (get().storageIssue !== res.message) {
+      get().pushToast('error', res.message);
+    }
+    set({ storageIssue: res.message });
+    return false;
+  },
+
+  retrySave: () => {
+    if (get().persistCity(get().city)) {
+      get().pushToast('success', 'Progress saved to browser storage.');
+    }
+  },
+
+  exportCorruptSave: () => {
+    const { recovery } = get();
+    if (!recovery) return null;
+    set({ recovery: { ...recovery, exported: true } });
+    return recovery.raw;
+  },
+
+  recoverStartNew: () => {
+    const { recovery } = get();
+    if (!recovery) return;
+    if (recovery.backup === 'failed' && !recovery.exported) {
+      get().pushToast('error', 'Download the damaged save first. No backup copy could be stored.');
+      return;
+    }
+    const cleared = localCityRepository.clear();
+    const fresh = createStarterCityState();
+    set({ recovery: null, city: fresh, selectedBuildingId: null, activeTool: { kind: 'select' } });
+    if (!cleared.ok) {
+      set({ storageIssue: cleared.message });
+      get().pushToast('error', cleared.message);
+      return;
+    }
+    get().persistCity(fresh);
+    get().pushToast(
+      'warning',
+      recovery.backup === 'saved'
+        ? 'Started a new town. The damaged save is kept as a backup in browser storage.'
+        : 'Started a new town.',
+    );
+  },
+
+  confirmImport: () => {
+    const { pendingImport } = get();
+    if (!pendingImport) return;
+    set({
+      pendingImport: null,
+      recovery: null,
+      city: pendingImport,
+      selectedBuildingId: null,
+      activeTool: { kind: 'select' },
+      visitingSlug: null,
+    });
+    get().persistCity(pendingImport);
+    get().pushToast('success', `Loaded town "${pendingImport.name}".`);
+  },
+
+  cancelImport: () => {
+    if (!get().pendingImport) return;
+    set({ pendingImport: null });
+    get().pushToast('info', 'Import cancelled. Your current town is unchanged.');
+  },
+
   handleTileClick: (gx, gy, buildingIdAtTile) => {
     const { activeTool, visitingSlug, city } = get();
     if (visitingSlug) {
@@ -192,7 +306,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
         get().pushToast('error', res.message);
         return;
       }
-      localCityRepository.save(res.state);
+      get().persistCity(res.state);
       soundFx.playPlace();
       set({
         city: res.state,
@@ -227,7 +341,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       get().pushToast('error', res.message);
       return;
     }
-    localCityRepository.save(res.state);
+    get().persistCity(res.state);
     soundFx.playPlace();
     set({ city: res.state });
     get().pushToast('success', res.message);
@@ -246,7 +360,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       get().pushToast('error', res.message);
       return;
     }
-    localCityRepository.save(res.state);
+    get().persistCity(res.state);
     soundFx.playUpgrade();
     set({ city: res.state });
     get().pushToast('success', res.message);
@@ -263,7 +377,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       get().pushToast('error', res.message);
       return;
     }
-    localCityRepository.save(res.state);
+    get().persistCity(res.state);
     soundFx.playSelect();
     set({ city: res.state });
   },
@@ -275,7 +389,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       get().pushToast('error', res.message);
       return;
     }
-    localCityRepository.save(res.state);
+    get().persistCity(res.state);
     soundFx.playDemolish();
     set({
       city: res.state,
@@ -297,7 +411,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       get().pushToast('error', res.message);
       return;
     }
-    localCityRepository.save(res.state);
+    get().persistCity(res.state);
     soundFx.playComplete();
     set({ city: res.state });
     get().pushToast('success', res.message);
@@ -307,7 +421,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const { city } = get();
     const { state, completedIds } = completeFinishedConstructions(city, Date.now());
     if (completedIds.length > 0) {
-      localCityRepository.save(state);
+      get().persistCity(state);
       soundFx.playComplete();
       set({ city: state });
       get().pushToast(
@@ -341,7 +455,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
         ...nextState,
         demoBatchIndex: repeatLast ? city.demoBatchIndex : Math.min(total, city.demoBatchIndex + 1),
       };
-      localCityRepository.save(finalState);
+      get().persistCity(finalState);
       set({ city: finalState, lastSyncSummary: summary, syncing: false });
 
       if (summary.ingested > 0) {
@@ -389,15 +503,16 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const trimmed = name.trim().slice(0, 28);
     if (!trimmed) return;
     const next = { ...get().city, name: trimmed, updatedAt: new Date().toISOString() };
-    localCityRepository.save(next);
+    get().persistCity(next);
     set({ city: next });
     get().pushToast('success', `Town renamed to ${trimmed}.`);
   },
 
   resetCity: () => {
-    localCityRepository.clear();
+    const cleared = localCityRepository.clear();
+    if (!cleared.ok) get().pushToast('error', cleared.message);
     const fresh = createStarterCityState();
-    localCityRepository.save(fresh);
+    get().persistCity(fresh);
     set({
       city: fresh,
       selectedBuildingId: null,
@@ -408,28 +523,23 @@ export const useGameStore = create<GameStore>((set, get) => ({
     get().pushToast('warning', 'Town reset to starter plot.');
   },
 
-  importCityJson: (jsonText) => {
+  requestImport: (jsonText) => {
+    let parsed: unknown;
     try {
-      const parsed: unknown = JSON.parse(jsonText);
-      const valid = validateCityState(parsed);
-      if (!valid) {
-        get().pushToast('error', 'Invalid DevTown save file.');
-        return false;
-      }
-      localCityRepository.save(valid);
-      set({
-        city: valid,
-        selectedBuildingId: null,
-        activeTool: { kind: 'select' },
-        visitingSlug: null,
-      });
-      get().pushToast('success', `Loaded town "${valid.name}".`);
-      return true;
+      parsed = JSON.parse(jsonText);
     } catch {
-      get().pushToast('error', 'Could not parse JSON backup.');
+      get().pushToast('error', 'Could not parse JSON backup. Your current town is unchanged.');
       return false;
     }
+    const valid = validateCityState(parsed);
+    if (!valid) {
+      get().pushToast('error', 'Invalid DevTown save file. Your current town is unchanged.');
+      return false;
+    }
+    set({ pendingImport: valid });
+    // Nothing playable exists while recovering, so there is no progress to overwrite.
+    if (get().recovery) get().confirmImport();
+    return true;
   },
-
   exportCityJson: () => JSON.stringify(get().city, null, 2),
 }));

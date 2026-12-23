@@ -1,0 +1,710 @@
+{
+  "days": 365,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "resources": [
+    "materials",
+    "coins",
+    "research",
+    "xp"
+  ],
+  "profiles": {
+    "casual": "Casual (about 2 active days/week)",
+    "regular": "Regular (about 5 active days/week)",
+    "high": "Highly active (nearly daily, bursts)",
+    "zero": "Zero activity (never contributes)",
+    "spammer": "Adversary: spam every type every day",
+    "replayer": "Adversary: regular developer re-syncing all history daily",
+    "alt": "Adversary: throwaway account with one commit on 3-4 days/week (team ship-week farming)",
+    "forger": "Adversary: no activity, forges active-day bonus events"
+  },
+  "results": {
+    "baseline-1.0.0": {
+      "zero": {
+        "levelDay": {
+          "1": 0,
+          "2": 0,
+          "3": null,
+          "4": null,
+          "5": null,
+          "6": null,
+          "7": null
+        },
+        "incomePerDay": 0.4,
+        "incomePerActiveDay": 0,
+        "peakDayIncome": 140,
+        "dividendSharePct": 0,
+        "stockInDaysOfIncome": 263.3,
+        "completionDay": null,
+        "stalledDays": 364,
+        "blockedDaysByResource": {
+          "materials": 364,
+          "coins": 0,
+          "research": 0
+        },
+        "finalPopulation": 6,
+        "finalHappiness": 100,
+        "finalBuildings": 11,
+        "eventsRewarded": 0,
+        "eventsCapped": 0,
+        "eventsReplayOfCapped": 0,
+        "eventsDuplicate": 0,
+        "eventsRejectedType": 0,
+        "ledgerReconciles": true,
+        "levelAt": {
+          "7": 2,
+          "14": 2,
+          "30": 2,
+          "60": 2,
+          "90": 2,
+          "180": 2,
+          "365": 2
+        }
+      },
+      "casual": {
+        "levelDay": {
+          "1": 0,
+          "2": 0,
+          "3": 4,
+          "4": 11,
+          "5": 33,
+          "6": 70,
+          "7": 92
+        },
+        "incomePerDay": 46.1,
+        "incomePerActiveDay": 153.3,
+        "peakDayIncome": 955,
+        "dividendSharePct": 0,
+        "stockInDaysOfIncome": 69.2,
+        "completionDay": null,
+        "stalledDays": 346.3,
+        "blockedDaysByResource": {
+          "materials": 28,
+          "coins": 340,
+          "research": 0
+        },
+        "finalPopulation": 13,
+        "finalHappiness": 100,
+        "finalBuildings": 58.7,
+        "eventsRewarded": 343.3,
+        "eventsCapped": 0,
+        "eventsReplayOfCapped": 0,
+        "eventsDuplicate": 33.3,
+        "eventsRejectedType": 0,
+        "ledgerReconciles": true,
+        "levelAt": {
+          "7": 3,
+          "14": 4,
+          "30": 5,
+          "60": 6,
+          "90": 7,
+          "180": 7,
+          "365": 7
+        }
+      },
+      "regular": {
+        "levelDay": {
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 2,
+          "5": 3,
+          "6": 8,
+          "7": 10
+        },
+        "incomePerDay": 233.2,
+        "incomePerActiveDay": 338.3,
+        "peakDayIncome": 1355,
+        "dividendSharePct": 0,
+        "stockInDaysOfIncome": 199.1,
+        "completionDay": 136,
+        "stalledDays": 123.3,
+        "blockedDaysByResource": {
+          "materials": 7,
+          "coins": 118,
+          "research": 0
+        },
+        "finalPopulation": 13,
+        "finalHappiness": 100,
+        "finalBuildings": 83,
+        "eventsRewarded": 2372.7,
+        "eventsCapped": 0,
+        "eventsReplayOfCapped": 0,
+        "eventsDuplicate": 380,
+        "eventsRejectedType": 0,
+        "ledgerReconciles": true,
+        "levelAt": {
+          "7": 5,
+          "14": 7,
+          "30": 7,
+          "60": 7,
+          "90": 7,
+          "180": 7,
+          "365": 7
+        }
+      },
+      "high": {
+        "levelDay": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 1,
+          "5": 2,
+          "6": 4,
+          "7": 5
+        },
+        "incomePerDay": 651.1,
+        "incomePerActiveDay": 701.8,
+        "peakDayIncome": 1746,
+        "dividendSharePct": 0,
+        "stockInDaysOfIncome": 239.6,
+        "completionDay": 37,
+        "stalledDays": 16,
+        "blockedDaysByResource": {
+          "materials": 15,
+          "coins": 1,
+          "research": 0
+        },
+        "finalPopulation": 13,
+        "finalHappiness": 100,
+        "finalBuildings": 83,
+        "eventsRewarded": 7604.3,
+        "eventsCapped": 1265,
+        "eventsReplayOfCapped": 188.7,
+        "eventsDuplicate": 1131,
+        "eventsRejectedType": 0,
+        "ledgerReconciles": true,
+        "levelAt": {
+          "7": 7,
+          "14": 7,
+          "30": 7,
+          "60": 7,
+          "90": 7,
+          "180": 7,
+          "365": 7
+        }
+      },
+      "spammer": {
+        "levelDay": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 1,
+          "6": 2,
+          "7": 3
+        },
+        "incomePerDay": 1216.8,
+        "incomePerActiveDay": 1216.8,
+        "peakDayIncome": 1970,
+        "dividendSharePct": 0,
+        "stockInDaysOfIncome": 225.7,
+        "completionDay": 35,
+        "stalledDays": 16,
+        "blockedDaysByResource": {
+          "materials": 16,
+          "coins": 0,
+          "research": 0
+        },
+        "finalPopulation": 13,
+        "finalHappiness": 100,
+        "finalBuildings": 83,
+        "eventsRewarded": 12045,
+        "eventsCapped": 55845,
+        "eventsReplayOfCapped": 2434558,
+        "eventsDuplicate": 523221,
+        "eventsRejectedType": 0,
+        "ledgerReconciles": true,
+        "levelAt": {
+          "7": 7,
+          "14": 7,
+          "30": 7,
+          "60": 7,
+          "90": 7,
+          "180": 7,
+          "365": 7
+        }
+      },
+      "replayer": {
+        "levelDay": {
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 2,
+          "5": 6,
+          "6": 8,
+          "7": 11
+        },
+        "incomePerDay": 228.2,
+        "incomePerActiveDay": 336.8,
+        "peakDayIncome": 1235,
+        "dividendSharePct": 0,
+        "stockInDaysOfIncome": 196.9,
+        "completionDay": 151,
+        "stalledDays": 131,
+        "blockedDaysByResource": {
+          "materials": 0,
+          "coins": 131,
+          "research": 0
+        },
+        "finalPopulation": 13,
+        "finalHappiness": 100,
+        "finalBuildings": 83,
+        "eventsRewarded": 2338,
+        "eventsCapped": 0,
+        "eventsReplayOfCapped": 0,
+        "eventsDuplicate": 538361,
+        "eventsRejectedType": 0,
+        "ledgerReconciles": true,
+        "levelAt": {
+          "7": 5,
+          "14": 7,
+          "30": 7,
+          "60": 7,
+          "90": 7,
+          "180": 7,
+          "365": 7
+        }
+      },
+      "forger": {
+        "levelDay": {
+          "1": 0,
+          "2": 0,
+          "3": 3,
+          "4": 8,
+          "5": 15,
+          "6": 26,
+          "7": 37
+        },
+        "incomePerDay": 81.8,
+        "incomePerActiveDay": 0,
+        "peakDayIncome": 835,
+        "dividendSharePct": 0,
+        "stockInDaysOfIncome": 86.6,
+        "completionDay": 324,
+        "stalledDays": 308,
+        "blockedDaysByResource": {
+          "materials": 308,
+          "coins": 0,
+          "research": 0
+        },
+        "finalPopulation": 13,
+        "finalHappiness": 100,
+        "finalBuildings": 83,
+        "eventsRewarded": 365,
+        "eventsCapped": 0,
+        "eventsReplayOfCapped": 0,
+        "eventsDuplicate": 0,
+        "eventsRejectedType": 0,
+        "ledgerReconciles": true,
+        "levelAt": {
+          "7": 3,
+          "14": 4,
+          "30": 6,
+          "60": 7,
+          "90": 7,
+          "180": 7,
+          "365": 7
+        }
+      },
+      "alt": {
+        "levelDay": {
+          "1": 0,
+          "2": 0,
+          "3": null,
+          "4": null,
+          "5": null,
+          "6": null,
+          "7": null
+        },
+        "incomePerDay": 11.7,
+        "incomePerActiveDay": 20,
+        "peakDayIncome": 140,
+        "dividendSharePct": 0,
+        "stockInDaysOfIncome": 357.5,
+        "completionDay": null,
+        "stalledDays": 364,
+        "blockedDaysByResource": {
+          "materials": 3,
+          "coins": 364,
+          "research": 0
+        },
+        "finalPopulation": 6,
+        "finalHappiness": 100,
+        "finalBuildings": 11,
+        "eventsRewarded": 206,
+        "eventsCapped": 0,
+        "eventsReplayOfCapped": 0,
+        "eventsDuplicate": 0,
+        "eventsRejectedType": 0,
+        "ledgerReconciles": true,
+        "levelAt": {
+          "7": 2,
+          "14": 2,
+          "30": 2,
+          "60": 2,
+          "90": 2,
+          "180": 2,
+          "365": 2
+        }
+      }
+    },
+    "proposed-1.1.0-alpha": {
+      "zero": {
+        "levelDay": {
+          "1": 0,
+          "2": 0,
+          "3": null,
+          "4": null,
+          "5": null,
+          "6": null,
+          "7": null,
+          "8": null,
+          "9": null,
+          "10": null
+        },
+        "incomePerDay": 17.8,
+        "incomePerActiveDay": 0,
+        "peakDayIncome": 161,
+        "dividendSharePct": 98,
+        "stockInDaysOfIncome": 172.5,
+        "completionDay": null,
+        "stalledDays": 228,
+        "blockedDaysByResource": {
+          "materials": 228,
+          "coins": 0,
+          "research": 0
+        },
+        "finalPopulation": 39,
+        "finalHappiness": 85,
+        "finalBuildings": 45,
+        "eventsRewarded": 0,
+        "eventsCapped": 0,
+        "eventsReplayOfCapped": 0,
+        "eventsDuplicate": 0,
+        "eventsRejectedType": 0,
+        "ledgerReconciles": true,
+        "levelAt": {
+          "7": 2,
+          "14": 2,
+          "30": 2,
+          "60": 2,
+          "90": 2,
+          "180": 2,
+          "365": 2
+        }
+      },
+      "casual": {
+        "levelDay": {
+          "1": 0,
+          "2": 0,
+          "3": 4,
+          "4": 18,
+          "5": 70,
+          "6": 131,
+          "7": 184,
+          "8": 316,
+          "9": null,
+          "10": null
+        },
+        "incomePerDay": 93.3,
+        "incomePerActiveDay": 218,
+        "peakDayIncome": 1421,
+        "dividendSharePct": 47,
+        "stockInDaysOfIncome": 17.3,
+        "completionDay": null,
+        "stalledDays": 349,
+        "blockedDaysByResource": {
+          "materials": 266,
+          "coins": 203,
+          "research": 0
+        },
+        "finalPopulation": 532.7,
+        "finalHappiness": 98.7,
+        "finalBuildings": 79,
+        "eventsRewarded": 246.3,
+        "eventsCapped": 0,
+        "eventsReplayOfCapped": 0,
+        "eventsDuplicate": 24.3,
+        "eventsRejectedType": 106,
+        "ledgerReconciles": true,
+        "levelAt": {
+          "7": 3,
+          "14": 3,
+          "30": 4,
+          "60": 5,
+          "90": 5,
+          "180": 7,
+          "365": 8
+        }
+      },
+      "regular": {
+        "levelDay": {
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 2,
+          "5": 8,
+          "6": 15,
+          "7": 25,
+          "8": 45,
+          "9": 71,
+          "10": 124
+        },
+        "incomePerDay": 356.5,
+        "incomePerActiveDay": 486.6,
+        "peakDayIncome": 2254,
+        "dividendSharePct": 20,
+        "stockInDaysOfIncome": 44.7,
+        "completionDay": null,
+        "stalledDays": 197,
+        "blockedDaysByResource": {
+          "materials": 51,
+          "coins": 173,
+          "research": 1
+        },
+        "finalPopulation": 632.7,
+        "finalHappiness": 99.3,
+        "finalBuildings": 71,
+        "eventsRewarded": 2128.7,
+        "eventsCapped": 0,
+        "eventsReplayOfCapped": 0,
+        "eventsDuplicate": 341.7,
+        "eventsRejectedType": 282.3,
+        "ledgerReconciles": true,
+        "levelAt": {
+          "7": 4,
+          "14": 5,
+          "30": 7,
+          "60": 8,
+          "90": 9,
+          "180": 10,
+          "365": 10
+        }
+      },
+      "high": {
+        "levelDay": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 1,
+          "5": 3,
+          "6": 6,
+          "7": 10,
+          "8": 16,
+          "9": 26,
+          "10": 38
+        },
+        "incomePerDay": 827.6,
+        "incomePerActiveDay": 887,
+        "peakDayIncome": 2793,
+        "dividendSharePct": 9,
+        "stockInDaysOfIncome": 101.9,
+        "completionDay": 256,
+        "stalledDays": 86,
+        "blockedDaysByResource": {
+          "materials": 86,
+          "coins": 0,
+          "research": 0
+        },
+        "finalPopulation": 590.7,
+        "finalHappiness": 100,
+        "finalBuildings": 71,
+        "eventsRewarded": 6469.3,
+        "eventsCapped": 2063.3,
+        "eventsReplayOfCapped": 297,
+        "eventsDuplicate": 972.7,
+        "eventsRejectedType": 386.7,
+        "ledgerReconciles": true,
+        "levelAt": {
+          "7": 6,
+          "14": 7,
+          "30": 9,
+          "60": 10,
+          "90": 10,
+          "180": 10,
+          "365": 10
+        }
+      },
+      "spammer": {
+        "levelDay": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 1,
+          "6": 3,
+          "7": 5,
+          "8": 9,
+          "9": 14,
+          "10": 21
+        },
+        "incomePerDay": 1422.4,
+        "incomePerActiveDay": 1422.4,
+        "peakDayIncome": 3014,
+        "dividendSharePct": 5,
+        "stockInDaysOfIncome": 161.5,
+        "completionDay": 188,
+        "stalledDays": 57,
+        "blockedDaysByResource": {
+          "materials": 57,
+          "coins": 0,
+          "research": 0
+        },
+        "finalPopulation": 576,
+        "finalHappiness": 100,
+        "finalBuildings": 71,
+        "eventsRewarded": 10585,
+        "eventsCapped": 56940,
+        "eventsReplayOfCapped": 2482461,
+        "eventsDuplicate": 459324,
+        "eventsRejectedType": 8080,
+        "ledgerReconciles": true,
+        "levelAt": {
+          "7": 7,
+          "14": 8,
+          "30": 10,
+          "60": 10,
+          "90": 10,
+          "180": 10,
+          "365": 10
+        }
+      },
+      "replayer": {
+        "levelDay": {
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 2,
+          "5": 8,
+          "6": 15,
+          "7": 29,
+          "8": 45,
+          "9": 84,
+          "10": 134
+        },
+        "incomePerDay": 350.1,
+        "incomePerActiveDay": 485.4,
+        "peakDayIncome": 2254,
+        "dividendSharePct": 20,
+        "stockInDaysOfIncome": 38.6,
+        "completionDay": null,
+        "stalledDays": 206,
+        "blockedDaysByResource": {
+          "materials": 49,
+          "coins": 187,
+          "research": 0
+        },
+        "finalPopulation": 657,
+        "finalHappiness": 99,
+        "finalBuildings": 71,
+        "eventsRewarded": 2097,
+        "eventsCapped": 0,
+        "eventsReplayOfCapped": 0,
+        "eventsDuplicate": 485152,
+        "eventsRejectedType": 4444,
+        "ledgerReconciles": true,
+        "levelAt": {
+          "7": 4,
+          "14": 5,
+          "30": 7,
+          "60": 8,
+          "90": 9,
+          "180": 10,
+          "365": 10
+        }
+      },
+      "forger": {
+        "levelDay": {
+          "1": 0,
+          "2": 0,
+          "3": null,
+          "4": null,
+          "5": null,
+          "6": null,
+          "7": null,
+          "8": null,
+          "9": null,
+          "10": null
+        },
+        "incomePerDay": 17.8,
+        "incomePerActiveDay": 0,
+        "peakDayIncome": 161,
+        "dividendSharePct": 98,
+        "stockInDaysOfIncome": 172.5,
+        "completionDay": null,
+        "stalledDays": 228,
+        "blockedDaysByResource": {
+          "materials": 228,
+          "coins": 0,
+          "research": 0
+        },
+        "finalPopulation": 39,
+        "finalHappiness": 85,
+        "finalBuildings": 45,
+        "eventsRewarded": 0,
+        "eventsCapped": 0,
+        "eventsReplayOfCapped": 0,
+        "eventsDuplicate": 0,
+        "eventsRejectedType": 365,
+        "ledgerReconciles": true,
+        "levelAt": {
+          "7": 2,
+          "14": 2,
+          "30": 2,
+          "60": 2,
+          "90": 2,
+          "180": 2,
+          "365": 2
+        }
+      },
+      "alt": {
+        "levelDay": {
+          "1": 0,
+          "2": 0,
+          "3": 107,
+          "4": 277,
+          "5": null,
+          "6": null,
+          "7": null,
+          "8": null,
+          "9": null,
+          "10": null
+        },
+        "incomePerDay": 38.7,
+        "incomePerActiveDay": 51.1,
+        "peakDayIncome": 445,
+        "dividendSharePct": 56,
+        "stockInDaysOfIncome": 125.7,
+        "completionDay": null,
+        "stalledDays": 271,
+        "blockedDaysByResource": {
+          "materials": 18,
+          "coins": 266,
+          "research": 0
+        },
+        "finalPopulation": 188,
+        "finalHappiness": 90,
+        "finalBuildings": 59,
+        "eventsRewarded": 206,
+        "eventsCapped": 0,
+        "eventsReplayOfCapped": 0,
+        "eventsDuplicate": 0,
+        "eventsRejectedType": 0,
+        "ledgerReconciles": true,
+        "levelAt": {
+          "7": 2,
+          "14": 2,
+          "30": 2,
+          "60": 2,
+          "90": 2,
+          "180": 3,
+          "365": 4
+        }
+      }
+    }
+  }
+}

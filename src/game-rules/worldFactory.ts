@@ -139,6 +139,7 @@ export function createStarterCityState(nowMs = Date.now()): CityState {
     ],
     processedEventKeys: [],
     dailyEventCounts: {},
+    dailyCappedCounts: {},
     calendarClaimedDays: [],
     unlockedAchievements: [],
     unlockedTechnologies: [],

@@ -13,7 +13,8 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/game-rules/gameRules.test.ts",
+    "test": "tsx --test src/game-rules/gameRules.test.ts src/services/cityRepository.test.ts src/store/persistence.store.test.ts src/store/persistence.recovery.test.ts",
+    "test:e2e": "playwright test",
     "check": "npm run lint && npm run test && npm run build"
   },
   "dependencies": {
@@ -30,6 +31,8 @@
     "zustand": "^5.1.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
@@ -37,7 +40,6 @@
     "esbuild": "^0.28.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
-    "typescript": "^7.0.2",
-    "@types/express": "^4.17.21"
+    "typescript": "^7.0.2"
   }
 }

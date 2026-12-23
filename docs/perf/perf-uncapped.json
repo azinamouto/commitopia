@@ -1,0 +1,270 @@
+{
+  "mode": "uncapped (no vsync)",
+  "browserVersion": "161.0.8219.4",
+  "startedAt": "2026-12-23T17:23:19.993Z",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+    "devicePixelRatio": 1,
+    "hardwareConcurrency": 8,
+    "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "webglVendor": "Google Inc. (Google)"
+  },
+  "load": {
+    "runs": [
+      {
+        "run": 1,
+        "wallLoadEventMs": 491,
+        "wallCanvasVisibleMs": 573,
+        "domContentLoadedMs": 232.70000004768372,
+        "loadEventEndMs": 486,
+        "fcpMs": 320,
+        "resourceCount": 3,
+        "transferBytes": 519631,
+        "decodedBytes": 1928502
+      },
+      {
+        "run": 2,
+        "wallLoadEventMs": 475,
+        "wallCanvasVisibleMs": 549,
+        "domContentLoadedMs": 247.10000002384186,
+        "loadEventEndMs": 471.89999997615814,
+        "fcpMs": 336,
+        "resourceCount": 3,
+        "transferBytes": 519512,
+        "decodedBytes": 1927316
+      },
+      {
+        "run": 3,
+        "wallLoadEventMs": 459,
+        "wallCanvasVisibleMs": 535,
+        "domContentLoadedMs": 230.69999998807907,
+        "loadEventEndMs": 455.5,
+        "fcpMs": 316,
+        "resourceCount": 3,
+        "transferBytes": 519512,
+        "decodedBytes": 1927316
+      },
+      {
+        "run": 4,
+        "wallLoadEventMs": 468,
+        "wallCanvasVisibleMs": 526,
+        "domContentLoadedMs": 239.20000004768372,
+        "loadEventEndMs": 464.4000000357628,
+        "fcpMs": 320,
+        "resourceCount": 3,
+        "transferBytes": 519512,
+        "decodedBytes": 1927316
+      },
+      {
+        "run": 5,
+        "wallLoadEventMs": 430,
+        "wallCanvasVisibleMs": 491,
+        "domContentLoadedMs": 224.5,
+        "loadEventEndMs": 427.19999998807907,
+        "fcpMs": 292,
+        "resourceCount": 3,
+        "transferBytes": 519512,
+        "decodedBytes": 1927316
+      }
+    ],
+    "median": {
+      "domContentLoadedMs": 232.7,
+      "fcpMs": 320,
+      "loadEventEndMs": 464.4,
+      "canvasVisibleMs": 535,
+      "transferBytes": 519512,
+      "decodedBytes": 1927316
+    }
+  },
+  "idle10s": {
+    "frames": 1395,
+    "durationMs": 10011,
+    "avgFps": 139.35,
+    "frameMs": {
+      "mean": 7.18,
+      "p50": 7.2,
+      "p95": 8.8,
+      "p99": 11,
+      "max": 24.3
+    },
+    "framesOver20ms": 1,
+    "framesOver33ms": 0,
+    "framesOver50ms": 0,
+    "heapAtStart": {
+      "usedMB": 13.85,
+      "totalMB": 19.75
+    },
+    "heapAfter": {
+      "usedMB": 13.7,
+      "totalMB": 21
+    }
+  },
+  "pan": {
+    "frames": 3573,
+    "durationMs": 26573,
+    "avgFps": 134.46,
+    "frameMs": {
+      "mean": 7.44,
+      "p50": 7.5,
+      "p95": 9.9,
+      "p99": 12,
+      "max": 15.8
+    },
+    "framesOver20ms": 0,
+    "framesOver33ms": 0,
+    "framesOver50ms": 0
+  },
+  "zoom": {
+    "frames": 412,
+    "durationMs": 3083,
+    "avgFps": 133.62,
+    "frameMs": {
+      "mean": 7.48,
+      "p50": 7.5,
+      "p95": 9.3,
+      "p99": 10.6,
+      "max": 13.2
+    },
+    "framesOver20ms": 0,
+    "framesOver33ms": 0,
+    "framesOver50ms": 0
+  },
+  "keyboardPan": {
+    "frames": 443,
+    "durationMs": 2021,
+    "avgFps": 219.22,
+    "frameMs": {
+      "mean": 4.56,
+      "p50": 4.5,
+      "p95": 6.5,
+      "p99": 7.8,
+      "max": 11.5
+    },
+    "framesOver20ms": 0,
+    "framesOver33ms": 0,
+    "framesOver50ms": 0
+  },
+  "heapAfterInteraction": {
+    "usedMB": 14.61,
+    "totalMB": 22.5
+  },
+  "consoleErrorsProd": [],
+  "placementStarter": {
+    "buildingCountBefore": 11,
+    "requested": 3,
+    "candidateTiles": 12,
+    "placed": 3,
+    "failedClicks": 0,
+    "clickToStateMs": {
+      "min": 108.7,
+      "median": 110.7,
+      "max": 114.5
+    },
+    "frames": {
+      "frames": 112,
+      "durationMs": 971,
+      "avgFps": 115.4,
+      "frameMs": {
+        "mean": 8.67,
+        "p50": 8.3,
+        "p95": 9.8,
+        "p99": 17.2,
+        "max": 55.1
+      },
+      "framesOver20ms": 1,
+      "framesOver33ms": 1,
+      "framesOver50ms": 1
+    }
+  },
+  "dense": {
+    "injected": {
+      "added": 174,
+      "totalExpected": 188
+    },
+    "loaded": {
+      "buildings": 188,
+      "unlocked": 16
+    },
+    "heap": {
+      "usedMB": 26.94,
+      "totalMB": 32.73
+    },
+    "idle8s": {
+      "frames": 858,
+      "durationMs": 8000,
+      "avgFps": 107.25,
+      "frameMs": {
+        "mean": 9.32,
+        "p50": 9.4,
+        "p95": 11.1,
+        "p99": 14.7,
+        "max": 18.2
+      },
+      "framesOver20ms": 0,
+      "framesOver33ms": 0,
+      "framesOver50ms": 0
+    },
+    "pan": {
+      "frames": 2682,
+      "durationMs": 24545,
+      "avgFps": 109.27,
+      "frameMs": {
+        "mean": 9.15,
+        "p50": 9.2,
+        "p95": 11.5,
+        "p99": 14.1,
+        "max": 17.5
+      },
+      "framesOver20ms": 0,
+      "framesOver33ms": 0,
+      "framesOver50ms": 0
+    },
+    "zoom": {
+      "frames": 354,
+      "durationMs": 3195,
+      "avgFps": 110.81,
+      "frameMs": {
+        "mean": 9.02,
+        "p50": 9.2,
+        "p95": 10.6,
+        "p99": 12.8,
+        "max": 14.6
+      },
+      "framesOver20ms": 0,
+      "framesOver33ms": 0,
+      "framesOver50ms": 0
+    },
+    "placement": {
+      "requested": 3,
+      "candidateTiles": 12,
+      "placed": 3,
+      "failedClicks": 0,
+      "clickToStateMs": {
+        "min": 109.8,
+        "median": 116.8,
+        "max": 121.1
+      },
+      "frames": {
+        "frames": 95,
+        "durationMs": 1038,
+        "avgFps": 91.56,
+        "frameMs": {
+          "mean": 10.92,
+          "p50": 11,
+          "p95": 12.3,
+          "p99": 29.6,
+          "max": 29.6
+        },
+        "framesOver20ms": 3,
+        "framesOver33ms": 0,
+        "framesOver50ms": 0
+      }
+    },
+    "heapAfter": {
+      "usedMB": 15.67,
+      "totalMB": 33.82
+    }
+  },
+  "consoleErrorsE2eBuild": [],
+  "finishedAt": "2026-12-23T17:24:51.590Z"
+}

@@ -1,0 +1,4122 @@
+{
+  "baseline-1.0.0/zero": [
+    {
+      "day": 7,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 14,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 21,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 28,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 30,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 35,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 42,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 49,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 56,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 60,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 63,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 70,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 77,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 84,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 90,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 91,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 98,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 105,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 112,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 119,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 126,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 133,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 140,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 147,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 154,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 161,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 168,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 175,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 180,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 182,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 189,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 196,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 203,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 210,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 217,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 224,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 231,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 238,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 245,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 252,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 259,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 266,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 273,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 280,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 287,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 294,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 301,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 308,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 315,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 322,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 329,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 336,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 343,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 350,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 357,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 364,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 365,
+      "level": 2,
+      "stockValue": 101,
+      "incomeValue": 0,
+      "buildings": 11,
+      "population": 6,
+      "happiness": 100
+    }
+  ],
+  "baseline-1.0.0/casual": [
+    {
+      "day": 7,
+      "level": 3,
+      "stockValue": 164,
+      "incomeValue": 135,
+      "buildings": 22,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 14,
+      "level": 4,
+      "stockValue": 200,
+      "incomeValue": 0,
+      "buildings": 30,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 21,
+      "level": 5,
+      "stockValue": 271,
+      "incomeValue": 550,
+      "buildings": 40,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 28,
+      "level": 5,
+      "stockValue": 302,
+      "incomeValue": 235,
+      "buildings": 42,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 30,
+      "level": 5,
+      "stockValue": 302,
+      "incomeValue": 0,
+      "buildings": 42,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 35,
+      "level": 6,
+      "stockValue": 453,
+      "incomeValue": 0,
+      "buildings": 44,
+      "population": 9,
+      "happiness": 100
+    },
+    {
+      "day": 42,
+      "level": 6,
+      "stockValue": 539,
+      "incomeValue": 0,
+      "buildings": 44,
+      "population": 9,
+      "happiness": 100
+    },
+    {
+      "day": 49,
+      "level": 6,
+      "stockValue": 539,
+      "incomeValue": 0,
+      "buildings": 44,
+      "population": 9,
+      "happiness": 100
+    },
+    {
+      "day": 56,
+      "level": 6,
+      "stockValue": 539,
+      "incomeValue": 0,
+      "buildings": 44,
+      "population": 9,
+      "happiness": 100
+    },
+    {
+      "day": 60,
+      "level": 6,
+      "stockValue": 539,
+      "incomeValue": 0,
+      "buildings": 44,
+      "population": 9,
+      "happiness": 100
+    },
+    {
+      "day": 63,
+      "level": 7,
+      "stockValue": 645,
+      "incomeValue": 0,
+      "buildings": 44,
+      "population": 9,
+      "happiness": 100
+    },
+    {
+      "day": 70,
+      "level": 7,
+      "stockValue": 653,
+      "incomeValue": 135,
+      "buildings": 44,
+      "population": 9,
+      "happiness": 100
+    },
+    {
+      "day": 77,
+      "level": 7,
+      "stockValue": 748,
+      "incomeValue": 95,
+      "buildings": 44,
+      "population": 9,
+      "happiness": 100
+    },
+    {
+      "day": 84,
+      "level": 7,
+      "stockValue": 819,
+      "incomeValue": 0,
+      "buildings": 44,
+      "population": 9,
+      "happiness": 100
+    },
+    {
+      "day": 90,
+      "level": 7,
+      "stockValue": 813,
+      "incomeValue": 40,
+      "buildings": 44,
+      "population": 9,
+      "happiness": 100
+    },
+    {
+      "day": 91,
+      "level": 7,
+      "stockValue": 813,
+      "incomeValue": 0,
+      "buildings": 44,
+      "population": 9,
+      "happiness": 100
+    },
+    {
+      "day": 98,
+      "level": 7,
+      "stockValue": 839,
+      "incomeValue": 0,
+      "buildings": 44,
+      "population": 9,
+      "happiness": 100
+    },
+    {
+      "day": 105,
+      "level": 7,
+      "stockValue": 840,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 9,
+      "happiness": 100
+    },
+    {
+      "day": 112,
+      "level": 7,
+      "stockValue": 1018,
+      "incomeValue": 205,
+      "buildings": 45,
+      "population": 9,
+      "happiness": 100
+    },
+    {
+      "day": 119,
+      "level": 7,
+      "stockValue": 1130,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 126,
+      "level": 7,
+      "stockValue": 1154,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 133,
+      "level": 7,
+      "stockValue": 1154,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 140,
+      "level": 7,
+      "stockValue": 1180,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 147,
+      "level": 7,
+      "stockValue": 1178,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 154,
+      "level": 7,
+      "stockValue": 1181,
+      "incomeValue": 135,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 161,
+      "level": 7,
+      "stockValue": 1248,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 168,
+      "level": 7,
+      "stockValue": 1320,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 175,
+      "level": 7,
+      "stockValue": 1472,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 180,
+      "level": 7,
+      "stockValue": 1475,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 182,
+      "level": 7,
+      "stockValue": 1475,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 189,
+      "level": 7,
+      "stockValue": 1636,
+      "incomeValue": 135,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 196,
+      "level": 7,
+      "stockValue": 1622,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 203,
+      "level": 7,
+      "stockValue": 1622,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 210,
+      "level": 7,
+      "stockValue": 1737,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 217,
+      "level": 7,
+      "stockValue": 1746,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 224,
+      "level": 7,
+      "stockValue": 1899,
+      "incomeValue": 20,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 231,
+      "level": 7,
+      "stockValue": 1925,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 238,
+      "level": 7,
+      "stockValue": 2052,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 245,
+      "level": 7,
+      "stockValue": 2165,
+      "incomeValue": 150,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 252,
+      "level": 7,
+      "stockValue": 2203,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 259,
+      "level": 7,
+      "stockValue": 2366,
+      "incomeValue": 75,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 266,
+      "level": 7,
+      "stockValue": 2392,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 273,
+      "level": 7,
+      "stockValue": 2392,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 280,
+      "level": 7,
+      "stockValue": 2582,
+      "incomeValue": 95,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 287,
+      "level": 7,
+      "stockValue": 2483,
+      "incomeValue": 0,
+      "buildings": 47,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 294,
+      "level": 7,
+      "stockValue": 2483,
+      "incomeValue": 0,
+      "buildings": 47,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 301,
+      "level": 7,
+      "stockValue": 2506,
+      "incomeValue": 235,
+      "buildings": 51,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 308,
+      "level": 7,
+      "stockValue": 2453,
+      "incomeValue": 0,
+      "buildings": 53,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 315,
+      "level": 7,
+      "stockValue": 2499,
+      "incomeValue": 0,
+      "buildings": 53,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 322,
+      "level": 7,
+      "stockValue": 2584,
+      "incomeValue": 60,
+      "buildings": 56,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 329,
+      "level": 7,
+      "stockValue": 2712,
+      "incomeValue": 20,
+      "buildings": 59,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 336,
+      "level": 7,
+      "stockValue": 2709,
+      "incomeValue": 75,
+      "buildings": 59,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 343,
+      "level": 7,
+      "stockValue": 2808,
+      "incomeValue": 0,
+      "buildings": 59,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 350,
+      "level": 7,
+      "stockValue": 2772,
+      "incomeValue": 0,
+      "buildings": 59,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 357,
+      "level": 7,
+      "stockValue": 2904,
+      "incomeValue": 150,
+      "buildings": 59,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 364,
+      "level": 7,
+      "stockValue": 2904,
+      "incomeValue": 0,
+      "buildings": 59,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 365,
+      "level": 7,
+      "stockValue": 2904,
+      "incomeValue": 0,
+      "buildings": 59,
+      "population": 13,
+      "happiness": 100
+    }
+  ],
+  "baseline-1.0.0/regular": [
+    {
+      "day": 7,
+      "level": 5,
+      "stockValue": 499,
+      "incomeValue": 755,
+      "buildings": 41,
+      "population": 6,
+      "happiness": 100
+    },
+    {
+      "day": 14,
+      "level": 7,
+      "stockValue": 971,
+      "incomeValue": 65,
+      "buildings": 44,
+      "population": 9,
+      "happiness": 100
+    },
+    {
+      "day": 21,
+      "level": 7,
+      "stockValue": 1489,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 28,
+      "level": 7,
+      "stockValue": 1635,
+      "incomeValue": 75,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 30,
+      "level": 7,
+      "stockValue": 1941,
+      "incomeValue": 250,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 35,
+      "level": 7,
+      "stockValue": 2460,
+      "incomeValue": 490,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 42,
+      "level": 7,
+      "stockValue": 2803,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 49,
+      "level": 7,
+      "stockValue": 3506,
+      "incomeValue": 20,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 56,
+      "level": 7,
+      "stockValue": 4022,
+      "incomeValue": 0,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 60,
+      "level": 7,
+      "stockValue": 4090,
+      "incomeValue": 100,
+      "buildings": 49,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 63,
+      "level": 7,
+      "stockValue": 4323,
+      "incomeValue": 25,
+      "buildings": 50,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 70,
+      "level": 7,
+      "stockValue": 4550,
+      "incomeValue": 0,
+      "buildings": 54,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 77,
+      "level": 7,
+      "stockValue": 5486,
+      "incomeValue": 375,
+      "buildings": 56,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 84,
+      "level": 7,
+      "stockValue": 5776,
+      "incomeValue": 140,
+      "buildings": 59,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 90,
+      "level": 7,
+      "stockValue": 6112,
+      "incomeValue": 20,
+      "buildings": 59,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 91,
+      "level": 7,
+      "stockValue": 6147,
+      "incomeValue": 35,
+      "buildings": 59,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 98,
+      "level": 7,
+      "stockValue": 6689,
+      "incomeValue": 10,
+      "buildings": 59,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 105,
+      "level": 7,
+      "stockValue": 6821,
+      "incomeValue": 0,
+      "buildings": 59,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 112,
+      "level": 7,
+      "stockValue": 6821,
+      "incomeValue": 0,
+      "buildings": 59,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 119,
+      "level": 7,
+      "stockValue": 6962,
+      "incomeValue": 100,
+      "buildings": 59,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 126,
+      "level": 7,
+      "stockValue": 7235,
+      "incomeValue": 55,
+      "buildings": 70,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 133,
+      "level": 7,
+      "stockValue": 7387,
+      "incomeValue": 0,
+      "buildings": 81,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 140,
+      "level": 7,
+      "stockValue": 7914,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 147,
+      "level": 7,
+      "stockValue": 7856,
+      "incomeValue": 20,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 154,
+      "level": 7,
+      "stockValue": 8384,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 161,
+      "level": 7,
+      "stockValue": 9404,
+      "incomeValue": 120,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 168,
+      "level": 7,
+      "stockValue": 10629,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 175,
+      "level": 7,
+      "stockValue": 12189,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 180,
+      "level": 7,
+      "stockValue": 13244,
+      "incomeValue": 330,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 182,
+      "level": 7,
+      "stockValue": 13274,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 189,
+      "level": 7,
+      "stockValue": 14014,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 196,
+      "level": 7,
+      "stockValue": 15529,
+      "incomeValue": 190,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 203,
+      "level": 7,
+      "stockValue": 16769,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 210,
+      "level": 7,
+      "stockValue": 17924,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 217,
+      "level": 7,
+      "stockValue": 18994,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 224,
+      "level": 7,
+      "stockValue": 20124,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 231,
+      "level": 7,
+      "stockValue": 21394,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 238,
+      "level": 7,
+      "stockValue": 22914,
+      "incomeValue": 360,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 245,
+      "level": 7,
+      "stockValue": 24004,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 252,
+      "level": 7,
+      "stockValue": 25424,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 259,
+      "level": 7,
+      "stockValue": 26749,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 266,
+      "level": 7,
+      "stockValue": 27834,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 273,
+      "level": 7,
+      "stockValue": 28894,
+      "incomeValue": 25,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 280,
+      "level": 7,
+      "stockValue": 29994,
+      "incomeValue": 370,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 287,
+      "level": 7,
+      "stockValue": 30859,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 294,
+      "level": 7,
+      "stockValue": 32114,
+      "incomeValue": 85,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 301,
+      "level": 7,
+      "stockValue": 33299,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 308,
+      "level": 7,
+      "stockValue": 34584,
+      "incomeValue": 60,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 315,
+      "level": 7,
+      "stockValue": 36229,
+      "incomeValue": 20,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 322,
+      "level": 7,
+      "stockValue": 37704,
+      "incomeValue": 135,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 329,
+      "level": 7,
+      "stockValue": 38699,
+      "incomeValue": 25,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 336,
+      "level": 7,
+      "stockValue": 39694,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 343,
+      "level": 7,
+      "stockValue": 40774,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 350,
+      "level": 7,
+      "stockValue": 42364,
+      "incomeValue": 330,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 357,
+      "level": 7,
+      "stockValue": 44129,
+      "incomeValue": 340,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 364,
+      "level": 7,
+      "stockValue": 44749,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 365,
+      "level": 7,
+      "stockValue": 44939,
+      "incomeValue": 290,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    }
+  ],
+  "baseline-1.0.0/high": [
+    {
+      "day": 7,
+      "level": 7,
+      "stockValue": 2867,
+      "incomeValue": 1746,
+      "buildings": 44,
+      "population": 9,
+      "happiness": 100
+    },
+    {
+      "day": 14,
+      "level": 7,
+      "stockValue": 3326,
+      "incomeValue": 680,
+      "buildings": 45,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 21,
+      "level": 7,
+      "stockValue": 3433,
+      "incomeValue": 655,
+      "buildings": 59,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 28,
+      "level": 7,
+      "stockValue": 3678,
+      "incomeValue": 712,
+      "buildings": 77,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 30,
+      "level": 7,
+      "stockValue": 4088,
+      "incomeValue": 460,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 35,
+      "level": 7,
+      "stockValue": 4670,
+      "incomeValue": 615,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 42,
+      "level": 7,
+      "stockValue": 7134,
+      "incomeValue": 111,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 49,
+      "level": 7,
+      "stockValue": 10690,
+      "incomeValue": 538,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 56,
+      "level": 7,
+      "stockValue": 13424,
+      "incomeValue": 580,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 60,
+      "level": 7,
+      "stockValue": 15210,
+      "incomeValue": 10,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 63,
+      "level": 7,
+      "stockValue": 16780,
+      "incomeValue": 942,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 70,
+      "level": 7,
+      "stockValue": 19528,
+      "incomeValue": 784,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 77,
+      "level": 7,
+      "stockValue": 22447,
+      "incomeValue": 34,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 84,
+      "level": 7,
+      "stockValue": 25962,
+      "incomeValue": 675,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 90,
+      "level": 7,
+      "stockValue": 29461,
+      "incomeValue": 1014,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 91,
+      "level": 7,
+      "stockValue": 29966,
+      "incomeValue": 706,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 98,
+      "level": 7,
+      "stockValue": 33053,
+      "incomeValue": 457,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 105,
+      "level": 7,
+      "stockValue": 36230,
+      "incomeValue": 445,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 112,
+      "level": 7,
+      "stockValue": 39371,
+      "incomeValue": 556,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 119,
+      "level": 7,
+      "stockValue": 41959,
+      "incomeValue": 751,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 126,
+      "level": 7,
+      "stockValue": 45769,
+      "incomeValue": 1029,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 133,
+      "level": 7,
+      "stockValue": 49266,
+      "incomeValue": 660,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 140,
+      "level": 7,
+      "stockValue": 52754,
+      "incomeValue": 590,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 147,
+      "level": 7,
+      "stockValue": 56151,
+      "incomeValue": 926,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 154,
+      "level": 7,
+      "stockValue": 59968,
+      "incomeValue": 799,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 161,
+      "level": 7,
+      "stockValue": 63216,
+      "incomeValue": 605,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 168,
+      "level": 7,
+      "stockValue": 66645,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 175,
+      "level": 7,
+      "stockValue": 68991,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 180,
+      "level": 7,
+      "stockValue": 71365,
+      "incomeValue": 689,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 182,
+      "level": 7,
+      "stockValue": 72478,
+      "incomeValue": 675,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 189,
+      "level": 7,
+      "stockValue": 75960,
+      "incomeValue": 710,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 196,
+      "level": 7,
+      "stockValue": 79565,
+      "incomeValue": 654,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 203,
+      "level": 7,
+      "stockValue": 81870,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 210,
+      "level": 7,
+      "stockValue": 84079,
+      "incomeValue": 21,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 217,
+      "level": 7,
+      "stockValue": 86943,
+      "incomeValue": 446,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 224,
+      "level": 7,
+      "stockValue": 90541,
+      "incomeValue": 800,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 231,
+      "level": 7,
+      "stockValue": 93725,
+      "incomeValue": 615,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 238,
+      "level": 7,
+      "stockValue": 96502,
+      "incomeValue": 10,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 245,
+      "level": 7,
+      "stockValue": 100184,
+      "incomeValue": 792,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 252,
+      "level": 7,
+      "stockValue": 103216,
+      "incomeValue": 56,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 259,
+      "level": 7,
+      "stockValue": 106734,
+      "incomeValue": 590,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 266,
+      "level": 7,
+      "stockValue": 109731,
+      "incomeValue": 0,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 273,
+      "level": 7,
+      "stockValue": 113169,
+      "incomeValue": 369,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 280,
+      "level": 7,
+      "stockValue": 117299,
+      "incomeValue": 912,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 287,
+      "level": 7,
+      "stockValue": 120430,
+      "incomeValue": 480,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 294,
+      "level": 7,
+      "stockValue": 123808,
+      "incomeValue": 535,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 301,
+      "level": 7,
+      "stockValue": 126553,
+      "incomeValue": 579,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 308,
+      "level": 7,
+      "stockValue": 129639,
+      "incomeValue": 561,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 315,
+      "level": 7,
+      "stockValue": 132821,
+      "incomeValue": 1154,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 322,
+      "level": 7,
+      "stockValue": 135464,
+      "incomeValue": 690,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 329,
+      "level": 7,
+      "stockValue": 138756,
+      "incomeValue": 480,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 336,
+      "level": 7,
+      "stockValue": 142445,
+      "incomeValue": 570,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 343,
+      "level": 7,
+      "stockValue": 145858,
+      "incomeValue": 685,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 350,
+      "level": 7,
+      "stockValue": 148660,
+      "incomeValue": 10,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 357,
+      "level": 7,
+      "stockValue": 152461,
+      "incomeValue": 801,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 364,
+      "level": 7,
+      "stockValue": 155952,
+      "incomeValue": 556,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    },
+    {
+      "day": 365,
+      "level": 7,
+      "stockValue": 156460,
+      "incomeValue": 643,
+      "buildings": 83,
+      "population": 13,
+      "happiness": 100
+    }
+  ],
+  "proposed-1.1.0-alpha/zero": [
+    {
+      "day": 7,
+      "level": 2,
+      "stockValue": 241,
+      "incomeValue": 17,
+      "buildings": 7,
+      "population": 30,
+      "happiness": 83
+    },
+    {
+      "day": 14,
+      "level": 2,
+      "stockValue": 301,
+      "incomeValue": 17,
+      "buildings": 7,
+      "population": 31,
+      "happiness": 85
+    },
+    {
+      "day": 21,
+      "level": 2,
+      "stockValue": 290,
+      "incomeValue": 17,
+      "buildings": 9,
+      "population": 31,
+      "happiness": 85
+    },
+    {
+      "day": 28,
+      "level": 2,
+      "stockValue": 346,
+      "incomeValue": 17,
+      "buildings": 10,
+      "population": 31,
+      "happiness": 85
+    },
+    {
+      "day": 30,
+      "level": 2,
+      "stockValue": 315,
+      "incomeValue": 17,
+      "buildings": 11,
+      "population": 31,
+      "happiness": 85
+    },
+    {
+      "day": 35,
+      "level": 2,
+      "stockValue": 322,
+      "incomeValue": 17,
+      "buildings": 12,
+      "population": 31,
+      "happiness": 85
+    },
+    {
+      "day": 42,
+      "level": 2,
+      "stockValue": 378,
+      "incomeValue": 17,
+      "buildings": 13,
+      "population": 31,
+      "happiness": 85
+    },
+    {
+      "day": 49,
+      "level": 2,
+      "stockValue": 369,
+      "incomeValue": 17,
+      "buildings": 15,
+      "population": 36,
+      "happiness": 85
+    },
+    {
+      "day": 56,
+      "level": 2,
+      "stockValue": 415,
+      "incomeValue": 17,
+      "buildings": 15,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 60,
+      "level": 2,
+      "stockValue": 419,
+      "incomeValue": 17,
+      "buildings": 16,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 63,
+      "level": 2,
+      "stockValue": 405,
+      "incomeValue": 17,
+      "buildings": 17,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 70,
+      "level": 2,
+      "stockValue": 441,
+      "incomeValue": 17,
+      "buildings": 18,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 77,
+      "level": 2,
+      "stockValue": 412,
+      "incomeValue": 17,
+      "buildings": 20,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 84,
+      "level": 2,
+      "stockValue": 454,
+      "incomeValue": 17,
+      "buildings": 21,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 90,
+      "level": 2,
+      "stockValue": 440,
+      "incomeValue": 17,
+      "buildings": 23,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 91,
+      "level": 2,
+      "stockValue": 458,
+      "incomeValue": 17,
+      "buildings": 23,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 98,
+      "level": 2,
+      "stockValue": 461,
+      "incomeValue": 17,
+      "buildings": 25,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 105,
+      "level": 2,
+      "stockValue": 451,
+      "incomeValue": 17,
+      "buildings": 27,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 112,
+      "level": 2,
+      "stockValue": 474,
+      "incomeValue": 17,
+      "buildings": 28,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 119,
+      "level": 2,
+      "stockValue": 477,
+      "incomeValue": 17,
+      "buildings": 29,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 126,
+      "level": 2,
+      "stockValue": 486,
+      "incomeValue": 17,
+      "buildings": 30,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 133,
+      "level": 2,
+      "stockValue": 490,
+      "incomeValue": 17,
+      "buildings": 32,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 140,
+      "level": 2,
+      "stockValue": 526,
+      "incomeValue": 17,
+      "buildings": 33,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 147,
+      "level": 2,
+      "stockValue": 535,
+      "incomeValue": 17,
+      "buildings": 34,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 154,
+      "level": 2,
+      "stockValue": 543,
+      "incomeValue": 17,
+      "buildings": 35,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 161,
+      "level": 2,
+      "stockValue": 547,
+      "incomeValue": 17,
+      "buildings": 36,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 168,
+      "level": 2,
+      "stockValue": 551,
+      "incomeValue": 17,
+      "buildings": 38,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 175,
+      "level": 2,
+      "stockValue": 639,
+      "incomeValue": 17,
+      "buildings": 38,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 180,
+      "level": 2,
+      "stockValue": 632,
+      "incomeValue": 17,
+      "buildings": 39,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 182,
+      "level": 2,
+      "stockValue": 601,
+      "incomeValue": 17,
+      "buildings": 40,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 189,
+      "level": 2,
+      "stockValue": 596,
+      "incomeValue": 17,
+      "buildings": 41,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 196,
+      "level": 2,
+      "stockValue": 637,
+      "incomeValue": 17,
+      "buildings": 42,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 203,
+      "level": 2,
+      "stockValue": 660,
+      "incomeValue": 17,
+      "buildings": 43,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 210,
+      "level": 2,
+      "stockValue": 655,
+      "incomeValue": 17,
+      "buildings": 44,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 217,
+      "level": 2,
+      "stockValue": 743,
+      "incomeValue": 17,
+      "buildings": 44,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 224,
+      "level": 2,
+      "stockValue": 723,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 231,
+      "level": 2,
+      "stockValue": 738,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 238,
+      "level": 2,
+      "stockValue": 860,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 245,
+      "level": 2,
+      "stockValue": 982,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 252,
+      "level": 2,
+      "stockValue": 1104,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 259,
+      "level": 2,
+      "stockValue": 1226,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 266,
+      "level": 2,
+      "stockValue": 1347,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 273,
+      "level": 2,
+      "stockValue": 1469,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 280,
+      "level": 2,
+      "stockValue": 1591,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 287,
+      "level": 2,
+      "stockValue": 1713,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 294,
+      "level": 2,
+      "stockValue": 1835,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 301,
+      "level": 2,
+      "stockValue": 1956,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 308,
+      "level": 2,
+      "stockValue": 2078,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 315,
+      "level": 2,
+      "stockValue": 2200,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 322,
+      "level": 2,
+      "stockValue": 2322,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 329,
+      "level": 2,
+      "stockValue": 2444,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 336,
+      "level": 2,
+      "stockValue": 2565,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 343,
+      "level": 2,
+      "stockValue": 2687,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 350,
+      "level": 2,
+      "stockValue": 2809,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 357,
+      "level": 2,
+      "stockValue": 2931,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 364,
+      "level": 2,
+      "stockValue": 3053,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    },
+    {
+      "day": 365,
+      "level": 2,
+      "stockValue": 3070,
+      "incomeValue": 17,
+      "buildings": 45,
+      "population": 39,
+      "happiness": 85
+    }
+  ],
+  "proposed-1.1.0-alpha/casual": [
+    {
+      "day": 7,
+      "level": 3,
+      "stockValue": 220,
+      "incomeValue": 167,
+      "buildings": 11,
+      "population": 50,
+      "happiness": 97
+    },
+    {
+      "day": 14,
+      "level": 3,
+      "stockValue": 241,
+      "incomeValue": 22,
+      "buildings": 13,
+      "population": 62,
+      "happiness": 98
+    },
+    {
+      "day": 21,
+      "level": 4,
+      "stockValue": 321,
+      "incomeValue": 127,
+      "buildings": 16,
+      "population": 75,
+      "happiness": 97
+    },
+    {
+      "day": 28,
+      "level": 4,
+      "stockValue": 326,
+      "incomeValue": 274,
+      "buildings": 18,
+      "population": 88,
+      "happiness": 96
+    },
+    {
+      "day": 30,
+      "level": 4,
+      "stockValue": 345,
+      "incomeValue": 26,
+      "buildings": 18,
+      "population": 88,
+      "happiness": 97
+    },
+    {
+      "day": 35,
+      "level": 4,
+      "stockValue": 297,
+      "incomeValue": 26,
+      "buildings": 22,
+      "population": 100,
+      "happiness": 97
+    },
+    {
+      "day": 42,
+      "level": 5,
+      "stockValue": 405,
+      "incomeValue": 35,
+      "buildings": 24,
+      "population": 125,
+      "happiness": 97
+    },
+    {
+      "day": 49,
+      "level": 5,
+      "stockValue": 433,
+      "incomeValue": 35,
+      "buildings": 26,
+      "population": 131,
+      "happiness": 97
+    },
+    {
+      "day": 56,
+      "level": 5,
+      "stockValue": 484,
+      "incomeValue": 35,
+      "buildings": 27,
+      "population": 134,
+      "happiness": 97
+    },
+    {
+      "day": 60,
+      "level": 5,
+      "stockValue": 459,
+      "incomeValue": 35,
+      "buildings": 28,
+      "population": 134,
+      "happiness": 97
+    },
+    {
+      "day": 63,
+      "level": 5,
+      "stockValue": 499,
+      "incomeValue": 35,
+      "buildings": 28,
+      "population": 135,
+      "happiness": 99
+    },
+    {
+      "day": 70,
+      "level": 5,
+      "stockValue": 463,
+      "incomeValue": 169,
+      "buildings": 31,
+      "population": 144,
+      "happiness": 100
+    },
+    {
+      "day": 77,
+      "level": 5,
+      "stockValue": 478,
+      "incomeValue": 61,
+      "buildings": 34,
+      "population": 165,
+      "happiness": 97
+    },
+    {
+      "day": 84,
+      "level": 5,
+      "stockValue": 555,
+      "incomeValue": 35,
+      "buildings": 36,
+      "population": 168,
+      "happiness": 97
+    },
+    {
+      "day": 90,
+      "level": 5,
+      "stockValue": 615,
+      "incomeValue": 95,
+      "buildings": 38,
+      "population": 176,
+      "happiness": 97
+    },
+    {
+      "day": 91,
+      "level": 5,
+      "stockValue": 617,
+      "incomeValue": 35,
+      "buildings": 38,
+      "population": 176,
+      "happiness": 97
+    },
+    {
+      "day": 98,
+      "level": 5,
+      "stockValue": 640,
+      "incomeValue": 35,
+      "buildings": 38,
+      "population": 180,
+      "happiness": 97
+    },
+    {
+      "day": 105,
+      "level": 5,
+      "stockValue": 690,
+      "incomeValue": 35,
+      "buildings": 40,
+      "population": 184,
+      "happiness": 97
+    },
+    {
+      "day": 112,
+      "level": 6,
+      "stockValue": 989,
+      "incomeValue": 1052,
+      "buildings": 41,
+      "population": 203,
+      "happiness": 97
+    },
+    {
+      "day": 119,
+      "level": 6,
+      "stockValue": 992,
+      "incomeValue": 44,
+      "buildings": 41,
+      "population": 221,
+      "happiness": 96
+    },
+    {
+      "day": 126,
+      "level": 6,
+      "stockValue": 1110,
+      "incomeValue": 44,
+      "buildings": 41,
+      "population": 231,
+      "happiness": 96
+    },
+    {
+      "day": 133,
+      "level": 6,
+      "stockValue": 1070,
+      "incomeValue": 44,
+      "buildings": 41,
+      "population": 237,
+      "happiness": 96
+    },
+    {
+      "day": 140,
+      "level": 6,
+      "stockValue": 1026,
+      "incomeValue": 44,
+      "buildings": 41,
+      "population": 243,
+      "happiness": 96
+    },
+    {
+      "day": 147,
+      "level": 6,
+      "stockValue": 1121,
+      "incomeValue": 44,
+      "buildings": 41,
+      "population": 251,
+      "happiness": 96
+    },
+    {
+      "day": 154,
+      "level": 6,
+      "stockValue": 1083,
+      "incomeValue": 190,
+      "buildings": 41,
+      "population": 254,
+      "happiness": 96
+    },
+    {
+      "day": 161,
+      "level": 6,
+      "stockValue": 1122,
+      "incomeValue": 44,
+      "buildings": 41,
+      "population": 260,
+      "happiness": 96
+    },
+    {
+      "day": 168,
+      "level": 6,
+      "stockValue": 989,
+      "incomeValue": 44,
+      "buildings": 41,
+      "population": 267,
+      "happiness": 97
+    },
+    {
+      "day": 175,
+      "level": 7,
+      "stockValue": 1184,
+      "incomeValue": 52,
+      "buildings": 41,
+      "population": 276,
+      "happiness": 97
+    },
+    {
+      "day": 180,
+      "level": 7,
+      "stockValue": 1235,
+      "incomeValue": 52,
+      "buildings": 41,
+      "population": 276,
+      "happiness": 97
+    },
+    {
+      "day": 182,
+      "level": 7,
+      "stockValue": 1153,
+      "incomeValue": 52,
+      "buildings": 41,
+      "population": 276,
+      "happiness": 97
+    },
+    {
+      "day": 189,
+      "level": 7,
+      "stockValue": 1056,
+      "incomeValue": 197,
+      "buildings": 45,
+      "population": 291,
+      "happiness": 97
+    },
+    {
+      "day": 196,
+      "level": 7,
+      "stockValue": 1128,
+      "incomeValue": 52,
+      "buildings": 46,
+      "population": 298,
+      "happiness": 97
+    },
+    {
+      "day": 203,
+      "level": 7,
+      "stockValue": 1147,
+      "incomeValue": 52,
+      "buildings": 48,
+      "population": 307,
+      "happiness": 97
+    },
+    {
+      "day": 210,
+      "level": 7,
+      "stockValue": 1181,
+      "incomeValue": 52,
+      "buildings": 49,
+      "population": 315,
+      "happiness": 100
+    },
+    {
+      "day": 217,
+      "level": 7,
+      "stockValue": 1242,
+      "incomeValue": 52,
+      "buildings": 54,
+      "population": 325,
+      "happiness": 100
+    },
+    {
+      "day": 224,
+      "level": 7,
+      "stockValue": 1247,
+      "incomeValue": 139,
+      "buildings": 55,
+      "population": 331,
+      "happiness": 100
+    },
+    {
+      "day": 231,
+      "level": 7,
+      "stockValue": 1148,
+      "incomeValue": 52,
+      "buildings": 55,
+      "population": 338,
+      "happiness": 100
+    },
+    {
+      "day": 238,
+      "level": 7,
+      "stockValue": 1222,
+      "incomeValue": 52,
+      "buildings": 55,
+      "population": 344,
+      "happiness": 100
+    },
+    {
+      "day": 245,
+      "level": 7,
+      "stockValue": 1117,
+      "incomeValue": 211,
+      "buildings": 55,
+      "population": 344,
+      "happiness": 100
+    },
+    {
+      "day": 252,
+      "level": 7,
+      "stockValue": 1074,
+      "incomeValue": 52,
+      "buildings": 55,
+      "population": 344,
+      "happiness": 100
+    },
+    {
+      "day": 259,
+      "level": 7,
+      "stockValue": 910,
+      "incomeValue": 52,
+      "buildings": 55,
+      "population": 347,
+      "happiness": 100
+    },
+    {
+      "day": 266,
+      "level": 7,
+      "stockValue": 822,
+      "incomeValue": 52,
+      "buildings": 56,
+      "population": 354,
+      "happiness": 99
+    },
+    {
+      "day": 273,
+      "level": 7,
+      "stockValue": 856,
+      "incomeValue": 52,
+      "buildings": 58,
+      "population": 372,
+      "happiness": 99
+    },
+    {
+      "day": 280,
+      "level": 7,
+      "stockValue": 824,
+      "incomeValue": 79,
+      "buildings": 63,
+      "population": 390,
+      "happiness": 99
+    },
+    {
+      "day": 287,
+      "level": 7,
+      "stockValue": 873,
+      "incomeValue": 52,
+      "buildings": 67,
+      "population": 408,
+      "happiness": 99
+    },
+    {
+      "day": 294,
+      "level": 7,
+      "stockValue": 913,
+      "incomeValue": 52,
+      "buildings": 70,
+      "population": 411,
+      "happiness": 99
+    },
+    {
+      "day": 301,
+      "level": 7,
+      "stockValue": 956,
+      "incomeValue": 305,
+      "buildings": 74,
+      "population": 428,
+      "happiness": 100
+    },
+    {
+      "day": 308,
+      "level": 7,
+      "stockValue": 1064,
+      "incomeValue": 52,
+      "buildings": 75,
+      "population": 441,
+      "happiness": 99
+    },
+    {
+      "day": 315,
+      "level": 7,
+      "stockValue": 1089,
+      "incomeValue": 52,
+      "buildings": 76,
+      "population": 450,
+      "happiness": 100
+    },
+    {
+      "day": 322,
+      "level": 8,
+      "stockValue": 1512,
+      "incomeValue": 212,
+      "buildings": 79,
+      "population": 495,
+      "happiness": 100
+    },
+    {
+      "day": 329,
+      "level": 8,
+      "stockValue": 1561,
+      "incomeValue": 87,
+      "buildings": 79,
+      "population": 511,
+      "happiness": 100
+    },
+    {
+      "day": 336,
+      "level": 8,
+      "stockValue": 1240,
+      "incomeValue": 61,
+      "buildings": 79,
+      "population": 518,
+      "happiness": 100
+    },
+    {
+      "day": 343,
+      "level": 8,
+      "stockValue": 1816,
+      "incomeValue": 61,
+      "buildings": 79,
+      "population": 518,
+      "happiness": 100
+    },
+    {
+      "day": 350,
+      "level": 8,
+      "stockValue": 2532,
+      "incomeValue": 61,
+      "buildings": 79,
+      "population": 518,
+      "happiness": 100
+    },
+    {
+      "day": 357,
+      "level": 8,
+      "stockValue": 1660,
+      "incomeValue": 225,
+      "buildings": 79,
+      "population": 518,
+      "happiness": 100
+    },
+    {
+      "day": 364,
+      "level": 8,
+      "stockValue": 2087,
+      "incomeValue": 61,
+      "buildings": 79,
+      "population": 518,
+      "happiness": 100
+    },
+    {
+      "day": 365,
+      "level": 8,
+      "stockValue": 2148,
+      "incomeValue": 61,
+      "buildings": 79,
+      "population": 518,
+      "happiness": 100
+    }
+  ],
+  "proposed-1.1.0-alpha/regular": [
+    {
+      "day": 7,
+      "level": 4,
+      "stockValue": 266,
+      "incomeValue": 377,
+      "buildings": 14,
+      "population": 71,
+      "happiness": 97
+    },
+    {
+      "day": 14,
+      "level": 5,
+      "stockValue": 515,
+      "incomeValue": 101,
+      "buildings": 20,
+      "population": 113,
+      "happiness": 99
+    },
+    {
+      "day": 21,
+      "level": 6,
+      "stockValue": 786,
+      "incomeValue": 44,
+      "buildings": 28,
+      "population": 164,
+      "happiness": 99
+    },
+    {
+      "day": 28,
+      "level": 6,
+      "stockValue": 1031,
+      "incomeValue": 44,
+      "buildings": 34,
+      "population": 185,
+      "happiness": 99
+    },
+    {
+      "day": 30,
+      "level": 7,
+      "stockValue": 1428,
+      "incomeValue": 1334,
+      "buildings": 35,
+      "population": 202,
+      "happiness": 99
+    },
+    {
+      "day": 35,
+      "level": 7,
+      "stockValue": 1560,
+      "incomeValue": 540,
+      "buildings": 35,
+      "population": 218,
+      "happiness": 99
+    },
+    {
+      "day": 42,
+      "level": 7,
+      "stockValue": 1457,
+      "incomeValue": 52,
+      "buildings": 35,
+      "population": 239,
+      "happiness": 99
+    },
+    {
+      "day": 49,
+      "level": 8,
+      "stockValue": 1668,
+      "incomeValue": 75,
+      "buildings": 35,
+      "population": 266,
+      "happiness": 99
+    },
+    {
+      "day": 56,
+      "level": 8,
+      "stockValue": 1924,
+      "incomeValue": 61,
+      "buildings": 35,
+      "population": 278,
+      "happiness": 99
+    },
+    {
+      "day": 60,
+      "level": 8,
+      "stockValue": 2054,
+      "incomeValue": 175,
+      "buildings": 36,
+      "population": 280,
+      "happiness": 100
+    },
+    {
+      "day": 63,
+      "level": 8,
+      "stockValue": 2253,
+      "incomeValue": 110,
+      "buildings": 39,
+      "population": 293,
+      "happiness": 99
+    },
+    {
+      "day": 70,
+      "level": 8,
+      "stockValue": 2441,
+      "incomeValue": 61,
+      "buildings": 45,
+      "population": 310,
+      "happiness": 100
+    },
+    {
+      "day": 77,
+      "level": 8,
+      "stockValue": 3168,
+      "incomeValue": 540,
+      "buildings": 47,
+      "population": 331,
+      "happiness": 99
+    },
+    {
+      "day": 84,
+      "level": 8,
+      "stockValue": 3188,
+      "incomeValue": 201,
+      "buildings": 47,
+      "population": 345,
+      "happiness": 99
+    },
+    {
+      "day": 90,
+      "level": 9,
+      "stockValue": 3360,
+      "incomeValue": 84,
+      "buildings": 47,
+      "population": 373,
+      "happiness": 99
+    },
+    {
+      "day": 91,
+      "level": 9,
+      "stockValue": 3374,
+      "incomeValue": 125,
+      "buildings": 47,
+      "population": 373,
+      "happiness": 99
+    },
+    {
+      "day": 98,
+      "level": 9,
+      "stockValue": 3856,
+      "incomeValue": 76,
+      "buildings": 47,
+      "population": 375,
+      "happiness": 100
+    },
+    {
+      "day": 105,
+      "level": 9,
+      "stockValue": 3984,
+      "incomeValue": 70,
+      "buildings": 47,
+      "population": 379,
+      "happiness": 99
+    },
+    {
+      "day": 112,
+      "level": 9,
+      "stockValue": 4044,
+      "incomeValue": 70,
+      "buildings": 47,
+      "population": 381,
+      "happiness": 100
+    },
+    {
+      "day": 119,
+      "level": 9,
+      "stockValue": 3682,
+      "incomeValue": 184,
+      "buildings": 47,
+      "population": 387,
+      "happiness": 100
+    },
+    {
+      "day": 126,
+      "level": 9,
+      "stockValue": 3905,
+      "incomeValue": 130,
+      "buildings": 52,
+      "population": 413,
+      "happiness": 100
+    },
+    {
+      "day": 133,
+      "level": 9,
+      "stockValue": 4073,
+      "incomeValue": 70,
+      "buildings": 61,
+      "population": 458,
+      "happiness": 100
+    },
+    {
+      "day": 140,
+      "level": 10,
+      "stockValue": 4528,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 526,
+      "happiness": 99
+    },
+    {
+      "day": 147,
+      "level": 10,
+      "stockValue": 4278,
+      "incomeValue": 92,
+      "buildings": 71,
+      "population": 561,
+      "happiness": 99
+    },
+    {
+      "day": 154,
+      "level": 10,
+      "stockValue": 4309,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 583,
+      "happiness": 99
+    },
+    {
+      "day": 161,
+      "level": 10,
+      "stockValue": 4457,
+      "incomeValue": 219,
+      "buildings": 71,
+      "population": 597,
+      "happiness": 99
+    },
+    {
+      "day": 168,
+      "level": 10,
+      "stockValue": 4943,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 606,
+      "happiness": 99
+    },
+    {
+      "day": 175,
+      "level": 10,
+      "stockValue": 4947,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 618,
+      "happiness": 99
+    },
+    {
+      "day": 180,
+      "level": 10,
+      "stockValue": 5121,
+      "incomeValue": 408,
+      "buildings": 71,
+      "population": 627,
+      "happiness": 99
+    },
+    {
+      "day": 182,
+      "level": 10,
+      "stockValue": 5297,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 627,
+      "happiness": 99
+    },
+    {
+      "day": 189,
+      "level": 10,
+      "stockValue": 5570,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 633,
+      "happiness": 99
+    },
+    {
+      "day": 196,
+      "level": 10,
+      "stockValue": 6004,
+      "incomeValue": 289,
+      "buildings": 71,
+      "population": 639,
+      "happiness": 99
+    },
+    {
+      "day": 203,
+      "level": 10,
+      "stockValue": 5347,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 648,
+      "happiness": 99
+    },
+    {
+      "day": 210,
+      "level": 10,
+      "stockValue": 5831,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 654,
+      "happiness": 99
+    },
+    {
+      "day": 217,
+      "level": 10,
+      "stockValue": 6698,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 224,
+      "level": 10,
+      "stockValue": 6828,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 231,
+      "level": 10,
+      "stockValue": 6523,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 238,
+      "level": 10,
+      "stockValue": 5906,
+      "incomeValue": 526,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 245,
+      "level": 10,
+      "stockValue": 7554,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 252,
+      "level": 10,
+      "stockValue": 9676,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 259,
+      "level": 10,
+      "stockValue": 7766,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 266,
+      "level": 10,
+      "stockValue": 9449,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 273,
+      "level": 10,
+      "stockValue": 11091,
+      "incomeValue": 127,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 280,
+      "level": 10,
+      "stockValue": 7459,
+      "incomeValue": 512,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 287,
+      "level": 10,
+      "stockValue": 9037,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 294,
+      "level": 10,
+      "stockValue": 10922,
+      "incomeValue": 85,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 301,
+      "level": 10,
+      "stockValue": 12809,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 308,
+      "level": 10,
+      "stockValue": 14797,
+      "incomeValue": 173,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 315,
+      "level": 10,
+      "stockValue": 9965,
+      "incomeValue": 92,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 322,
+      "level": 10,
+      "stockValue": 12034,
+      "incomeValue": 230,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 329,
+      "level": 10,
+      "stockValue": 13634,
+      "incomeValue": 127,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 336,
+      "level": 10,
+      "stockValue": 15305,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 343,
+      "level": 10,
+      "stockValue": 17090,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 350,
+      "level": 10,
+      "stockValue": 9531,
+      "incomeValue": 431,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 357,
+      "level": 10,
+      "stockValue": 11987,
+      "incomeValue": 457,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 364,
+      "level": 10,
+      "stockValue": 13216,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    },
+    {
+      "day": 365,
+      "level": 10,
+      "stockValue": 13502,
+      "incomeValue": 403,
+      "buildings": 71,
+      "population": 657,
+      "happiness": 99
+    }
+  ],
+  "proposed-1.1.0-alpha/high": [
+    {
+      "day": 7,
+      "level": 6,
+      "stockValue": 1624,
+      "incomeValue": 1929,
+      "buildings": 20,
+      "population": 116,
+      "happiness": 97
+    },
+    {
+      "day": 14,
+      "level": 7,
+      "stockValue": 3085,
+      "incomeValue": 868,
+      "buildings": 34,
+      "population": 199,
+      "happiness": 100
+    },
+    {
+      "day": 21,
+      "level": 8,
+      "stockValue": 4333,
+      "incomeValue": 906,
+      "buildings": 35,
+      "population": 256,
+      "happiness": 99
+    },
+    {
+      "day": 28,
+      "level": 9,
+      "stockValue": 5043,
+      "incomeValue": 831,
+      "buildings": 35,
+      "population": 295,
+      "happiness": 100
+    },
+    {
+      "day": 30,
+      "level": 9,
+      "stockValue": 5380,
+      "incomeValue": 603,
+      "buildings": 35,
+      "population": 301,
+      "happiness": 100
+    },
+    {
+      "day": 35,
+      "level": 9,
+      "stockValue": 5867,
+      "incomeValue": 787,
+      "buildings": 35,
+      "population": 319,
+      "happiness": 100
+    },
+    {
+      "day": 42,
+      "level": 10,
+      "stockValue": 6875,
+      "incomeValue": 161,
+      "buildings": 40,
+      "population": 353,
+      "happiness": 99
+    },
+    {
+      "day": 49,
+      "level": 10,
+      "stockValue": 7892,
+      "incomeValue": 645,
+      "buildings": 47,
+      "population": 416,
+      "happiness": 99
+    },
+    {
+      "day": 56,
+      "level": 10,
+      "stockValue": 8702,
+      "incomeValue": 835,
+      "buildings": 47,
+      "population": 436,
+      "happiness": 100
+    },
+    {
+      "day": 60,
+      "level": 10,
+      "stockValue": 9396,
+      "incomeValue": 85,
+      "buildings": 47,
+      "population": 445,
+      "happiness": 100
+    },
+    {
+      "day": 63,
+      "level": 10,
+      "stockValue": 9530,
+      "incomeValue": 1095,
+      "buildings": 56,
+      "population": 474,
+      "happiness": 99
+    },
+    {
+      "day": 70,
+      "level": 10,
+      "stockValue": 10639,
+      "incomeValue": 982,
+      "buildings": 71,
+      "population": 533,
+      "happiness": 100
+    },
+    {
+      "day": 77,
+      "level": 10,
+      "stockValue": 11382,
+      "incomeValue": 115,
+      "buildings": 71,
+      "population": 563,
+      "happiness": 100
+    },
+    {
+      "day": 84,
+      "level": 10,
+      "stockValue": 13022,
+      "incomeValue": 901,
+      "buildings": 71,
+      "population": 586,
+      "happiness": 100
+    },
+    {
+      "day": 90,
+      "level": 10,
+      "stockValue": 13793,
+      "incomeValue": 1220,
+      "buildings": 71,
+      "population": 602,
+      "happiness": 100
+    },
+    {
+      "day": 91,
+      "level": 10,
+      "stockValue": 13551,
+      "incomeValue": 938,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 98,
+      "level": 10,
+      "stockValue": 13617,
+      "incomeValue": 588,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 105,
+      "level": 10,
+      "stockValue": 14640,
+      "incomeValue": 603,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 112,
+      "level": 10,
+      "stockValue": 14710,
+      "incomeValue": 848,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 119,
+      "level": 10,
+      "stockValue": 17919,
+      "incomeValue": 878,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 126,
+      "level": 10,
+      "stockValue": 17226,
+      "incomeValue": 1176,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 133,
+      "level": 10,
+      "stockValue": 21628,
+      "incomeValue": 972,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 140,
+      "level": 10,
+      "stockValue": 18654,
+      "incomeValue": 655,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 147,
+      "level": 10,
+      "stockValue": 22846,
+      "incomeValue": 929,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 154,
+      "level": 10,
+      "stockValue": 17756,
+      "incomeValue": 1026,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 161,
+      "level": 10,
+      "stockValue": 21784,
+      "incomeValue": 665,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 168,
+      "level": 10,
+      "stockValue": 26069,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 175,
+      "level": 10,
+      "stockValue": 29188,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 180,
+      "level": 10,
+      "stockValue": 19089,
+      "incomeValue": 916,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 182,
+      "level": 10,
+      "stockValue": 20381,
+      "incomeValue": 868,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 189,
+      "level": 10,
+      "stockValue": 24732,
+      "incomeValue": 899,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 196,
+      "level": 10,
+      "stockValue": 29155,
+      "incomeValue": 842,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 203,
+      "level": 10,
+      "stockValue": 32244,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 210,
+      "level": 10,
+      "stockValue": 35157,
+      "incomeValue": 90,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 217,
+      "level": 10,
+      "stockValue": 21096,
+      "incomeValue": 669,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 224,
+      "level": 10,
+      "stockValue": 25574,
+      "incomeValue": 1005,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 231,
+      "level": 10,
+      "stockValue": 29691,
+      "incomeValue": 850,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 238,
+      "level": 10,
+      "stockValue": 33288,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 245,
+      "level": 10,
+      "stockValue": 37962,
+      "incomeValue": 928,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 252,
+      "level": 10,
+      "stockValue": 41678,
+      "incomeValue": 121,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 259,
+      "level": 10,
+      "stockValue": 21936,
+      "incomeValue": 719,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 266,
+      "level": 10,
+      "stockValue": 25566,
+      "incomeValue": 78,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 273,
+      "level": 10,
+      "stockValue": 29916,
+      "incomeValue": 554,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 280,
+      "level": 10,
+      "stockValue": 35084,
+      "incomeValue": 1105,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 287,
+      "level": 10,
+      "stockValue": 39150,
+      "incomeValue": 673,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 294,
+      "level": 10,
+      "stockValue": 43115,
+      "incomeValue": 649,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 301,
+      "level": 10,
+      "stockValue": 46993,
+      "incomeValue": 789,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 308,
+      "level": 10,
+      "stockValue": 50896,
+      "incomeValue": 756,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 315,
+      "level": 10,
+      "stockValue": 54956,
+      "incomeValue": 1408,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 322,
+      "level": 10,
+      "stockValue": 58355,
+      "incomeValue": 907,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 329,
+      "level": 10,
+      "stockValue": 62497,
+      "incomeValue": 711,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 336,
+      "level": 10,
+      "stockValue": 66761,
+      "incomeValue": 673,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 343,
+      "level": 10,
+      "stockValue": 70962,
+      "incomeValue": 824,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 350,
+      "level": 10,
+      "stockValue": 74548,
+      "incomeValue": 85,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 357,
+      "level": 10,
+      "stockValue": 79228,
+      "incomeValue": 933,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 364,
+      "level": 10,
+      "stockValue": 83690,
+      "incomeValue": 737,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    },
+    {
+      "day": 365,
+      "level": 10,
+      "stockValue": 84266,
+      "incomeValue": 789,
+      "buildings": 71,
+      "population": 605,
+      "happiness": 100
+    }
+  ]
+}

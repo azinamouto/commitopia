@@ -6,6 +6,7 @@ import { BuildToolbar } from './components/BuildToolbar';
 import { BuildingInspector } from './components/BuildingInspector';
 import { HudModals } from './components/HudModals';
 import { ToastStack } from './components/ToastStack';
+import { SaveDialogs } from './components/SaveDialogs';
 import { useGameStore } from './store/useGameStore';
 
 export default function App() {
@@ -24,6 +25,7 @@ export default function App() {
       <BuildToolbar />
       <ToastStack />
       <HudModals />
+      <SaveDialogs />
     </main>
   );
 }

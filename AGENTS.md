@@ -21,11 +21,22 @@ Read the relevant specification documents under `/docs` before modifying archite
 
 ## Commands (verified)
 
-- Install: `npm install --legacy-peer-deps` (plain install fails with ERESOLVE; no `package-lock.json`).
-- Dev: `npm run dev` (port 3000). Build: `npm run build`. Typecheck: `npm run lint` or `npm run typecheck`.
-- Tests: `npm test` (runs `src/game-rules/gameRules.test.ts`). Full gate: `npm run check`.
-- CI: `.github/workflows/ci.yml` (lint, test, build). Never run yet; the workspace is not a git repo.
-- Not available: ESLint, Prettier, E2E. `tsconfig.json` is not `strict`, which conflicts with Code Quality Rule 1; treat strictness as a pending task.
+- Install: `npm ci` (one lockfile, `package-lock.json`; never use `--legacy-peer-deps` or `--force`).
+- Dev: `npm run dev` (port 3000). Build: `npm run build`. Typecheck: `npm run lint` or `npm run typecheck` (`tsconfig.json` is `strict`).
+- Unit tests: `npm test` (38 tests: game rules, repository, store persistence). Gate without browser: `npm run check` (typecheck, test, build).
+- E2E: `npm run test:e2e` (Playwright, Chromium, port 3100; first run `npx playwright install chromium`). It sets `VITE_E2E=true`, which exposes `window.__DEVTOWN_E2E__`; never enable that flag in a shipped build.
+- CI: `.github/workflows/ci.yml` (npm ci, typecheck, test, build, E2E). Never run on GitHub: the repo is a local git repo on `main` with no remote. Do not claim CI is green.
+- Not available: ESLint, Prettier, Firefox/WebKit E2E, `actionlint`.
+- Owner-pending: LICENSE and asset authorship (`docs/ASSET_PROVENANCE.md`), low-spec performance gate (`docs/PERFORMANCE_BASELINE.md`), remote repository.
+
+## Working rules learned in Sprint 0
+
+- Persistence results are typed (`LocalCityRepository`). Never turn a `corrupt` or failed-save result back into a silent default.
+- Imports are staged and need `confirmImport`. Autosave is suspended in `recovery`.
+- Capped contribution events are consumed (key stored in `processedEventKeys`) and the forgone value is recorded apart from `rewarded`.
+- Record every decision in `docs/DECISION_LOG.md`, every fixed issue in `docs/ISSUE_TEST_MATRIX.md`, and every new asset in `docs/ASSET_PROVENANCE.md` before it ships. Use "UNKNOWN" for unverified licenses.
+- Tick a ticket in `docs/DEVTOWN_SPRINT_0_TO_7.md` only with a cited test, command output or screenshot.
+- Other processes may write to this repo (`tools/`, `prototypes/`, `docs/backend/`). Do not overwrite files you did not make.
 
 ## Architecture Rules
 

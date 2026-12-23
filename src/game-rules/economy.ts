@@ -649,11 +649,16 @@ export function ingestContributions(
   for (const [day, map] of Object.entries(state.dailyEventCounts)) {
     dailyCounts[day] = { ...map };
   }
+  const cappedCounts: Record<string, Record<string, number>> = {};
+  for (const [day, map] of Object.entries(state.dailyCappedCounts)) {
+    cappedCounts[day] = { ...map };
+  }
   const calendarDays = new Set(state.calendarClaimedDays);
 
   let resources: ResourceBundle = { ...state.resources };
   let ledger = [...state.ledger];
   const rewardedTotal: ResourceBundle = { ...EMPTY_RESOURCES };
+  const forgoneTotal: ResourceBundle = { ...EMPTY_RESOURCES };
   let ingested = 0;
   let deduplicated = 0;
   let capped = 0;
@@ -691,19 +696,6 @@ export function ingestContributions(
     const dayBucket = dailyCounts[ev.dayKey] ?? {};
     const alreadyToday = dayBucket[ev.type] ?? 0;
 
-    if (alreadyToday >= rule.hardCapPerDay) {
-      processed.add(ev.externalKey);
-      capped += 1;
-      details.push({
-        externalKey: ev.externalKey,
-        type: ev.type,
-        summary: ev.summary,
-        status: 'capped',
-        reward: {},
-      });
-      continue;
-    }
-
     const multiplier =
       alreadyToday >= rule.softCapPerDay ? rule.diminishedMultiplier : 1;
     const reward: Partial<ResourceBundle> = {};
@@ -713,6 +705,29 @@ export function ingestContributions(
         const val = Math.round(base * multiplier);
         if (val > 0) reward[key] = val;
       }
+    }
+
+    // R11: a capped event is consumed (key persisted) so replaying it on a later day cannot reward.
+    // The forgone value is recorded apart from awarded totals.
+    if (alreadyToday >= rule.hardCapPerDay) {
+      processed.add(ev.externalKey);
+      const capBucket = cappedCounts[ev.dayKey] ?? {};
+      capBucket[ev.type] = (capBucket[ev.type] ?? 0) + 1;
+      cappedCounts[ev.dayKey] = capBucket;
+      forgoneTotal.materials += reward.materials ?? 0;
+      forgoneTotal.coins += reward.coins ?? 0;
+      forgoneTotal.research += reward.research ?? 0;
+      forgoneTotal.xp += reward.xp ?? 0;
+      capped += 1;
+      details.push({
+        externalKey: ev.externalKey,
+        type: ev.type,
+        summary: ev.summary,
+        status: 'capped',
+        reward: {},
+        forgone: reward,
+      });
+      continue;
     }
 
     const nextRes = applyResourceDelta(resources, reward);
@@ -759,6 +774,7 @@ export function ingestContributions(
       ledger,
       processedEventKeys: Array.from(processed),
       dailyEventCounts: dailyCounts,
+      dailyCappedCounts: cappedCounts,
       calendarClaimedDays: Array.from(calendarDays),
       lastSyncedAt: nowIso,
     },
@@ -774,6 +790,7 @@ export function ingestContributions(
       deduplicated,
       capped,
       rewarded: rewardedTotal,
+      cappedForgone: forgoneTotal,
       occurredAt: nowIso,
       details,
     },
@@ -872,6 +889,7 @@ export function validateCityState(raw: unknown): CityState | null {
     ledger: Array.isArray(s.ledger) ? s.ledger : [],
     processedEventKeys: Array.isArray(s.processedEventKeys) ? s.processedEventKeys : [],
     dailyEventCounts: s.dailyEventCounts && typeof s.dailyEventCounts === 'object' ? s.dailyEventCounts : {},
+    dailyCappedCounts: s.dailyCappedCounts && typeof s.dailyCappedCounts === 'object' ? s.dailyCappedCounts : {},
     calendarClaimedDays: Array.isArray(s.calendarClaimedDays) ? s.calendarClaimedDays : [],
     unlockedAchievements: Array.isArray(s.unlockedAchievements) ? s.unlockedAchievements : [],
     unlockedTechnologies: Array.isArray(s.unlockedTechnologies) ? s.unlockedTechnologies : [],

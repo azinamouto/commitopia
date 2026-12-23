@@ -1,0 +1,567 @@
+{
+  "frames": {
+    "bench": {
+      "frame": {
+        "x": 88,
+        "y": 127,
+        "w": 13,
+        "h": 14
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 26,
+        "y": 25,
+        "w": 13,
+        "h": 14
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 52
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "bush_a": {
+      "frame": {
+        "x": 2,
+        "y": 151,
+        "w": 20,
+        "h": 13
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 22,
+        "y": 25,
+        "w": 20,
+        "h": 13
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 52
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "bush_berry": {
+      "frame": {
+        "x": 105,
+        "y": 127,
+        "w": 20,
+        "h": 14
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 22,
+        "y": 24,
+        "w": 20,
+        "h": 14
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 52
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "bush_blossom": {
+      "frame": {
+        "x": 26,
+        "y": 151,
+        "w": 20,
+        "h": 13
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 22,
+        "y": 25,
+        "w": 20,
+        "h": 13
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 52
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "flowers_mixed": {
+      "frame": {
+        "x": 50,
+        "y": 151,
+        "w": 18,
+        "h": 12
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 23,
+        "y": 22,
+        "w": 18,
+        "h": 12
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 46
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "flowers_wild": {
+      "frame": {
+        "x": 56,
+        "y": 168,
+        "w": 17,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 23,
+        "y": 24,
+        "w": 17,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 46
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "grass_tall": {
+      "frame": {
+        "x": 77,
+        "y": 168,
+        "w": 14,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 27,
+        "y": 26,
+        "w": 14,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "lamp_post": {
+      "frame": {
+        "x": 60,
+        "y": 90,
+        "w": 8,
+        "h": 31
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 29,
+        "y": 27,
+        "w": 8,
+        "h": 31
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 72
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "lily_pads": {
+      "frame": {
+        "x": 2,
+        "y": 168,
+        "w": 27,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 20,
+        "y": 19,
+        "w": 27,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "reeds": {
+      "frame": {
+        "x": 72,
+        "y": 90,
+        "w": 23,
+        "h": 28
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 21,
+        "y": 22,
+        "w": 23,
+        "h": 28
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 62
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "rock_a": {
+      "frame": {
+        "x": 33,
+        "y": 168,
+        "w": 19,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 23,
+        "y": 24,
+        "w": 19,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "rock_b": {
+      "frame": {
+        "x": 95,
+        "y": 168,
+        "w": 24,
+        "h": 9
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 19,
+        "y": 26,
+        "w": 24,
+        "h": 9
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "shadow_tree_l": {
+      "frame": {
+        "x": 2,
+        "y": 127,
+        "w": 44,
+        "h": 20
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 8,
+        "w": 44,
+        "h": 20
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      }
+    },
+    "shadow_tree_m": {
+      "frame": {
+        "x": 50,
+        "y": 127,
+        "w": 34,
+        "h": 16
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 21,
+        "y": 10,
+        "w": 34,
+        "h": 16
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      }
+    },
+    "shadow_tree_s": {
+      "frame": {
+        "x": 72,
+        "y": 151,
+        "w": 24,
+        "h": 12
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 24,
+        "y": 12,
+        "w": 24,
+        "h": 12
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      }
+    },
+    "tree_birch": {
+      "frame": {
+        "x": 2,
+        "y": 90,
+        "w": 21,
+        "h": 33
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 22,
+        "y": 41,
+        "w": 21,
+        "h": 33
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 88
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "tree_blossom": {
+      "frame": {
+        "x": 42,
+        "y": 50,
+        "w": 35,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 15,
+        "y": 37,
+        "w": 35,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 86
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "tree_oak_autumn": {
+      "frame": {
+        "x": 2,
+        "y": 50,
+        "w": 36,
+        "h": 36
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 14,
+        "y": 36,
+        "w": 36,
+        "h": 36
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 86
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "tree_oak_l": {
+      "frame": {
+        "x": 49,
+        "y": 2,
+        "w": 42,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 11,
+        "y": 41,
+        "w": 42,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 98
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "tree_oak_m": {
+      "frame": {
+        "x": 81,
+        "y": 50,
+        "w": 35,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 15,
+        "y": 37,
+        "w": 35,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 86
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "tree_oak_s": {
+      "frame": {
+        "x": 99,
+        "y": 90,
+        "w": 25,
+        "h": 26
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 20,
+        "y": 32,
+        "w": 25,
+        "h": 26
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 72
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "tree_pine_l": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 43,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 11,
+        "y": 46,
+        "w": 43,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 104
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "tree_pine_s": {
+      "frame": {
+        "x": 27,
+        "y": 90,
+        "w": 29,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 40,
+        "w": 29,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 86
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    }
+  },
+  "meta": {
+    "app": "devtown-asset-pipeline",
+    "version": "1",
+    "image": "nature.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 128,
+      "h": 256
+    },
+    "scale": "1"
+  }
+}

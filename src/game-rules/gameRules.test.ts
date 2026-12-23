@@ -231,3 +231,50 @@ test('regression DT-004 R9 import rejects a save whose level disagrees with xp',
   const s = cloneStarter(); s.level = 99;
   assert.equal(validateCityState(s), null);
 });
+
+const commitEvent = (i: number, dayKey: string): ContributionEventInput => ({
+  externalKey: `r11_commit_${i}`,
+  source: 'demo',
+  type: 'commit',
+  occurredAt: `${dayKey}T10:00:00Z`,
+  dayKey,
+  repository: 'alza/devtown',
+  summary: `Commit ${i}`,
+});
+
+test('R11 capped events are consumed: key persisted, forgone value recorded apart from awarded', () => {
+  const events = Array.from({ length: 14 }, (_, i) => commitEvent(i, '2026-12-23'));
+  const { state, summary } = ingestContributions(createStarterCityState(1000), events, 'b', 2000);
+  assert.equal(summary.ingested, 12);
+  assert.equal(summary.capped, 2);
+  assert.equal(state.processedEventKeys.length, 14);
+  assert.ok(state.processedEventKeys.includes('r11_commit_13'));
+  assert.equal(summary.rewarded.materials, 180);
+  assert.equal(summary.cappedForgone.materials, 20); // 2 events * 10 (diminished)
+  assert.equal(state.dailyCappedCounts['2026-12-23']?.commit, 2);
+  const cappedDetail = summary.details.filter((d) => d.status === 'capped');
+  assert.equal(cappedDetail.length, 2);
+  assert.deepEqual(cappedDetail[0]?.reward, {});
+  assert.equal(cappedDetail[0]?.forgone?.materials, 10);
+});
+
+test('R11 replaying a capped event on a later day never rewards', () => {
+  const day1 = Array.from({ length: 13 }, (_, i) => commitEvent(i, '2026-12-23'));
+  const first = ingestContributions(createStarterCityState(1000), day1, 'b', 2000);
+  const replayed = { ...commitEvent(12, '2026-12-24') };
+  const second = ingestContributions(first.state, [replayed], 'b', 3000);
+  assert.equal(second.summary.ingested, 0);
+  assert.equal(second.summary.deduplicated, 1);
+  assert.deepEqual(second.state.resources, first.state.resources);
+});
+
+test('R11 consumed capped keys survive a persistence round trip', () => {
+  const events = Array.from({ length: 13 }, (_, i) => commitEvent(i, '2026-12-23'));
+  const first = ingestContributions(createStarterCityState(1000), events, 'b', 2000);
+  const restored = validateCityState(JSON.parse(JSON.stringify(first.state)));
+  assert.ok(restored);
+  if (!restored) return;
+  const again = ingestContributions(restored, [commitEvent(12, '2026-12-25')], 'b', 4000);
+  assert.equal(again.summary.ingested, 0);
+  assert.equal(again.state.dailyCappedCounts['2026-12-23']?.commit, 1);
+});

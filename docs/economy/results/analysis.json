@@ -1,0 +1,597 @@
+{
+  "rewards": {
+    "baseline": {
+      "rows": [
+        {
+          "type": "commit",
+          "fullCapPerDay": 12,
+          "valueAtCap": 180,
+          "firstEventValue": 20,
+          "lastEventValue": 10
+        },
+        {
+          "type": "pr_opened",
+          "fullCapPerDay": 4,
+          "valueAtCap": 112,
+          "firstEventValue": 35,
+          "lastEventValue": 21
+        },
+        {
+          "type": "pr_merged",
+          "fullCapPerDay": 4,
+          "valueAtCap": 350,
+          "firstEventValue": 100,
+          "lastEventValue": 75
+        },
+        {
+          "type": "issue_resolved",
+          "fullCapPerDay": 5,
+          "valueAtCap": 168,
+          "firstEventValue": 40,
+          "lastEventValue": 24
+        },
+        {
+          "type": "pr_review",
+          "fullCapPerDay": 5,
+          "valueAtCap": 105,
+          "firstEventValue": 25,
+          "lastEventValue": 15
+        },
+        {
+          "type": "release",
+          "fullCapPerDay": 2,
+          "valueAtCap": 220,
+          "firstEventValue": 110,
+          "lastEventValue": 110
+        }
+      ],
+      "dayCeilingValue": 1210
+    },
+    "proposed": {
+      "rows": [
+        {
+          "type": "commit",
+          "fullCapPerDay": 9,
+          "valueAtCap": 139.2,
+          "firstEventValue": 26.3,
+          "lastEventValue": 6.2
+        },
+        {
+          "type": "pr_opened",
+          "fullCapPerDay": 4,
+          "valueAtCap": 127,
+          "firstEventValue": 46,
+          "lastEventValue": 12
+        },
+        {
+          "type": "pr_merged",
+          "fullCapPerDay": 4,
+          "valueAtCap": 331.7,
+          "firstEventValue": 114,
+          "lastEventValue": 35.3
+        },
+        {
+          "type": "issue_resolved",
+          "fullCapPerDay": 5,
+          "valueAtCap": 195.6,
+          "firstEventValue": 60,
+          "lastEventValue": 15.6
+        },
+        {
+          "type": "pr_review",
+          "fullCapPerDay": 5,
+          "valueAtCap": 196,
+          "firstEventValue": 49,
+          "lastEventValue": 24.5
+        },
+        {
+          "type": "release",
+          "fullCapPerDay": 2,
+          "valueAtCap": 264,
+          "firstEventValue": 176,
+          "lastEventValue": 88
+        }
+      ],
+      "dayCeilingValue": 1326
+    }
+  },
+  "levels": {
+    "baseline": [
+      {
+        "level": 1,
+        "xpRequired": 0,
+        "xpSpan": 0,
+        "rewardValue": 0,
+        "rewardPerXp": 0
+      },
+      {
+        "level": 2,
+        "xpRequired": 120,
+        "xpSpan": 120,
+        "rewardValue": 140,
+        "rewardPerXp": 1.17
+      },
+      {
+        "level": 3,
+        "xpRequired": 300,
+        "xpSpan": 180,
+        "rewardValue": 235,
+        "rewardPerXp": 1.31
+      },
+      {
+        "level": 4,
+        "xpRequired": 560,
+        "xpSpan": 260,
+        "rewardValue": 320,
+        "rewardPerXp": 1.23
+      },
+      {
+        "level": 5,
+        "xpRequired": 900,
+        "xpSpan": 340,
+        "rewardValue": 440,
+        "rewardPerXp": 1.29
+      },
+      {
+        "level": 6,
+        "xpRequired": 1350,
+        "xpSpan": 450,
+        "rewardValue": 590,
+        "rewardPerXp": 1.31
+      },
+      {
+        "level": 7,
+        "xpRequired": 1900,
+        "xpSpan": 550,
+        "rewardValue": 760,
+        "rewardPerXp": 1.38
+      }
+    ],
+    "proposed": [
+      {
+        "level": 1,
+        "xpRequired": 0,
+        "xpSpan": 0,
+        "rewardValue": 0,
+        "rewardPerXp": 0
+      },
+      {
+        "level": 2,
+        "xpRequired": 75,
+        "xpSpan": 75,
+        "rewardValue": 156,
+        "rewardPerXp": 2.08
+      },
+      {
+        "level": 3,
+        "xpRequired": 250,
+        "xpSpan": 175,
+        "rewardValue": 284,
+        "rewardPerXp": 1.62
+      },
+      {
+        "level": 4,
+        "xpRequired": 500,
+        "xpSpan": 250,
+        "rewardValue": 392,
+        "rewardPerXp": 1.57
+      },
+      {
+        "level": 5,
+        "xpRequired": 900,
+        "xpSpan": 400,
+        "rewardValue": 544,
+        "rewardPerXp": 1.36
+      },
+      {
+        "level": 6,
+        "xpRequired": 1500,
+        "xpSpan": 600,
+        "rewardValue": 740,
+        "rewardPerXp": 1.23
+      },
+      {
+        "level": 7,
+        "xpRequired": 2300,
+        "xpSpan": 800,
+        "rewardValue": 956,
+        "rewardPerXp": 1.2
+      },
+      {
+        "level": 8,
+        "xpRequired": 3500,
+        "xpSpan": 1200,
+        "rewardValue": 1160,
+        "rewardPerXp": 0.97
+      },
+      {
+        "level": 9,
+        "xpRequired": 5200,
+        "xpSpan": 1700,
+        "rewardValue": 1364,
+        "rewardPerXp": 0.8
+      },
+      {
+        "level": 10,
+        "xpRequired": 7500,
+        "xpSpan": 2300,
+        "rewardValue": 1610,
+        "rewardPerXp": 0.7
+      }
+    ]
+  },
+  "buildings": {
+    "baseline": [
+      {
+        "id": "cottage",
+        "costValue": 60,
+        "unlockLevel": 1,
+        "popPer100": 10,
+        "prodPer100": 3.3,
+        "prosPer100": 6.7,
+        "happyPer100": 5,
+        "upgradeCostPct": 108,
+        "upgradeEfficiencyVsNew": 0.5
+      },
+      {
+        "id": "house",
+        "costValue": 120,
+        "unlockLevel": 2,
+        "popPer100": 11.7,
+        "prodPer100": 3.3,
+        "prosPer100": 7.5,
+        "happyPer100": 3.3,
+        "upgradeCostPct": 113,
+        "upgradeEfficiencyVsNew": 0.5
+      },
+      {
+        "id": "apartment",
+        "costValue": 260,
+        "unlockLevel": 4,
+        "popPer100": 13.8,
+        "prodPer100": 3.8,
+        "prosPer100": 8.5,
+        "happyPer100": 0.8,
+        "upgradeCostPct": 117,
+        "upgradeEfficiencyVsNew": 0.4
+      },
+      {
+        "id": "workshop",
+        "costValue": 85,
+        "unlockLevel": 1,
+        "popPer100": 0,
+        "prodPer100": 9.4,
+        "prosPer100": 8.2,
+        "happyPer100": 1.2,
+        "upgradeCostPct": 113,
+        "upgradeEfficiencyVsNew": 0.5
+      },
+      {
+        "id": "studio",
+        "costValue": 245,
+        "unlockLevel": 2,
+        "popPer100": 0,
+        "prodPer100": 8.2,
+        "prosPer100": 7.3,
+        "happyPer100": 1.2,
+        "upgradeCostPct": 116,
+        "upgradeEfficiencyVsNew": 0.5
+      },
+      {
+        "id": "research_lab",
+        "costValue": 345,
+        "unlockLevel": 3,
+        "popPer100": 0,
+        "prodPer100": 7,
+        "prosPer100": 7.5,
+        "happyPer100": 1.2,
+        "upgradeCostPct": 120,
+        "upgradeEfficiencyVsNew": 0.5
+      },
+      {
+        "id": "tech_hq",
+        "costValue": 590,
+        "unlockLevel": 5,
+        "popPer100": 0.7,
+        "prodPer100": 7.1,
+        "prosPer100": 7.6,
+        "happyPer100": 1,
+        "upgradeCostPct": 124,
+        "upgradeEfficiencyVsNew": 0.4
+      },
+      {
+        "id": "power_plant",
+        "costValue": 100,
+        "unlockLevel": 1,
+        "popPer100": 0,
+        "prodPer100": 4,
+        "prosPer100": 5,
+        "happyPer100": 2,
+        "upgradeCostPct": 113,
+        "upgradeEfficiencyVsNew": 0.4
+      },
+      {
+        "id": "park",
+        "costValue": 47,
+        "unlockLevel": 1,
+        "popPer100": 0,
+        "prodPer100": 4.3,
+        "prosPer100": 12.8,
+        "happyPer100": 21.3,
+        "upgradeCostPct": 104,
+        "upgradeEfficiencyVsNew": 0.5
+      },
+      {
+        "id": "library",
+        "costValue": 155,
+        "unlockLevel": 2,
+        "popPer100": 0,
+        "prodPer100": 5.8,
+        "prosPer100": 7.7,
+        "happyPer100": 5.8,
+        "upgradeCostPct": 112,
+        "upgradeEfficiencyVsNew": 0.5
+      },
+      {
+        "id": "community_center",
+        "costValue": 290,
+        "unlockLevel": 3,
+        "popPer100": 2.1,
+        "prodPer100": 3.4,
+        "prosPer100": 8.3,
+        "happyPer100": 7.6,
+        "upgradeCostPct": 116,
+        "upgradeEfficiencyVsNew": 0.4
+      }
+    ],
+    "proposed": [
+      {
+        "id": "cottage",
+        "costValue": 60,
+        "unlockLevel": 1,
+        "popPer100": 10,
+        "prodPer100": 3.3,
+        "prosPer100": 6.7,
+        "happyPer100": 5,
+        "upgradeCostPct": 65,
+        "upgradeEfficiencyVsNew": 0.8
+      },
+      {
+        "id": "house",
+        "costValue": 120,
+        "unlockLevel": 2,
+        "popPer100": 11.7,
+        "prodPer100": 3.3,
+        "prosPer100": 7.5,
+        "happyPer100": 3.3,
+        "upgradeCostPct": 68,
+        "upgradeEfficiencyVsNew": 0.8
+      },
+      {
+        "id": "apartment",
+        "costValue": 260,
+        "unlockLevel": 4,
+        "popPer100": 13.8,
+        "prodPer100": 3.8,
+        "prosPer100": 8.5,
+        "happyPer100": 0.8,
+        "upgradeCostPct": 70,
+        "upgradeEfficiencyVsNew": 0.7
+      },
+      {
+        "id": "workshop",
+        "costValue": 85,
+        "unlockLevel": 1,
+        "popPer100": 0,
+        "prodPer100": 9.4,
+        "prosPer100": 8.2,
+        "happyPer100": 1.2,
+        "upgradeCostPct": 67,
+        "upgradeEfficiencyVsNew": 0.9
+      },
+      {
+        "id": "studio",
+        "costValue": 245,
+        "unlockLevel": 2,
+        "popPer100": 0,
+        "prodPer100": 8.2,
+        "prosPer100": 7.3,
+        "happyPer100": 1.2,
+        "upgradeCostPct": 69,
+        "upgradeEfficiencyVsNew": 0.8
+      },
+      {
+        "id": "research_lab",
+        "costValue": 345,
+        "unlockLevel": 3,
+        "popPer100": 0,
+        "prodPer100": 7,
+        "prosPer100": 7.5,
+        "happyPer100": 1.2,
+        "upgradeCostPct": 72,
+        "upgradeEfficiencyVsNew": 0.8
+      },
+      {
+        "id": "tech_hq",
+        "costValue": 590,
+        "unlockLevel": 5,
+        "popPer100": 0.7,
+        "prodPer100": 7.1,
+        "prosPer100": 7.6,
+        "happyPer100": 1,
+        "upgradeCostPct": 74,
+        "upgradeEfficiencyVsNew": 0.7
+      },
+      {
+        "id": "power_plant",
+        "costValue": 100,
+        "unlockLevel": 1,
+        "popPer100": 0,
+        "prodPer100": 4,
+        "prosPer100": 5,
+        "happyPer100": 2,
+        "upgradeCostPct": 67,
+        "upgradeEfficiencyVsNew": 0.7
+      },
+      {
+        "id": "park",
+        "costValue": 47,
+        "unlockLevel": 1,
+        "popPer100": 0,
+        "prodPer100": 0,
+        "prosPer100": 4.3,
+        "happyPer100": 21.3,
+        "upgradeCostPct": 64,
+        "upgradeEfficiencyVsNew": 0.8
+      },
+      {
+        "id": "library",
+        "costValue": 155,
+        "unlockLevel": 2,
+        "popPer100": 0,
+        "prodPer100": 3.9,
+        "prosPer100": 5.2,
+        "happyPer100": 5.8,
+        "upgradeCostPct": 68,
+        "upgradeEfficiencyVsNew": 0.8
+      },
+      {
+        "id": "community_center",
+        "costValue": 290,
+        "unlockLevel": 3,
+        "popPer100": 2.1,
+        "prodPer100": 3.4,
+        "prosPer100": 8.3,
+        "happyPer100": 7.6,
+        "upgradeCostPct": 69,
+        "upgradeEfficiencyVsNew": 0.7
+      }
+    ]
+  },
+  "upgradePath": {
+    "baseline": {
+      "town_hall": {
+        "levels": 3,
+        "totalValue": 338,
+        "xp": 150
+      },
+      "cottage": {
+        "levels": 3,
+        "totalValue": 219,
+        "xp": 68
+      },
+      "house": {
+        "levels": 3,
+        "totalValue": 458,
+        "xp": 106
+      },
+      "apartment": {
+        "levels": 3,
+        "totalValue": 1031,
+        "xp": 185
+      },
+      "workshop": {
+        "levels": 3,
+        "totalValue": 325,
+        "xp": 88
+      },
+      "studio": {
+        "levels": 3,
+        "totalValue": 911,
+        "xp": 164
+      },
+      "research_lab": {
+        "levels": 3,
+        "totalValue": 1257,
+        "xp": 221
+      },
+      "tech_hq": {
+        "levels": 3,
+        "totalValue": 2182,
+        "xp": 315
+      },
+      "power_plant": {
+        "levels": 3,
+        "totalValue": 382,
+        "xp": 76
+      },
+      "park": {
+        "levels": 3,
+        "totalValue": 165,
+        "xp": 60
+      },
+      "library": {
+        "levels": 3,
+        "totalValue": 553,
+        "xp": 124
+      },
+      "community_center": {
+        "levels": 3,
+        "totalValue": 1050,
+        "xp": 194
+      }
+    },
+    "proposed": {
+      "town_hall": {
+        "levels": 5,
+        "totalValue": 532,
+        "xp": 300
+      },
+      "cottage": {
+        "levels": 5,
+        "totalValue": 422,
+        "xp": 118
+      },
+      "house": {
+        "levels": 5,
+        "totalValue": 930,
+        "xp": 182
+      },
+      "apartment": {
+        "levels": 5,
+        "totalValue": 2198,
+        "xp": 315
+      },
+      "workshop": {
+        "levels": 5,
+        "totalValue": 662,
+        "xp": 152
+      },
+      "studio": {
+        "levels": 5,
+        "totalValue": 2043,
+        "xp": 280
+      },
+      "research_lab": {
+        "levels": 5,
+        "totalValue": 3077,
+        "xp": 377
+      },
+      "tech_hq": {
+        "levels": 5,
+        "totalValue": 5714,
+        "xp": 535
+      },
+      "power_plant": {
+        "levels": 5,
+        "totalValue": 771,
+        "xp": 132
+      },
+      "park": {
+        "levels": 5,
+        "totalValue": 312,
+        "xp": 104
+      },
+      "library": {
+        "levels": 5,
+        "totalValue": 1183,
+        "xp": 212
+      },
+      "community_center": {
+        "levels": 5,
+        "totalValue": 2392,
+        "xp": 330
+      }
+    }
+  }
+}

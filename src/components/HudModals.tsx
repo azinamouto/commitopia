@@ -424,7 +424,8 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
   const renameCity = useGameStore((s) => s.renameCity);
   const resetCity = useGameStore((s) => s.resetCity);
   const exportCityJson = useGameStore((s) => s.exportCityJson);
-  const importCityJson = useGameStore((s) => s.importCityJson);
+  const requestImport = useGameStore((s) => s.requestImport);
+  const pushToast = useGameStore((s) => s.pushToast);
 
   const [nameInput, setNameInput] = useState(city.name);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -443,12 +444,18 @@ function SettingsModal({ onClose }: { onClose: () => void }) {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    // Clear the input so choosing the same file again after a cancel still fires onChange.
+    e.target.value = '';
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === 'string') {
-        importCityJson(reader.result);
-        onClose();
+        if (requestImport(reader.result)) onClose();
+      } else {
+        pushToast('error', 'Could not read the selected file. Your current town is unchanged.');
       }
+    };
+    reader.onerror = () => {
+      pushToast('error', 'Could not read the selected file. Your current town is unchanged.');
     };
     reader.readAsText(file);
   };

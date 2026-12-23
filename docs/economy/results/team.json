@@ -1,0 +1,526 @@
+{
+  "days": 180,
+  "donatePct": 20,
+  "scenarios": {
+    "mixed-4 (high, regular, casual, casual)": {
+      "config": "proposed-1.1.0-alpha",
+      "members": [
+        "high",
+        "regular",
+        "casual",
+        "casual"
+      ],
+      "days": 180,
+      "donatePct": 20,
+      "teamLevelReachedOnDay": {
+        "1": 0,
+        "2": 4,
+        "3": 10,
+        "4": 14,
+        "5": 35,
+        "6": 73,
+        "7": 129,
+        "8": null,
+        "9": null,
+        "10": null
+      },
+      "teamLevelAtEnd": 7,
+      "teamBuildings": 77,
+      "treasuryEnd": {
+        "materials": 195,
+        "coins": 1382,
+        "research": 2955,
+        "xp": 4523
+      },
+      "donatedValue": 26037,
+      "receivedValue": 26037,
+      "mintedValue": 19201,
+      "shipWeeksPaid": 23,
+      "conserved": true,
+      "memberLevelAtEnd": [
+        10,
+        10,
+        6,
+        6
+      ],
+      "donatedValueByMember": [
+        18229,
+        6132,
+        833,
+        843
+      ],
+      "topDonorShare": 0.7,
+      "mintRatio": 0.74
+    },
+    "regular-4": {
+      "config": "proposed-1.1.0-alpha",
+      "members": [
+        "regular",
+        "regular",
+        "regular",
+        "regular"
+      ],
+      "days": 180,
+      "donatePct": 20,
+      "teamLevelReachedOnDay": {
+        "1": 0,
+        "2": 3,
+        "3": 8,
+        "4": 19,
+        "5": 38,
+        "6": 76,
+        "7": 140,
+        "8": null,
+        "9": null,
+        "10": null
+      },
+      "teamLevelAtEnd": 7,
+      "teamBuildings": 79,
+      "treasuryEnd": {
+        "materials": 719,
+        "coins": 44,
+        "research": 2086,
+        "xp": 4280
+      },
+      "donatedValue": 24620,
+      "receivedValue": 24620,
+      "mintedValue": 18520,
+      "shipWeeksPaid": 22,
+      "conserved": true,
+      "memberLevelAtEnd": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "donatedValueByMember": [
+        6070,
+        6132,
+        5886,
+        6532
+      ],
+      "topDonorShare": 0.27,
+      "mintRatio": 0.75
+    },
+    "casual-2": {
+      "config": "proposed-1.1.0-alpha",
+      "members": [
+        "casual",
+        "casual"
+      ],
+      "days": 180,
+      "donatePct": 20,
+      "teamLevelReachedOnDay": {
+        "1": 0,
+        "2": 13,
+        "3": 27,
+        "4": 83,
+        "5": null,
+        "6": null,
+        "7": null,
+        "8": null,
+        "9": null,
+        "10": null
+      },
+      "teamLevelAtEnd": 4,
+      "teamBuildings": 46,
+      "treasuryEnd": {
+        "materials": 4,
+        "coins": 26,
+        "research": 376,
+        "xp": 1300
+      },
+      "donatedValue": 1965,
+      "receivedValue": 1965,
+      "mintedValue": 8386,
+      "shipWeeksPaid": 14,
+      "conserved": true,
+      "memberLevelAtEnd": [
+        7,
+        7
+      ],
+      "donatedValueByMember": [
+        954,
+        1010
+      ],
+      "topDonorShare": 0.51,
+      "mintRatio": 4.27
+    },
+    "large-8 (2 regular, 6 casual)": {
+      "config": "proposed-1.1.0-alpha",
+      "members": [
+        "regular",
+        "regular",
+        "casual",
+        "casual",
+        "casual",
+        "casual",
+        "casual",
+        "casual"
+      ],
+      "days": 180,
+      "donatePct": 20,
+      "teamLevelReachedOnDay": {
+        "1": 0,
+        "2": 6,
+        "3": 12,
+        "4": 34,
+        "5": 73,
+        "6": 139,
+        "7": null,
+        "8": null,
+        "9": null,
+        "10": null
+      },
+      "teamLevelAtEnd": 6,
+      "teamBuildings": 81,
+      "treasuryEnd": {
+        "materials": 1133,
+        "coins": 7,
+        "research": 1468,
+        "xp": 3000
+      },
+      "donatedValue": 17341,
+      "receivedValue": 17341,
+      "mintedValue": 12823,
+      "shipWeeksPaid": 12,
+      "conserved": true,
+      "memberLevelAtEnd": [
+        10,
+        10,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ],
+      "donatedValueByMember": [
+        6070,
+        6132,
+        833,
+        843,
+        869,
+        968,
+        896,
+        730
+      ],
+      "topDonorShare": 0.35,
+      "mintRatio": 0.74
+    },
+    "free-riders (1 high, 3 zero)": {
+      "config": "proposed-1.1.0-alpha",
+      "members": [
+        "high",
+        "zero",
+        "zero",
+        "zero"
+      ],
+      "days": 180,
+      "donatePct": 20,
+      "teamLevelReachedOnDay": {
+        "1": 0,
+        "2": 5,
+        "3": 17,
+        "4": 39,
+        "5": 82,
+        "6": 146,
+        "7": null,
+        "8": null,
+        "9": null,
+        "10": null
+      },
+      "teamLevelAtEnd": 6,
+      "teamBuildings": 81,
+      "treasuryEnd": {
+        "materials": 2,
+        "coins": 1236,
+        "research": 2521,
+        "xp": 2655
+      },
+      "donatedValue": 18229,
+      "receivedValue": 18229,
+      "mintedValue": 10275,
+      "shipWeeksPaid": 0,
+      "conserved": true,
+      "memberLevelAtEnd": [
+        10,
+        2,
+        2,
+        2
+      ],
+      "donatedValueByMember": [
+        18229,
+        0,
+        0,
+        0
+      ],
+      "topDonorShare": 1,
+      "mintRatio": 0.56
+    },
+    "alt-farm (1 regular, 7 alts)": {
+      "config": "proposed-1.1.0-alpha",
+      "members": [
+        "regular",
+        "alt",
+        "alt",
+        "alt",
+        "alt",
+        "alt",
+        "alt",
+        "alt"
+      ],
+      "days": 180,
+      "donatePct": 20,
+      "teamLevelReachedOnDay": {
+        "1": 0,
+        "2": 6,
+        "3": 19,
+        "4": 42,
+        "5": 90,
+        "6": 167,
+        "7": null,
+        "8": null,
+        "9": null,
+        "10": null
+      },
+      "teamLevelAtEnd": 6,
+      "teamBuildings": 57,
+      "treasuryEnd": {
+        "materials": 2182,
+        "coins": 14,
+        "research": 1040,
+        "xp": 2584
+      },
+      "donatedValue": 8638,
+      "receivedValue": 8638,
+      "mintedValue": 13758,
+      "shipWeeksPaid": 24,
+      "conserved": true,
+      "memberLevelAtEnd": [
+        10,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "donatedValueByMember": [
+        6070,
+        388,
+        328,
+        400,
+        344,
+        348,
+        364,
+        396
+      ],
+      "topDonorShare": 0.7,
+      "mintRatio": 1.59
+    }
+  },
+  "donationSensitivity": [
+    {
+      "config": "proposed-1.1.0-alpha",
+      "members": [
+        "high",
+        "regular",
+        "casual",
+        "casual"
+      ],
+      "days": 180,
+      "donatePct": 0,
+      "teamLevelReachedOnDay": {
+        "1": 0,
+        "2": 13,
+        "3": 41,
+        "4": 69,
+        "5": 146,
+        "6": null,
+        "7": null,
+        "8": null,
+        "9": null,
+        "10": null
+      },
+      "teamLevelAtEnd": 5,
+      "teamBuildings": 41,
+      "treasuryEnd": {
+        "materials": 26,
+        "coins": 618,
+        "research": 556,
+        "xp": 1655
+      },
+      "donatedValue": 0,
+      "receivedValue": 0,
+      "mintedValue": 11065,
+      "shipWeeksPaid": 23,
+      "conserved": true,
+      "memberLevelAtEnd": [
+        10,
+        10,
+        6,
+        6
+      ],
+      "donatedValueByMember": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "topDonorShare": 0,
+      "mintRatio": 0
+    },
+    {
+      "config": "proposed-1.1.0-alpha",
+      "members": [
+        "high",
+        "regular",
+        "casual",
+        "casual"
+      ],
+      "days": 180,
+      "donatePct": 10,
+      "teamLevelReachedOnDay": {
+        "1": 0,
+        "2": 6,
+        "3": 13,
+        "4": 34,
+        "5": 69,
+        "6": 139,
+        "7": null,
+        "8": null,
+        "9": null,
+        "10": null
+      },
+      "teamLevelAtEnd": 6,
+      "teamBuildings": 81,
+      "treasuryEnd": {
+        "materials": 7,
+        "coins": 732,
+        "research": 1840,
+        "xp": 2919
+      },
+      "donatedValue": 12518,
+      "receivedValue": 12518,
+      "mintedValue": 14797,
+      "shipWeeksPaid": 23,
+      "conserved": true,
+      "memberLevelAtEnd": [
+        10,
+        10,
+        6,
+        6
+      ],
+      "donatedValueByMember": [
+        8844,
+        2896,
+        389,
+        390
+      ],
+      "topDonorShare": 0.71,
+      "mintRatio": 1.18
+    },
+    {
+      "config": "proposed-1.1.0-alpha",
+      "members": [
+        "high",
+        "regular",
+        "casual",
+        "casual"
+      ],
+      "days": 180,
+      "donatePct": 20,
+      "teamLevelReachedOnDay": {
+        "1": 0,
+        "2": 4,
+        "3": 10,
+        "4": 14,
+        "5": 35,
+        "6": 73,
+        "7": 129,
+        "8": null,
+        "9": null,
+        "10": null
+      },
+      "teamLevelAtEnd": 7,
+      "teamBuildings": 77,
+      "treasuryEnd": {
+        "materials": 195,
+        "coins": 1382,
+        "research": 2955,
+        "xp": 4523
+      },
+      "donatedValue": 26037,
+      "receivedValue": 26037,
+      "mintedValue": 19201,
+      "shipWeeksPaid": 23,
+      "conserved": true,
+      "memberLevelAtEnd": [
+        10,
+        10,
+        6,
+        6
+      ],
+      "donatedValueByMember": [
+        18229,
+        6132,
+        833,
+        843
+      ],
+      "topDonorShare": 0.7,
+      "mintRatio": 0.74
+    },
+    {
+      "config": "proposed-1.1.0-alpha",
+      "members": [
+        "high",
+        "regular",
+        "casual",
+        "casual"
+      ],
+      "days": 180,
+      "donatePct": 40,
+      "teamLevelReachedOnDay": {
+        "1": 0,
+        "2": 2,
+        "3": 5,
+        "4": 8,
+        "5": 23,
+        "6": 40,
+        "7": 69,
+        "8": 125,
+        "9": null,
+        "10": null
+      },
+      "teamLevelAtEnd": 8,
+      "teamBuildings": 73,
+      "treasuryEnd": {
+        "materials": 2408,
+        "coins": 2043,
+        "research": 4150,
+        "xp": 7148
+      },
+      "donatedValue": 52513,
+      "receivedValue": 52513,
+      "mintedValue": 25763,
+      "shipWeeksPaid": 23,
+      "conserved": true,
+      "memberLevelAtEnd": [
+        10,
+        10,
+        6,
+        6
+      ],
+      "donatedValueByMember": [
+        36615,
+        12398,
+        1739,
+        1761
+      ],
+      "topDonorShare": 0.7,
+      "mintRatio": 0.49
+    }
+  ]
+}
