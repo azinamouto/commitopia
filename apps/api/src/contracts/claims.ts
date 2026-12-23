@@ -12,7 +12,7 @@
 // review, issue, release) come only from item/aggregate namespaces. A day can therefore never
 // be paid twice for the same type from two sources.
 
-import type { ContributionType, ResourceBundle } from '../../../src/contracts/index';
+import type { ContributionType, ResourceBundle } from '../shared/domain-types';
 
 export type ItemClaimKind = 'pr_opened' | 'pr_merged' | 'issue_resolved' | 'pr_review' | 'release';
 

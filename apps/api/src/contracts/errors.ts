@@ -1,7 +1,7 @@
 // PROPOSED (Sprint 4/5). Not wired into any running code.
 // Stable machine-readable error codes for the /api/v1 surface. Clients branch on `code`, never on `message`.
 
-import type { ActionFailure } from '../../../src/contracts/index';
+import type { ActionFailure } from '../shared/domain-types';
 
 /** Rule rejections already defined by the shared rule engine; the API passes them through unchanged. */
 export type RuleErrorCode = ActionFailure['code'];
@@ -32,6 +32,8 @@ export type ApiErrorCode =
   | 'SYNC_TOO_SOON'
   // Account
   | 'CONFIRMATION_MISMATCH'
+  | 'BALANCE_OVERFLOW'
+  | 'SERVICE_UNAVAILABLE'
   | 'INTERNAL_ERROR';
 
 export interface ApiErrorBody {
@@ -85,5 +87,7 @@ export const ERROR_HTTP_STATUS: Record<ApiErrorCode, number> = {
   SYNC_ALREADY_ACTIVE: 409,
   SYNC_TOO_SOON: 429,
   CONFIRMATION_MISMATCH: 400,
+  BALANCE_OVERFLOW: 500,
+  SERVICE_UNAVAILABLE: 503,
   INTERNAL_ERROR: 500,
 };

@@ -10,7 +10,7 @@ import type {
   TerrainType,
   DecorType,
   BuildingStatus,
-} from '../../../src/contracts/index';
+} from '../shared/domain-types';
 
 export const API_VERSION = 'v1' as const;
 
@@ -50,7 +50,9 @@ export type LedgerEntryKind =
   | 'EXPAND'
   | 'CONTRIBUTION_REWARD'
   | 'LEVEL_REWARD'
-  | 'STARTER_GRANT';
+  | 'STARTER_GRANT'
+  | 'TREASURY_TRANSFER_OUT'
+  | 'TREASURY_TRANSFER_IN';
 
 // ---------- City ----------
 
@@ -169,7 +171,7 @@ export type SessionDto =
             linked: true;
             login: string;
             status: 'OK' | 'REAUTH_REQUIRED';
-            /** True only when GitHub actually granted ead:user (private contribution counts). */
+            /** True only when GitHub actually granted read:user (private contribution counts). */
             privateCounts: boolean;
             /** Plain-language permission summary shown before sign-in and in settings. */
             permissionSummary: GitHubPermissionSummary;

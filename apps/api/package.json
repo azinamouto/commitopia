@@ -1,0 +1,39 @@
+{
+  "name": "@commitopia/api",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Commitopia NestJS API (Sprint 4). Standalone package: not a root workspace member, no lockfile, exact pins.",
+  "type": "commonjs",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "prisma:generate": "prisma generate --schema ../../prisma/schema.prisma",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "tsx --test \"src/**/*.test.ts\"",
+    "build": "node scripts/build.mjs",
+    "start": "node dist/main.cjs",
+    "dev": "tsx watch src/main.ts",
+    "db:migrate": "prisma migrate deploy --schema ../../prisma/schema.prisma",
+    "db:seed": "tsx src/database/seed-cli.ts",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@nestjs/common": "11.2.15",
+    "@nestjs/core": "11.2.15",
+    "@nestjs/platform-express": "11.2.15",
+    "@prisma/client": "6.19.3",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "22.20.8",
+    "@types/pg": "8.23.1",
+    "@types/supertest": "7.2.1",
+    "esbuild": "0.28.2",
+    "pg": "8.23.1",
+    "prisma": "6.19.3",
+    "supertest": "7.3.2",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2"
+  }
+}

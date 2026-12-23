@@ -9,7 +9,7 @@ import type {
   PlaceBuildingRequest,
   RotateBuildingRequest,
 } from './api';
-import type { BuildingId } from '../../../src/contracts/index';
+import type { BuildingId } from '../shared/domain-types';
 
 export type Parsed<T> = { ok: true; value: T } | { ok: false; details: Array<{ path: string; issue: string }> };
 

@@ -2,7 +2,7 @@
 // The database is the final arbiter (see sql/0001_invariants.sql); this module lets the service
 // reject early with a precise error and gives tests an in-memory oracle.
 
-import type { ResourceBundle, ResourceType } from '../../../src/contracts/index';
+import type { ResourceBundle, ResourceType } from '../shared/domain-types';
 
 /** Balances are PostgreSQL `integer`. Staying below this keeps `balance + delta` overflow-free. */
 export const MAX_BALANCE = 2_000_000_000;

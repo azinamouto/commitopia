@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CONTRIBUTION_REWARD_RULES } from '../../../src/game-rules/definitions';
+import { CONTRIBUTION_REWARD_RULES } from '../shared/game-rules';
 import { claimKey, namespaceOf, planClaims, utcDayKey, type ConsumedByKey, type Observation } from './claims';
 import { MAX_BALANCE, planLedger, reconcile } from './ledger';
 import { parseImportLayout, parsePlaceBuilding, parseRevisionOnly, isIdempotencyKey } from './validators';
