@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import Phaser from 'phaser';
 import type { CityState } from '../contracts';
-import { CommitopiaScene } from '../game/CommitopiaScene';
+import { CommitopiaScene, type RenderStats } from '../game/CommitopiaScene';
 import { useGameStore } from '../store/useGameStore';
 
 declare global {
@@ -11,6 +11,7 @@ declare global {
       camera: () => { scrollX: number; scrollY: number; zoom: number };
       city: () => CityState;
       store: () => ReturnType<typeof useGameStore.getState>;
+      renderStats: () => RenderStats;
     };
   }
 }
@@ -72,6 +73,7 @@ export function GameCanvas() {
         camera: () => scene.getCameraState(),
         city: () => useGameStore.getState().city,
         store: () => useGameStore.getState(),
+        renderStats: () => scene.getRenderStats(),
       };
     }
 

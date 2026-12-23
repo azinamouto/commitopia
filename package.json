@@ -13,7 +13,7 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/game-rules/gameRules.test.ts src/services/cityRepository.test.ts src/store/persistence.store.test.ts src/store/persistence.recovery.test.ts src/game-rules/world.terrain.test.ts",
+    "test": "tsx --test src/game-rules/gameRules.test.ts src/services/cityRepository.test.ts src/store/persistence.store.test.ts src/store/persistence.recovery.test.ts src/game-rules/world.terrain.test.ts src/game/render.math.test.ts",
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run test && npm run build"
   },
