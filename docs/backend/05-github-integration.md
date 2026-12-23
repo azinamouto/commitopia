@@ -1,6 +1,6 @@
 # 05. GitHub Authentication and Contribution Synchronization
 
-Status: PROPOSED. Key and planning logic: `prototypes/backend-contracts/src/claims.ts` (12 tests pass, including parity with the real `CONTRIBUTION_REWARD_RULES`). No GitHub App or OAuth App is registered. No live GitHub call has been made. Items that only a live test can settle are listed as V-1 to V-5.
+Status: PROPOSED design; pure-TypeScript implementation of DT-503 to DT-505 lives in `packages/github-sync/` (fixture-tested, not wired to an API or database yet; see `docs/progress/s5.md`). Key and planning logic prototype: `prototypes/backend-contracts/src/claims.ts` (12 tests pass, including parity with the real `CONTRIBUTION_REWARD_RULES`). No GitHub App or OAuth App is registered. No live GitHub call has been made. Items that only a live test can settle are listed as V-1 to V-5.
 
 ## 1. Documentation reviewed (read on 2026-12-24)
 
@@ -40,14 +40,17 @@ Consequences:
 
 ## 3. Authentication design
 
-### Choice
+### Choice (D-9 settled, 2026-12-24)
 
-**GitHub OAuth App**, web flow, `state` + PKCE (S256), expiring tokens (`offline_access`). Default requested scope: **empty** (public data only). Optional upgrade: the player chooses "Include my private contribution counts" and the app re-authorizes with scope `read:user`.
+**GitHub OAuth App**, web flow, `state` + PKCE (S256), expiring tokens (`offline_access`). Default requested scope: **`offline_access` only**, which gives public data and an expiring token. Optional upgrade: the player chooses "Include my private contribution counts" and the app re-authorizes with `offline_access read:user`.
 
-Why not request more: `read:user` returns profile data and, per the GraphQL reference, is what lets contribution counts include private and internal repositories. It does not grant repository access. Commitopia requests no `repo`, `public_repo`, `repo:status`, `user:email`, `read:org` or any write scope. `user:email` is not needed because Commitopia does not collect email.
+Evidence and reasoning are in `docs/progress/s5.md` (section "DT-501 / D-9") and `docs/GITHUB_INTEGRATION.md` (permission matrix). Short form:
 
-Why an OAuth App and not a GitHub App: GitHub recommends GitHub Apps in general, and a zero-permission GitHub App would also read public data. But the only documented route to private contribution counts is the `read:user` scope, and GitHub Apps have no scopes (their tokens are limited to app permissions). Whether a zero-permission GitHub App user token can see private counts is unverified (V-1). The `GitHubGateway` port hides the difference. If V-1 shows a GitHub App with no permissions gives everything Commitopia needs, switching is a configuration change plus the login URL. Decision D-9.
-
+- A zero-permission GitHub App can read public resources through a user access token (documented: "implicit permissions to read public resources when acting on behalf of a user"). So for public-only play the two options are equivalent.
+- The GraphQL reference states "Contributions in private and internal repositories are only included with the optional `read:user` scope". GitHub Apps have no scopes and no documented app permission replaces it. Only the OAuth App has a documented route to private contribution counts.
+- Both support PKCE S256 and expiring tokens (8 h access, 6 months refresh). From 2027-01-05 new OAuth Apps and GitHub Apps only support expiring tokens, so the design handles refresh from day one.
+- Cost accepted: OAuth Apps have lower, non-scaling rate limits and GitHub generally prefers GitHub Apps. Alpha scale is small. The `TokenVaultPort` and `GitHubClient` do not depend on the app type; switching to a GitHub App changes the authorize URL builder, drops `read:user`, and gives up private day counts.
+- Not settled by documents: whether a zero-permission GitHub App token can see private day counts (V-1). That needs a live test account and stays open.
 ### Flow
 
 ```

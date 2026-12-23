@@ -1,0 +1,20 @@
+{
+  "name": "@commitopia/github-sync",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Framework-free GitHub contribution sync for Commitopia (Sprint 5). Pure TypeScript, injectable fetch and storage ports.",
+  "main": "src/index.ts",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  }
+}
