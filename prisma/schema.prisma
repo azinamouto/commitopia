@@ -1,0 +1,229 @@
+// DevTown target PostgreSQL schema for NestJS + Prisma ORM migration.
+// Not executed in the browser-only AI Studio preview.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ResourceType {
+  MATERIALS
+  COINS
+  RESEARCH
+  XP
+}
+
+enum ContributionType {
+  COMMIT
+  PR_OPENED
+  PR_MERGED
+  ISSUE_RESOLVED
+  PR_REVIEW
+  RELEASE
+  ACTIVE_DAY_BONUS
+}
+
+enum ContributionSource {
+  GITHUB_EVENT
+  GITHUB_CALENDAR
+  DEMO
+}
+
+enum BuildingCategory {
+  RESIDENTIAL
+  TECHNOLOGY
+  INFRASTRUCTURE
+  COMMUNITY
+}
+
+model User {
+  id           String             @id @default(cuid())
+  email        String?            @unique
+  username     String             @unique
+  displayName  String
+  avatarUrl    String?
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+
+  githubAccount    GitHubAccount?
+  cities           City[]
+  achievements     UserAchievement[]
+  contributionSync ContributionSync[]
+  events           ContributionEvent[]
+}
+
+model GitHubAccount {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  githubUserId    String   @unique
+  login           String
+  encryptedToken  String?
+  tokenScopes     String[]
+  lastSyncedAt    DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ContributionSync {
+  id               String             @id @default(cuid())
+  userId           String
+  source           ContributionSource
+  cursor           String?
+  eventsIngested   Int                @default(0)
+  eventsDeduplicated Int              @default(0)
+  status           String
+  errorMessage     String?
+  startedAt        DateTime           @default(now())
+  completedAt      DateTime?
+
+  user   User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  events ContributionEvent[]
+
+  @@index([userId, startedAt])
+}
+
+model ContributionEvent {
+  id           String             @id @default(cuid())
+  userId       String
+  syncId       String?
+  externalKey  String
+  source       ContributionSource
+  type         ContributionType
+  occurredAt   DateTime
+  dayKey       String
+  repository   String?
+  summary      String
+  quantity     Int                @default(1)
+  rewarded     Boolean            @default(false)
+  createdAt    DateTime           @default(now())
+
+  user         User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sync         ContributionSync?     @relation(fields: [syncId], references: [id], onDelete: SetNull)
+  transactions ResourceTransaction[]
+
+  @@unique([userId, externalKey])
+  @@index([userId, dayKey, type])
+}
+
+model City {
+  id               String   @id @default(cuid())
+  ownerId          String
+  slug             String   @unique
+  name             String
+  level            Int      @default(1)
+  xp               Int      @default(0)
+  unlockedGridSize Int      @default(12)
+  maxGridSize      Int      @default(16)
+  isPublic         Boolean  @default(true)
+  rulesVersion     String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  owner        User                  @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  tiles        CityTile[]
+  buildings    PlacedBuilding[]
+  balances     ResourceBalance[]
+  transactions ResourceTransaction[]
+}
+
+model CityTile {
+  id        String  @id @default(cuid())
+  cityId    String
+  x         Int
+  y         Int
+  terrain   String
+  hasDecor  String?
+
+  city City @relation(fields: [cityId], references: [id], onDelete: Cascade)
+
+  @@unique([cityId, x, y])
+}
+
+model BuildingDefinition {
+  id            String           @id
+  rulesVersion  String
+  name          String
+  category      BuildingCategory
+  width         Int
+  height        Int
+  maxLevel      Int
+  unlockLevel   Int
+  buildSeconds  Int
+  configJson    Json
+
+  placements PlacedBuilding[]
+}
+
+model PlacedBuilding {
+  id           String    @id @default(cuid())
+  cityId       String
+  definitionId String
+  gridX        Int
+  gridY        Int
+  level        Int       @default(1)
+  rotation     Int       @default(0)
+  status       String    @default("ACTIVE")
+  buildEndsAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  city       City               @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  definition BuildingDefinition @relation(fields: [definitionId], references: [id])
+
+  @@index([cityId])
+}
+
+model ResourceBalance {
+  id       String       @id @default(cuid())
+  cityId   String
+  resource ResourceType
+  amount   Int          @default(0)
+
+  city City @relation(fields: [cityId], references: [id], onDelete: Cascade)
+
+  @@unique([cityId, resource])
+}
+
+model ResourceTransaction {
+  id                  String       @id @default(cuid())
+  cityId              String
+  contributionEventId String?
+  idempotencyKey      String       @unique
+  resource            ResourceType
+  delta               Int
+  balanceAfter        Int
+  reason              String
+  createdAt           DateTime     @default(now())
+
+  city  City               @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  event ContributionEvent? @relation(fields: [contributionEventId], references: [id], onDelete: SetNull)
+
+  @@index([cityId, createdAt])
+}
+
+model Achievement {
+  id          String            @id
+  title       String
+  description String
+  category    String
+  targetValue Int
+  users       UserAchievement[]
+}
+
+model UserAchievement {
+  id            String   @id @default(cuid())
+  userId        String
+  achievementId String
+  unlockedAt    DateTime @default(now())
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, achievementId])
+}

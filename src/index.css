@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Pixelify Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ocean-deep: #233f52;
+  --color-ocean-mid: #315a74;
+  --color-timber-950: #1b1713;
+  --color-timber-900: #26201a;
+  --color-timber-800: #352c23;
+  --color-timber-700: #4c3f32;
+  --color-timber-600: #6d5945;
+  --color-parchment-100: #f6efe2;
+  --color-parchment-200: #e7dbc6;
+  --color-parchment-400: #bfa988;
+  --color-meadow: #6fa653;
+  --color-amber-gold: #e6a837;
+  --color-copper: #d1703c;
+  --color-cerulean: #4ca3c7;
+  --color-verdigris: #4db38b;
+  --color-crimson: #d9564e;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #233f52;
+    color: #f6efe2;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a,
+  select,
+  input {
+    outline-offset: 2px;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  select:focus-visible,
+  input:focus-visible {
+    outline: 2px solid #e6a837;
+  }
+}
+
+.pixel-crisp {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.hud-panel {
+  background-color: rgba(31, 26, 21, 0.94);
+  border: 2px solid #594a39;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 224, 0.12),
+    0 4px 0 rgba(16, 12, 9, 0.55);
+}
+
+.hud-inset {
+  background-color: rgba(20, 17, 13, 0.72);
+  border: 1px solid #45392c;
+}
+
+.hud-button {
+  background-color: #352c23;
+  border: 2px solid #5d4d3b;
+  box-shadow: inset 0 1px 0 rgba(255, 244, 224, 0.12);
+  transition: background-color 120ms ease, border-color 120ms ease, transform 100ms ease;
+}
+
+.hud-button:hover:not(:disabled) {
+  background-color: #463a2e;
+  border-color: #8c7458;
+}
+
+.hud-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.hud-button-primary {
+  background-color: #c88622;
+  border: 2px solid #f0be5b;
+  color: #1b1409;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 220, 0.45),
+    0 3px 0 #6e450a;
+  transition: background-color 120ms ease, transform 100ms ease;
+}
+
+.hud-button-primary:hover:not(:disabled) {
+  background-color: #da9933;
+}
+
+.hud-button-primary:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 220, 0.35),
+    0 1px 0 #6e450a;
+}
+
+.hud-button-danger {
+  background-color: #6b2924;
+  border: 2px solid #a84840;
+  color: #fdeae8;
+}
+
+.hud-button-danger:hover:not(:disabled) {
+  background-color: #87322b;
+  border-color: #d9564e;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.hud-scroll::-webkit-scrollbar-track {
+  background: rgba(20, 17, 13, 0.4);
+}
+
+.hud-scroll::-webkit-scrollbar-thumb {
+  background: #5c4c3a;
+}
