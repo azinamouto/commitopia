@@ -13,7 +13,7 @@ Rules version: `1.0.0` (defined in `src/game-rules/definitions.ts`).
 
 | Activity | Primary Reward | Daily Cap (Full/Soft) | Diminishing Factor |
 |---|---|---|---|
-| Eligible commits | Materials (18 base) | 6/day full, 12/day max | 50% after 6, 0% after 12 |
+| Eligible commits | Materials (20 base; owner-approved baseline) | 6/day full, 12/day max | 50% after 6, 0% after 12 |
 | Opened pull requests | XP (35 base) | 4/day max | 60% after 2 |
 | Merged pull requests | Coins (55) + XP (45) | 4/day max | 75% after 2 |
 | Verified issues resolved | Coins (40 base) | 5/day max | 60% after 3 |
