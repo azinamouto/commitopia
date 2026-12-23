@@ -13,6 +13,7 @@ import {
   MAX_GRID_SIZE,
 } from './definitions';
 import { evaluateAchievements, getLevelForXp } from './economy';
+import { LEGACY_TERRAIN_VERSION, TERRAIN_VERSION, generateTerrain, normalizeSeed } from './terrain';
 
 function buildRiverMask(): Set<string> {
   // Scenic winding stream along the eastern flank (x = 10..12)
@@ -80,9 +81,21 @@ export function createBaseTiles(gridSize = MAX_GRID_SIZE): CityTile[] {
   return tiles;
 }
 
-export function createStarterCityState(nowMs = Date.now()): CityState {
+export interface StarterOptions {
+  /** Terrain seed. Defaults to the creation timestamp: every new town differs but is reproducible from its save. */
+  seed?: number;
+  /** 0 builds the legacy hand-authored map (showcase towns). Defaults to the current terrain version. */
+  terrainVersion?: number;
+}
+
+export function createStarterCityState(nowMs = Date.now(), options: StarterOptions = {}): CityState {
   const nowIso = new Date(nowMs).toISOString();
-  const tiles = createBaseTiles(MAX_GRID_SIZE);
+  const terrainVersion = options.terrainVersion ?? TERRAIN_VERSION;
+  const seed = normalizeSeed(options.seed ?? nowMs);
+  const tiles =
+    terrainVersion === LEGACY_TERRAIN_VERSION
+      ? createBaseTiles(MAX_GRID_SIZE)
+      : generateTerrain(seed, MAX_GRID_SIZE, terrainVersion);
 
   // Clear decor where starter structures sit
   const starterBuildings: PlacedBuilding[] = [
@@ -123,6 +136,7 @@ export function createStarterCityState(nowMs = Date.now()): CityState {
     gridSize: MAX_GRID_SIZE,
     unlockedGridSize: INITIAL_UNLOCKED_GRID_SIZE,
     tiles: cleanTiles,
+    ...(terrainVersion === LEGACY_TERRAIN_VERSION ? {} : { terrain: { seed, version: terrainVersion } }),
     buildings: starterBuildings,
     resources: { ...INITIAL_RESOURCES },
     level: 1,
@@ -166,7 +180,7 @@ export function createNeighborTowns(): NeighborTownPreview[] {
     unlockedGridSize: number,
     buildings: Array<{ id: PlacedBuilding['definitionId']; x: number; y: number; level?: number }>,
   ): NeighborTownPreview => {
-    const base = createStarterCityState(now);
+    const base = createStarterCityState(now, { terrainVersion: LEGACY_TERRAIN_VERSION });
     const placed: PlacedBuilding[] = buildings.map((b, i) => ({
       id: `${slug}_${i}`,
       definitionId: b.id,

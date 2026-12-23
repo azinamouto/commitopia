@@ -147,6 +147,12 @@ export interface CityMetrics {
   upgradedCount: number;
 }
 
+/** Versioned seeded terrain (DT-101). Absent on saves made before terrain v1; their stored tiles stay authoritative. */
+export interface TerrainMeta {
+  seed: number;
+  version: number;
+}
+
 export interface CityState {
   id: string;
   slug: string;
@@ -156,6 +162,8 @@ export interface CityState {
   gridSize: number;
   unlockedGridSize: number;
   tiles: CityTile[];
+  /** Optional (additive): how `tiles` were generated. Never regenerate tiles from it for an existing save. */
+  terrain?: TerrainMeta;
   buildings: PlacedBuilding[];
   resources: ResourceBundle;
   level: number;
