@@ -1,10 +1,12 @@
 import type {
+  ActionFailure,
   BuildingId,
   CityMetrics,
   CityState,
   ContributionEventInput,
   ResourceBundle,
-  ResourceTransaction,
+  LedgerFailureCode,
+  LedgerPosting,
   RuleResult,
   SyncSummary,
 } from '../contracts';
@@ -12,6 +14,9 @@ import {
   ACHIEVEMENTS,
   BUILDING_DEFINITIONS,
   CONTRIBUTION_REWARD_RULES,
+  DEMOLISH_REFUND_PCT,
+  INITIAL_UNLOCKED_GRID_SIZE,
+  METRIC_RULES,
   EMPTY_RESOURCES,
   EXPANSION_TIERS,
   GAME_RULES_VERSION,
@@ -19,6 +24,7 @@ import {
   getEffectiveBuildingEffects,
   getUpgradeCost,
 } from './definitions';
+import { postToLedger } from './ledger';
 import { getTileAt, validateFootprintPlacement } from './placement';
 
 export function hasEnoughResources(
@@ -102,7 +108,7 @@ export function getLevelProgress(xp: number): {
 
 export function computeCityMetrics(state: CityState): CityMetrics {
   let population = 0;
-  let happiness = 42;
+  let happiness: number = METRIC_RULES.baseHappiness;
   let productivity = 0;
   let prosperity = 0;
   let powerProduced = 0;
@@ -135,11 +141,14 @@ export function computeCityMetrics(state: CityState): CityMetrics {
 
   const powerBalance = powerProduced - powerUsed;
   if (powerBalance < 0) {
-    happiness += Math.max(-20, powerBalance * 2);
-    productivity = Math.round(productivity * 0.85);
+    happiness += Math.max(
+      METRIC_RULES.powerShortfallHappinessFloor,
+      powerBalance * METRIC_RULES.powerShortfallHappinessPerUnit,
+    );
+    productivity = Math.round((productivity * METRIC_RULES.powerShortfallProductivityPct) / 100);
   }
-  if (roadsCount >= 8) {
-    happiness += 4;
+  if (roadsCount >= METRIC_RULES.roadsForHappinessBonus) {
+    happiness += METRIC_RULES.roadsHappinessBonus;
   }
 
   return {
@@ -194,49 +203,56 @@ export function evaluateAchievements(state: CityState): string[] {
   return Array.from(unlocked);
 }
 
-function appendTransaction(
-  ledger: ResourceTransaction[],
-  entry: ResourceTransaction,
-): ResourceTransaction[] {
-  return [entry, ...ledger].slice(0, 120);
+/** Rewards are grants, so only a duplicate key can be refused (idempotent skip). Anything else is a bug. */
+function mustGrant(state: CityState, posting: LedgerPosting): CityState {
+  const r = postToLedger(state, posting);
+  if (r.ok) return r.state;
+  if (r.code === 'DUPLICATE_KEY') return state;
+  throw new Error(`Ledger rejected grant ${posting.key}: ${r.code}`);
 }
 
 function withLevelCheck(state: CityState, nowIso: string): CityState {
   const newLevel = getLevelForXp(state.resources.xp);
-  let resources = state.resources;
-  let ledger = state.ledger;
+  let working = state;
 
   if (newLevel > state.level) {
     for (let lvl = state.level + 1; lvl <= newLevel; lvl++) {
       const tier = LEVEL_THRESHOLDS.find((t) => t.level === lvl);
-      if (!tier) continue;
-      const updated = applyResourceDelta(resources, tier.reward);
-      if (updated) {
-        resources = updated;
-        if (Object.keys(tier.reward).length > 0) {
-          ledger = appendTransaction(ledger, {
-            id: `tx_lvl_${lvl}_${nowIso}`,
-            idempotencyKey: `level_up_${state.id}_${lvl}`,
-            timestamp: nowIso,
-            source: 'game_action',
-            delta: tier.reward,
-            balanceAfter: resources,
-            reason: `Level ${lvl} bonus (${tier.title})`,
-          });
-        }
-      }
+      if (!tier || Object.keys(tier.reward).length === 0) continue;
+      working = mustGrant(working, {
+        key: `level_up_${state.id}_${lvl}`,
+        category: 'level_reward',
+        delta: tier.reward,
+        reason: `Level ${lvl} bonus (${tier.title})`,
+        source: 'game_action',
+        nowMs: Date.parse(nowIso),
+      });
     }
   }
 
   const nextState: CityState = {
-    ...state,
+    ...working,
     level: newLevel,
-    resources,
-    ledger,
     updatedAt: nowIso,
   };
   nextState.unlockedAchievements = evaluateAchievements(nextState);
   return nextState;
+}
+
+/**
+ * A reused idempotency key means the action was already applied. The shared ActionFailure codes are an
+ * API contract (ApiErrorCode derives from them), so a duplicate maps onto the existing code that says
+ * "that state change is already in place" instead of adding a new one.
+ */
+function ledgerFailure(
+  code: LedgerFailureCode,
+  message: string,
+  duplicateAs: ActionFailure['code'],
+): ActionFailure {
+  if (code === 'DUPLICATE_KEY') {
+    return { ok: false, code: duplicateAs, message: 'This action was already applied.' };
+  }
+  return { ok: false, code: 'INSUFFICIENT_RESOURCES', message };
 }
 
 export function placeBuilding(
@@ -277,17 +293,17 @@ export function placeBuilding(
     ...negateCost(def.cost),
     xp: (def.xpOnBuild ?? 0),
   };
-  const nextResources = applyResourceDelta(state.resources, delta);
-  if (!nextResources) {
-    return {
-      ok: false,
-      code: 'INSUFFICIENT_RESOURCES',
-      message: `Balance cannot go negative.`,
-    };
-  }
-
   const nowIso = new Date(nowMs).toISOString();
   const id = buildingInstanceId ?? `bld_${definitionId}_${nowMs}_${x}_${y}`;
+  const posted = postToLedger(state, {
+    key: `build_${id}`,
+    category: 'build',
+    delta,
+    reason: `Built ${def.name} at (${x}, ${y})`,
+    source: 'game_action',
+    nowMs,
+  });
+  if (!posted.ok) return ledgerFailure(posted.code, `Cannot pay for ${def.name}.`, 'OCCUPIED');
   const isInstant = def.buildDurationMs <= 0;
 
   // Clear natural decorations beneath constructed footprint
@@ -312,23 +328,11 @@ export function placeBuilding(
     buildEndsAt: nowMs + def.buildDurationMs,
   };
 
-  const ledger = appendTransaction(state.ledger, {
-    id: `tx_build_${id}`,
-    idempotencyKey: `build_${id}`,
-    timestamp: nowIso,
-    source: 'game_action',
-    delta,
-    balanceAfter: nextResources,
-    reason: `Built ${def.name} at (${x}, ${y})`,
-  });
-
   const nextState = withLevelCheck(
     {
-      ...state,
+      ...posted.state,
       tiles: nextTiles,
       buildings: [...state.buildings, nextBuilding],
-      resources: nextResources,
-      ledger,
     },
     nowIso,
   );
@@ -477,41 +481,24 @@ export function upgradeBuilding(
     ...negateCost(cost),
     xp: def.xpOnUpgrade,
   };
-  const nextResources = applyResourceDelta(state.resources, delta);
-  if (!nextResources) {
-    return {
-      ok: false,
-      code: 'INSUFFICIENT_RESOURCES',
-      message: 'Balance cannot go negative.',
-    };
-  }
-
   const nowIso = new Date(nowMs).toISOString();
   const nextLevel = existing.level + 1;
+  const posted = postToLedger(state, {
+    key: `upgrade_${buildingId}_${nextLevel}`,
+    category: 'upgrade',
+    delta,
+    reason: `Upgraded ${def.name} to Lv ${nextLevel}`,
+    source: 'game_action',
+    nowMs,
+  });
+  if (!posted.ok) return ledgerFailure(posted.code, `Cannot pay to upgrade ${def.name}.`, 'MAX_LEVEL');
   const buildings = state.buildings.map((b) =>
     b.id === buildingId ? { ...b, level: nextLevel } : b,
   );
-  const ledger = appendTransaction(state.ledger, {
-    id: `tx_upg_${buildingId}_${nextLevel}_${nowMs}`,
-    idempotencyKey: `upgrade_${buildingId}_${nextLevel}`,
-    timestamp: nowIso,
-    source: 'game_action',
-    delta,
-    balanceAfter: nextResources,
-    reason: `Upgraded ${def.name} to Lv ${nextLevel}`,
-  });
 
   return {
     ok: true,
-    state: withLevelCheck(
-      {
-        ...state,
-        buildings,
-        resources: nextResources,
-        ledger,
-      },
-      nowIso,
-    ),
+    state: withLevelCheck({ ...posted.state, buildings }, nowIso),
     message: `${def.name} upgraded to Level ${nextLevel}.`,
   };
 }
@@ -535,28 +522,26 @@ export function demolishBuilding(
   }
 
   const refund: Partial<ResourceBundle> = {};
-  if (def.cost.materials) refund.materials = Math.floor(def.cost.materials * 0.5);
-  if (def.cost.coins) refund.coins = Math.floor(def.cost.coins * 0.4);
-  const nextResources = applyResourceDelta(state.resources, refund) ?? state.resources;
+  if (def.cost.materials) refund.materials = Math.floor((def.cost.materials * DEMOLISH_REFUND_PCT.materials) / 100);
+  if (def.cost.coins) refund.coins = Math.floor((def.cost.coins * DEMOLISH_REFUND_PCT.coins) / 100);
   const nowIso = new Date(nowMs).toISOString();
 
-  const ledger = appendTransaction(state.ledger, {
-    id: `tx_demo_${buildingId}_${nowMs}`,
-    idempotencyKey: `demolish_${buildingId}_${nowMs}`,
-    timestamp: nowIso,
-    source: 'game_action',
+  // Keyed by building id only: a retried demolish is a duplicate, not a second refund.
+  const posted = postToLedger(state, {
+    key: `demolish_${buildingId}`,
+    category: 'refund',
     delta: refund,
-    balanceAfter: nextResources,
-    reason: `Demolished ${def.name} (50% materials refund)`,
+    reason: `Demolished ${def.name} (${DEMOLISH_REFUND_PCT.materials}% materials, ${DEMOLISH_REFUND_PCT.coins}% coins refund)`,
+    source: 'game_action',
+    nowMs,
   });
+  if (!posted.ok) return ledgerFailure(posted.code, `Cannot refund ${def.name}.`, 'BUILDING_NOT_FOUND');
 
   return {
     ok: true,
     state: {
-      ...state,
+      ...posted.state,
       buildings: state.buildings.filter((b) => b.id !== buildingId),
-      resources: nextResources,
-      ledger,
       updatedAt: nowIso,
     },
     message: `Removed ${def.name}.`,
@@ -588,37 +573,20 @@ export function expandTerritory(state: CityState, nowMs: number): RuleResult {
   }
 
   const delta = negateCost(nextTier.cost);
-  const nextResources = applyResourceDelta(state.resources, delta);
-  if (!nextResources) {
-    return {
-      ok: false,
-      code: 'INSUFFICIENT_RESOURCES',
-      message: 'Balance cannot go negative.',
-    };
-  }
-
   const nowIso = new Date(nowMs).toISOString();
-  const ledger = appendTransaction(state.ledger, {
-    id: `tx_exp_${nextTier.size}_${nowMs}`,
-    idempotencyKey: `expand_${state.id}_${nextTier.size}`,
-    timestamp: nowIso,
-    source: 'game_action',
+  const posted = postToLedger(state, {
+    key: `expand_${state.id}_${nextTier.size}`,
+    category: 'expand',
     delta,
-    balanceAfter: nextResources,
     reason: `Expanded territory to ${nextTier.size}×${nextTier.size}`,
+    source: 'game_action',
+    nowMs,
   });
+  if (!posted.ok) return ledgerFailure(posted.code, `Cannot pay for ${nextTier.label}.`, 'MAX_EXPANSION');
 
   return {
     ok: true,
-    state: withLevelCheck(
-      {
-        ...state,
-        unlockedGridSize: nextTier.size,
-        resources: nextResources,
-        ledger,
-      },
-      nowIso,
-    ),
+    state: withLevelCheck({ ...posted.state, unlockedGridSize: nextTier.size }, nowIso),
     message: `Territory expanded to ${nextTier.size}×${nextTier.size}.`,
   };
 }
@@ -655,8 +623,7 @@ export function ingestContributions(
   }
   const calendarDays = new Set(state.calendarClaimedDays);
 
-  let resources: ResourceBundle = { ...state.resources };
-  let ledger = [...state.ledger];
+  let working: CityState = state;
   const rewardedTotal: ResourceBundle = { ...EMPTY_RESOURCES };
   const forgoneTotal: ResourceBundle = { ...EMPTY_RESOURCES };
   let ingested = 0;
@@ -730,10 +697,26 @@ export function ingestContributions(
       continue;
     }
 
-    const nextRes = applyResourceDelta(resources, reward);
-    if (!nextRes) continue;
-
-    resources = nextRes;
+    const posted = postToLedger(working, {
+      key: `contrib_${ev.externalKey}`,
+      category: 'contribution',
+      delta: reward,
+      reason: `${rule.label}: ${ev.summary}`,
+      source: ev.source,
+      nowMs,
+      eventKey: ev.externalKey,
+    });
+    if (!posted.ok) {
+      // A grant is only refused for a reused key; any other code is a rules bug and must not be hidden.
+      if (posted.code !== 'DUPLICATE_KEY') {
+        throw new Error(`Ledger rejected contribution ${ev.externalKey}: ${posted.code}`);
+      }
+      processed.add(ev.externalKey);
+      deduplicated += 1;
+      details.push({ externalKey: ev.externalKey, type: ev.type, summary: ev.summary, status: 'duplicate', reward: {} });
+      continue;
+    }
+    working = posted.state;
     rewardedTotal.materials += reward.materials ?? 0;
     rewardedTotal.coins += reward.coins ?? 0;
     rewardedTotal.research += reward.research ?? 0;
@@ -747,17 +730,6 @@ export function ingestContributions(
     }
 
     ingested += 1;
-    ledger = appendTransaction(ledger, {
-      id: `tx_ev_${ev.externalKey}`,
-      idempotencyKey: `contrib_${ev.externalKey}`,
-      timestamp: nowIso,
-      source: ev.source,
-      delta: reward,
-      balanceAfter: resources,
-      reason: `${rule.label}: ${ev.summary}`,
-      eventKey: ev.externalKey,
-    });
-
     details.push({
       externalKey: ev.externalKey,
       type: ev.type,
@@ -769,9 +741,7 @@ export function ingestContributions(
 
   const nextState = withLevelCheck(
     {
-      ...state,
-      resources,
-      ledger,
+      ...working,
       processedEventKeys: Array.from(processed),
       dailyEventCounts: dailyCounts,
       dailyCappedCounts: cappedCounts,
@@ -839,7 +809,8 @@ function isValidBuildingList(list: unknown[], gridSize: number): boolean {
   return true;
 }
 
-export function validateCityState(raw: unknown): CityState | null {
+/** `nowMs` fills missing timestamps; rules never read the clock themselves. */
+export function validateCityState(raw: unknown, nowMs: number): CityState | null {
   if (!raw || typeof raw !== 'object') return null;
   const s = raw as Partial<CityState>;
   if (
@@ -885,7 +856,7 @@ export function validateCityState(raw: unknown): CityState | null {
     ...s,
     rulesVersion: s.rulesVersion ?? GAME_RULES_VERSION,
     unlockedGridSize:
-      typeof s.unlockedGridSize === 'number' ? s.unlockedGridSize : 12,
+      typeof s.unlockedGridSize === 'number' ? s.unlockedGridSize : INITIAL_UNLOCKED_GRID_SIZE,
     ledger: Array.isArray(s.ledger) ? s.ledger : [],
     processedEventKeys: Array.isArray(s.processedEventKeys) ? s.processedEventKeys : [],
     dailyEventCounts: s.dailyEventCounts && typeof s.dailyEventCounts === 'object' ? s.dailyEventCounts : {},
@@ -895,8 +866,8 @@ export function validateCityState(raw: unknown): CityState | null {
     unlockedTechnologies: Array.isArray(s.unlockedTechnologies) ? s.unlockedTechnologies : [],
     demoBatchIndex: typeof s.demoBatchIndex === 'number' ? s.demoBatchIndex : 0,
     lastSyncedAt: typeof s.lastSyncedAt === 'string' ? s.lastSyncedAt : null,
-    createdAt: typeof s.createdAt === 'string' ? s.createdAt : new Date().toISOString(),
-    updatedAt: typeof s.updatedAt === 'string' ? s.updatedAt : new Date().toISOString(),
+    createdAt: typeof s.createdAt === 'string' ? s.createdAt : new Date(nowMs).toISOString(),
+    updatedAt: typeof s.updatedAt === 'string' ? s.updatedAt : new Date(nowMs).toISOString(),
     slug: typeof s.slug === 'string' ? s.slug : 'my-town',
     ownerName: typeof s.ownerName === 'string' ? s.ownerName : 'Developer',
     level: typeof s.level === 'number' ? s.level : getLevelForXp(s.resources.xp),

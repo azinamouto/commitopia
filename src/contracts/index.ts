@@ -108,8 +108,19 @@ export interface ContributionEventInput {
   quantity?: number;
 }
 
+export type LedgerCategory =
+  | 'grant'
+  | 'contribution'
+  | 'level_reward'
+  | 'build'
+  | 'upgrade'
+  | 'refund'
+  | 'expand';
+
 export interface ResourceTransaction {
   id: string;
+  /** Absent on entries written before rules 1.0.1. */
+  category?: LedgerCategory;
   idempotencyKey: string;
   timestamp: string;
   source: ContributionSource | 'game_action';
@@ -132,6 +143,28 @@ export interface AchievementDefinition {
     | 'upgraded_buildings'
     | 'unlocked_grid';
   target: number;
+}
+
+export type LedgerFailureCode = 'DUPLICATE_KEY' | 'INSUFFICIENT_FUNDS' | 'INVALID_DELTA';
+
+/** One balance change. `delta` is signed: grants positive, spends negative. All values are integers. */
+export interface LedgerPosting {
+  key: string;
+  category: LedgerCategory;
+  delta: Partial<ResourceBundle>;
+  reason: string;
+  source: ResourceTransaction['source'];
+  nowMs: number;
+  eventKey?: string;
+}
+
+export type LedgerResult =
+  | { ok: true; state: CityState }
+  | { ok: false; code: LedgerFailureCode };
+
+export interface LedgerReconciliation {
+  ok: boolean;
+  reason?: string;
 }
 
 export interface CityMetrics {
@@ -159,7 +192,12 @@ export interface CityState {
   buildings: PlacedBuilding[];
   resources: ResourceBundle;
   level: number;
+  /** Newest first. Older entries are compacted away; their keys stay in `ledgerKeys`. */
   ledger: ResourceTransaction[];
+  /** Every idempotency key ever posted (additive; derived from `ledger` when absent). */
+  ledgerKeys?: string[];
+  /** Number of entries dropped from `ledger` by compaction. */
+  ledgerCompacted?: number;
   processedEventKeys: string[];
   dailyEventCounts: Record<string, Record<string, number>>;
   /** Events consumed without reward because the hard daily cap was reached (R11); never rewarded later. */

@@ -24,10 +24,13 @@ import {
   rotateBuilding,
   upgradeBuilding,
   validateCityState,
+  assertCatalogValid,
 } from '../game-rules';
 import { localCityRepository } from '../services/cityRepository';
 import { demoContributionProvider } from '../services/demoContributionProvider';
 import { soundFx } from '../game/sound';
+
+assertCatalogValid();
 
 const INITIAL_AUTOSTART =
   typeof window !== 'undefined' &&
@@ -531,7 +534,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       get().pushToast('error', 'Could not parse JSON backup. Your current town is unchanged.');
       return false;
     }
-    const valid = validateCityState(parsed);
+    const valid = validateCityState(parsed, Date.now());
     if (!valid) {
       get().pushToast('error', 'Invalid Commitopia save file. Your current town is unchanged.');
       return false;

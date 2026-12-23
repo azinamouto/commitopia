@@ -514,3 +514,19 @@ export function getEffectiveBuildingEffects(def: BuildingDefinition, level: numb
         : Math.round(def.effects.powerDelta * (1 + Math.max(0, level - 1) * 0.25)),
   };
 }
+
+/** Ledger entries kept in a save; older ones are compacted but their keys stay for idempotency. */
+export const LEDGER_RETAIN_ENTRIES = 500;
+
+/** Share of build cost returned on demolition, in whole percent (floored per resource). */
+export const DEMOLISH_REFUND_PCT = { materials: 50, coins: 40 } as const;
+
+/** City-metric constants that used to live inside computeCityMetrics. */
+export const METRIC_RULES = {
+  baseHappiness: 42,
+  powerShortfallHappinessPerUnit: 2,
+  powerShortfallHappinessFloor: -20,
+  powerShortfallProductivityPct: 85,
+  roadsForHappinessBonus: 8,
+  roadsHappinessBonus: 4,
+} as const;

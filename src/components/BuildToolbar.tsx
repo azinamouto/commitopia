@@ -9,7 +9,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import type { BuildingCategory } from '../contracts';
-import { BUILDING_DEFINITIONS, BUILD_ORDER, hasEnoughResources } from '../game-rules';
+import { BUILDING_DEFINITIONS, BUILD_ORDER, DEMOLISH_REFUND_PCT, hasEnoughResources } from '../game-rules';
 import { getBuildingThumbnail } from '../game/pixelArt';
 import { useGameStore } from '../store/useGameStore';
 
@@ -149,7 +149,7 @@ export function BuildToolbar() {
                   <Trash2 className="h-5 w-5 text-[#e87066]" aria-hidden="true" />
                   <div>
                     <div className="text-xs font-bold text-[#f6efe2]">Demolish</div>
-                    <div className="text-[11px] text-[#bfa988]">50% materials refund</div>
+                    <div className="text-[11px] text-[#bfa988]">{DEMOLISH_REFUND_PCT.materials}% materials refund</div>
                   </div>
                 </button>
                 <div className="flex items-center px-3 text-[11px] text-[#bfa988]">

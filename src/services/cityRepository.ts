@@ -80,7 +80,7 @@ export class LocalCityRepository implements CityRepository {
     } catch (err) {
       return { kind: 'corrupt', reason: `Saved data is not valid JSON (${describeError(err)}).`, raw };
     }
-    const state = validateCityState(parsed);
+    const state = validateCityState(parsed, this.now());
     if (!state) {
       return { kind: 'corrupt', reason: 'Saved data failed validation against the Commitopia save format.', raw };
     }

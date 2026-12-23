@@ -183,53 +183,53 @@ test('territory expansion requires city level and resources', () => {
 test('persistence validation accepts valid snapshot and rejects tampered data', () => {
   const city = createStarterCityState(1000);
   const serialized = JSON.parse(JSON.stringify(city));
-  assert.ok(validateCityState(serialized));
+  assert.ok(validateCityState(serialized, 1000));
 
   const negative = {
     ...serialized,
     resources: { materials: -10, coins: 0, research: 0, xp: 0 },
   };
-  assert.equal(validateCityState(negative), null);
-  assert.equal(validateCityState({ bad: true }), null);
+  assert.equal(validateCityState(negative, 1000), null);
+  assert.equal(validateCityState({ bad: true }, 1000), null);
 });
 
 // DT-004 regression: validateCityState hardening (cases from DT-002 repro R1-R9).
 const cloneStarter = (): Record<string, any> => JSON.parse(JSON.stringify(createStarterCityState(1000)));
 test('regression DT-004 R1 import rejects NaN/Infinity-like balances (JSON null -> not number is rejected; 1e999 -> Infinity)', () => {
   const s = JSON.parse(JSON.stringify(cloneStarter()).replace(/"materials":\d+/, '"materials":1e999'));
-  assert.equal(validateCityState(s), null);
+  assert.equal(validateCityState(s, 1000), null);
 });
 test('regression DT-004 R2 import rejects building with prototype-key definitionId', () => {
   const s = cloneStarter(); s.buildings = [{ id: 'x', definitionId: 'toString', x: 0, y: 0, level: 1, rotation: 0, status: 'active', buildStartedAt: 0, buildEndsAt: 0 }];
-  assert.equal(validateCityState(s), null);
+  assert.equal(validateCityState(s, 1000), null);
 });
 test('regression DT-004 R3 import rejects building positioned outside the grid', () => {
   const s = cloneStarter(); const b = s.buildings[0]; assert.ok(b, 'starter has a building'); b.x = 999; b.y = -5;
-  assert.equal(validateCityState(s), null);
+  assert.equal(validateCityState(s, 1000), null);
 });
 test('regression DT-004 R4 import rejects building with non-numeric/negative level', () => {
   const s = cloneStarter(); s.buildings[0].level = -3;
-  assert.equal(validateCityState(s), null);
+  assert.equal(validateCityState(s, 1000), null);
 });
 test('regression DT-004 R5 import rejects tiles that are not tile objects', () => {
   const s = cloneStarter(); s.tiles = s.tiles.map(() => null);
-  assert.equal(validateCityState(s), null);
+  assert.equal(validateCityState(s, 1000), null);
 });
 test('regression DT-004 R6 import rejects non-string processedEventKeys / non-object ledger entries', () => {
   const s = cloneStarter(); s.processedEventKeys = [1, null]; s.ledger = [5];
-  assert.equal(validateCityState(s), null);
+  assert.equal(validateCityState(s, 1000), null);
 });
 test('regression DT-004 R7 import rejects unlockedGridSize larger than gridSize', () => {
   const s = cloneStarter(); s.unlockedGridSize = 9999;
-  assert.equal(validateCityState(s), null);
+  assert.equal(validateCityState(s, 1000), null);
 });
 test('regression DT-004 R8 import rejects two buildings on the same tile', () => {
   const s = cloneStarter(); s.buildings.push({ ...s.buildings[0], id: 'dup' });
-  assert.equal(validateCityState(s), null);
+  assert.equal(validateCityState(s, 1000), null);
 });
 test('regression DT-004 R9 import rejects a save whose level disagrees with xp', () => {
   const s = cloneStarter(); s.level = 99;
-  assert.equal(validateCityState(s), null);
+  assert.equal(validateCityState(s, 1000), null);
 });
 
 const commitEvent = (i: number, dayKey: string): ContributionEventInput => ({
@@ -271,7 +271,7 @@ test('R11 replaying a capped event on a later day never rewards', () => {
 test('R11 consumed capped keys survive a persistence round trip', () => {
   const events = Array.from({ length: 13 }, (_, i) => commitEvent(i, '2026-12-23'));
   const first = ingestContributions(createStarterCityState(1000), events, 'b', 2000);
-  const restored = validateCityState(JSON.parse(JSON.stringify(first.state)));
+  const restored = validateCityState(JSON.parse(JSON.stringify(first.state)), 1000);
   assert.ok(restored);
   if (!restored) return;
   const again = ingestContributions(restored, [commitEvent(12, '2026-12-25')], 'b', 4000);
