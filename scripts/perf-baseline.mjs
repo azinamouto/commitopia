@@ -20,7 +20,7 @@ const prodUrl = prodSrv.url;
 const e2eUrl = e2eSrv.url;
 
 const LOAD_RUNS = 5;
-const STORAGE_KEY = 'devtown.city_state.v1';
+const STORAGE_KEY = 'commitopia.city_state.v1';
 
 const pct = (sorted, p) => sorted[Math.min(sorted.length - 1, Math.floor((p / 100) * sorted.length))];
 const round = (n, d = 2) => Math.round(n * 10 ** d) / 10 ** d;
@@ -93,7 +93,7 @@ for (let i = 0; i < LOAD_RUNS; i++) {
   const t0 = Date.now();
   await page.goto(`${prodUrl}/?autostart=1`, { waitUntil: 'load' });
   const loadEventMs = Date.now() - t0;
-  await page.getByTestId('devtown-canvas-host').locator('canvas').waitFor({ state: 'visible' });
+  await page.getByTestId('commitopia-canvas-host').locator('canvas').waitFor({ state: 'visible' });
   const canvasVisibleMs = Date.now() - t0;
   const nav = await page.evaluate(() => {
     const n = performance.getEntriesByType('navigation')[0];
@@ -121,7 +121,7 @@ result.load = {
 {
   const { ctx, page, errors } = await newPage(browser, prodUrl);
   await page.goto(`${prodUrl}/?autostart=1`, { waitUntil: 'load' });
-  await page.getByTestId('devtown-canvas-host').locator('canvas').waitFor({ state: 'visible' });
+  await page.getByTestId('commitopia-canvas-host').locator('canvas').waitFor({ state: 'visible' });
   await page.waitForTimeout(1500);
   await installRecorder(page);
   const heapStart = await heap(page);
@@ -162,7 +162,7 @@ result.load = {
 // ---- 3. Placement + dense map (VITE_E2E build for tile geometry) ----
 async function freeTiles(page, limit, loose = false) {
   return page.evaluate(([n, loose]) => {
-    const b = window.__DEVTOWN_E2E__; const c = b.city();
+    const b = window.__COMMITOPIA_E2E__; const c = b.city();
     const rect = document.querySelector('canvas').getBoundingClientRect();
     const margin = Math.floor((c.gridSize - c.unlockedGridSize) / 2);
     const lo = margin; const hi = margin + c.unlockedGridSize - 1; const out = [];
@@ -189,14 +189,14 @@ async function placementRun(page, count, loose = false) {
   let failed = 0;
   for (const t of tiles) {
     if (placed >= count) break;
-    const before = await page.evaluate(() => window.__DEVTOWN_E2E__.city().buildings.length);
+    const before = await page.evaluate(() => window.__COMMITOPIA_E2E__.city().buildings.length);
     await page.mouse.move(t.px, t.py, { steps: 5 });
     // Click -> state change latency, measured in-page to avoid Playwright round-trip noise.
     await page.evaluate(() => { window.__clickT = performance.now(); });
     await page.mouse.click(t.px, t.py);
     const lat = await page.evaluate(async (b0) => {
       const t0 = window.__clickT;
-      for (let i = 0; i < 120; i++) { if (window.__DEVTOWN_E2E__.city().buildings.length > b0) return performance.now() - t0; await new Promise((r) => requestAnimationFrame(r)); }
+      for (let i = 0; i < 120; i++) { if (window.__COMMITOPIA_E2E__.city().buildings.length > b0) return performance.now() - t0; await new Promise((r) => requestAnimationFrame(r)); }
       return null;
     }, before);
     if (lat != null) { latencies.push(lat); placed++; } else { failed++; }
@@ -210,15 +210,15 @@ async function placementRun(page, count, loose = false) {
 {
   const { ctx, page, errors } = await newPage(browser, e2eUrl);
   await page.goto(`${e2eUrl}/?autostart=1`, { waitUntil: 'load' });
-  await page.waitForFunction(() => Boolean(window.__DEVTOWN_E2E__));
+  await page.waitForFunction(() => Boolean(window.__COMMITOPIA_E2E__));
   await page.waitForTimeout(1200);
   await installRecorder(page);
   // Starter coins/materials only afford a few cottages; the dense run below lifts the balance.
-  result.placementStarter = { buildingCountBefore: await page.evaluate(() => window.__DEVTOWN_E2E__.city().buildings.length), ...(await placementRun(page, 3)) };
+  result.placementStarter = { buildingCountBefore: await page.evaluate(() => window.__COMMITOPIA_E2E__.city().buildings.length), ...(await placementRun(page, 3)) };
 
   // Dense map: inject a valid save with a full 16x16 territory and many 1x1 buildings, then reload.
   const dense = await page.evaluate(() => {
-    const c = JSON.parse(JSON.stringify(window.__DEVTOWN_E2E__.city()));
+    const c = JSON.parse(JSON.stringify(window.__COMMITOPIA_E2E__.city()));
     c.unlockedGridSize = c.gridSize;
     for (const k of Object.keys(c.resources)) if (k !== 'xp' && typeof c.resources[k] === 'number') c.resources[k] = 1_000_000; // xp is tied to level by the validator
     const occupied = new Set();
@@ -235,9 +235,9 @@ async function placementRun(page, count, loose = false) {
   });
   await page.evaluate(([k, v]) => localStorage.setItem(k, v), [STORAGE_KEY, dense.json]);
   await page.goto(`${e2eUrl}/?autostart=1`, { waitUntil: 'load' });
-  await page.waitForFunction(() => Boolean(window.__DEVTOWN_E2E__));
+  await page.waitForFunction(() => Boolean(window.__COMMITOPIA_E2E__));
   await page.waitForTimeout(1500);
-  const loaded = await page.evaluate(() => { const c = window.__DEVTOWN_E2E__.city(); return { buildings: c.buildings.length, unlocked: c.unlockedGridSize }; });
+  const loaded = await page.evaluate(() => { const c = window.__COMMITOPIA_E2E__.city(); return { buildings: c.buildings.length, unlocked: c.unlockedGridSize }; });
   await installRecorder(page);
   result.dense = { injected: { added: dense.added, totalExpected: dense.total }, loaded, heap: await heap(page) };
   if (loaded.buildings < dense.total) result.dense.warning = 'save was not accepted as injected (validator trimmed or rejected it); numbers below are for the loaded city';

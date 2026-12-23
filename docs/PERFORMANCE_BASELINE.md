@@ -1,4 +1,4 @@
-# DevTown Runtime Performance Baseline (Sprint 0, Phase 5)
+# Commitopia Runtime Performance Baseline (Sprint 0, Phase 5)
 
 Measured on 2026-12-24 (CST) on the Sprint 0 code state, before any optimization. Raw data: `docs/perf/perf-capped.json`, `docs/perf/perf-uncapped.json`. Script: `scripts/perf-baseline.mjs`.
 
@@ -127,3 +127,10 @@ Zero `pageerror`, `console.error` or `console.warning` entries in both builds, i
 1. Single 1.88 MB JS chunk (514 kB gzip). Code splitting is the obvious first target for low-spec load time.
 2. Frame cost grows with building count (about 17 to 23% less uncapped throughput at 188 buildings), so DT-106 should test with a full map.
 3. A real-hardware or CPU-throttled run is needed before the Sprint 0 gate "performance baseline on the target low-spec laptop" can be called satisfied.
+
+## Owner-approved gate exception (2026-12-24)
+
+The owner accepted the development-machine measurements above as the **provisional baseline** and deferred physical low-spec laptop verification to Sprint 7 (DT-704). Recorded as D-21 in `docs/DECISION_LOG.md`.
+
+- Status: **deferred, not passed.** Nothing in this document validates performance on low-spec hardware.
+- Sprint 1 DT-106 performance budgets are set relative to this baseline and must be re-measured on real hardware before the closed alpha.

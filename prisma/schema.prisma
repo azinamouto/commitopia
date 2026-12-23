@@ -1,4 +1,4 @@
-// DevTown target PostgreSQL schema for NestJS + Prisma ORM migration.
+// Commitopia target PostgreSQL schema for NestJS + Prisma ORM migration.
 // Not executed in the browser-only AI Studio preview.
 
 generator client {

@@ -1,4 +1,4 @@
-# DevTown Proposed Economy (Sprint 3 foundation)
+# Commitopia Proposed Economy (Sprint 3 foundation)
 
 Status: PROPOSAL. Not applied to production. Nothing under `src/`, `prisma/`, `package.json` or shared config was changed.
 Config source of truth: `prototypes/economy-simulation/src/config/proposed.ts` (id `proposed-1.1.0-alpha`).

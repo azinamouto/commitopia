@@ -97,7 +97,7 @@ Sync does not return a ledger; rewards appear in `GET /ledger`.
 
 ### Public towns
 
-`GET /api/v1/towns/:slug` -> `PublicTownDto`. No auth. `404 NOT_FOUND` when the slug does not exist **or** the city is not public (same response, so private cities are not detectable). Contains no GitHub login, repository, balance, ledger, or email. `ownerDisplayName` is the DevTown display name. Cache `private, max-age=30`.
+`GET /api/v1/towns/:slug` -> `PublicTownDto`. No auth. `404 NOT_FOUND` when the slug does not exist **or** the city is not public (same response, so private cities are not detectable). Contains no GitHub login, repository, balance, ledger, or email. `ownerDisplayName` is the Commitopia display name. Cache `private, max-age=30`.
 
 Demo showcase towns served from the client stay labeled demo (`isDemo: true` if ever served by the API). Visitors have no write route.
 

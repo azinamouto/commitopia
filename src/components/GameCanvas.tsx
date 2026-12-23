@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react';
 import Phaser from 'phaser';
 import type { CityState } from '../contracts';
-import { DevTownScene } from '../game/DevTownScene';
+import { CommitopiaScene } from '../game/CommitopiaScene';
 import { useGameStore } from '../store/useGameStore';
 
 declare global {
   interface Window {
-    __DEVTOWN_E2E__?: {
+    __COMMITOPIA_E2E__?: {
       tileToClient: (gx: number, gy: number) => { x: number; y: number };
       camera: () => { scrollX: number; scrollY: number; zoom: number };
       city: () => CityState;
@@ -21,7 +21,7 @@ declare global {
  */
 export function GameCanvas() {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const sceneRef = useRef<DevTownScene | null>(null);
+  const sceneRef = useRef<CommitopiaScene | null>(null);
   const gameRef = useRef<Phaser.Game | null>(null);
 
   const screen = useGameStore((s) => s.screen);
@@ -41,7 +41,7 @@ export function GameCanvas() {
     const el = containerRef.current;
     if (!el || gameRef.current) return;
 
-    const scene = new DevTownScene();
+    const scene = new CommitopiaScene();
     scene.initSceneCallbacks((gx, gy, bId) => {
       useGameStore.getState().handleTileClick(gx, gy, bId);
     });
@@ -67,7 +67,7 @@ export function GameCanvas() {
     // Read-only test bridge, compiled in only when the dev server runs with VITE_E2E=true.
     // It exposes tile geometry so E2E tests can click real canvas pixels; it never mutates state.
     if (import.meta.env.VITE_E2E === 'true') {
-      window.__DEVTOWN_E2E__ = {
+      window.__COMMITOPIA_E2E__ = {
         tileToClient: (gx, gy) => scene.getTileScreenPoint(gx, gy),
         camera: () => scene.getCameraState(),
         city: () => useGameStore.getState().city,
@@ -111,9 +111,9 @@ export function GameCanvas() {
     <div className="fixed inset-0 h-full w-full overflow-hidden">
       <div
         ref={containerRef}
-        data-testid="devtown-canvas-host"
+        data-testid="commitopia-canvas-host"
         className="h-full w-full overflow-hidden pixel-crisp"
-        aria-label="Interactive isometric DevTown map"
+        aria-label="Interactive isometric Commitopia map"
       />
       <div
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"

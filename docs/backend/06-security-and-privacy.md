@@ -59,7 +59,7 @@ Opt-in (`isPublic` defaults to false). Public payload: slug, city name, display 
 
 ### Consent surface
 
-Before sign-in the UI shows the permission summary (`GitHubPermissionSummary`): "DevTown reads your public GitHub activity counts. It cannot read your code or private repositories. Optional: allow reading private contribution counts (numbers only)." The optional step is separate and can be revoked at any time by unlinking.
+Before sign-in the UI shows the permission summary (`GitHubPermissionSummary`): "Commitopia reads your public GitHub activity counts. It cannot read your code or private repositories. Optional: allow reading private contribution counts (numbers only)." The optional step is separate and can be revoked at any time by unlinking.
 
 ## 5. Secrets and cryptography
 

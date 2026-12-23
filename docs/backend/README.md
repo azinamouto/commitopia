@@ -1,4 +1,4 @@
-# DevTown Backend Blueprint (Sprint 4 and 5)
+# Commitopia Backend Blueprint (Sprint 4 and 5)
 
 **Status: PROPOSED.** Nothing in this folder is implemented. No NestJS app, migration, endpoint or GitHub integration exists in the repository today.
 
@@ -43,7 +43,7 @@ Code: `prototypes/backend-contracts/` (see its README).
 ## Findings in the existing repo that the blueprint depends on
 
 1. `docs/GAME_ECONOMY.md` says a commit pays 18 Materials. `src/game-rules/definitions.ts` pays 20 with a soft cap of 6 and hard cap of 12. The code is treated as truth here. The doc needs a fix by its owner.
-2. `docs/GITHUB_INTEGRATION.md` allows an optional `repo:status` scope. Per GitHub's scope reference it grants read and write on commit statuses, which DevTown never needs. Proposed: remove it.
+2. `docs/GITHUB_INTEGRATION.md` allows an optional `repo:status` scope. Per GitHub's scope reference it grants read and write on commit statuses, which Commitopia never needs. Proposed: remove it.
 3. `ingestContributions` skips a calendar event when its day was already claimed by any GitHub event. 05 replaces this with a namespace rule (calendar can only mint the active-day bonus). The client rule engine needs one matching change before the server reuses it.
 4. The existing `prisma/schema.prisma` has no city revision, no command idempotency, no sessions, no sync job state, a one-row-per-resource ledger that cannot group a multi-resource command, a non-composite catalog key, and `isPublic` defaulting to true. Details in 02.
 5. Root `tsconfig.json` has no `include`, so `npm run lint` type-checks every `.ts` file under the repo, including `prototypes/`. The prototype files are written to pass. If the owner prefers, adding `"exclude": ["dist", "prototypes"]` is a one-line change that I did not make.

@@ -123,3 +123,15 @@ Gaps: the store has no async repository/provider calls except sync; `CityReposit
 - `dt002.repro.test.ts` (from DT-002) exists in `src/game-rules` and was not reviewed.
 - The folder is not a git repository, so branch/commit rules cannot be followed.
 - Line numbers are approximate and will drift.
+
+## Classification of remaining items (2026-12-24)
+
+| Item | Severity | Disposition | Owner ticket |
+|---|---|---|---|
+| 3 Silent fallbacks in debits and rewards | High (ledger integrity) | Deferred. Not exploitable in the demo beyond what the client-authoritative economy already allows. The ledger rewrite replaces these paths with typed results. | DT-302 |
+| 5 Hardcoded economy constants outside `definitions.ts` | Medium | Deferred. Moves into the versioned catalog. | DT-301 |
+| 6 Ledger truncation and unbounded `processedEventKeys` | Medium | Deferred. Server ledger is append-only; local ledger gets bounded compaction with retained keys. | DT-302, DT-405 |
+| 7 Time-based demolish idempotency key | Medium (server contract) | Deferred. Commands carry client-generated idempotency keys. | DT-303, DT-404 |
+| 8 `Date.now()` in factory and validator | Low | Deferred. `nowMs` injected with the catalog work. | DT-101, DT-301 |
+| 9 Boundary leaks (store imports providers and `game/sound`; HUD imports `game/pixelArt`) | Medium | Deferred. Provider and repository injection with the server provider split. | DT-301, DT-406 |
+| 17 Unused dependencies and `GEMINI_API_KEY` | Low | **Resolved.** D-19. | DT-006 |

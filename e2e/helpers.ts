@@ -27,15 +27,15 @@ export async function startPlaying(page: Page): Promise<void> {
 }
 
 export async function waitForGame(page: Page): Promise<void> {
-  await page.waitForFunction(() => Boolean(window.__DEVTOWN_E2E__));
-  await expect(page.getByTestId('devtown-canvas-host').locator('canvas')).toBeVisible();
+  await page.waitForFunction(() => Boolean(window.__COMMITOPIA_E2E__));
+  await expect(page.getByTestId('commitopia-canvas-host').locator('canvas')).toBeVisible();
   // Let the first scene snapshot render before reading geometry.
   await page.waitForTimeout(600);
 }
 
 export function city(page: Page): Promise<CityState> {
   return page.evaluate(() => {
-    const bridge = window.__DEVTOWN_E2E__;
+    const bridge = window.__COMMITOPIA_E2E__;
     if (!bridge) throw new Error('E2E bridge missing');
     return bridge.city();
   });
@@ -43,7 +43,7 @@ export function city(page: Page): Promise<CityState> {
 
 export function cameraState(page: Page) {
   return page.evaluate(() => {
-    const bridge = window.__DEVTOWN_E2E__;
+    const bridge = window.__COMMITOPIA_E2E__;
     if (!bridge) throw new Error('E2E bridge missing');
     return bridge.camera();
   });
@@ -71,7 +71,7 @@ export async function findTiles(
 ): Promise<TilePoint[]> {
   return page.evaluate(
     ({ kind: k, limit: n }) => {
-      const bridge = window.__DEVTOWN_E2E__;
+      const bridge = window.__COMMITOPIA_E2E__;
       if (!bridge) throw new Error('E2E bridge missing');
       const c = bridge.city();
       const margin = Math.floor((c.gridSize - c.unlockedGridSize) / 2);
@@ -108,7 +108,7 @@ export async function findTiles(
 export async function tilePoint(page: Page, x: number, y: number): Promise<{ px: number; py: number }> {
   return page.evaluate(
     ({ x: gx, y: gy }) => {
-      const bridge = window.__DEVTOWN_E2E__;
+      const bridge = window.__COMMITOPIA_E2E__;
       const rect = document.querySelector('canvas')?.getBoundingClientRect();
       if (!bridge || !rect) throw new Error('bridge/canvas missing');
       const p = bridge.tileToClient(gx, gy);

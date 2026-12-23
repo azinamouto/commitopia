@@ -1,4 +1,4 @@
-# DevTown Database Schema
+# Commitopia Database Schema
 
 Normalized relational schema is defined in `/prisma/schema.prisma` for PostgreSQL:
 

@@ -1,8 +1,8 @@
-# DevTown Architecture
+# Commitopia Architecture
 
 ## System Overview
 
-DevTown follows a modular monolith design with strict separation between rendering, pure game rules, data contracts, persistence providers, and UI presentation.
+Commitopia follows a modular monolith design with strict separation between rendering, pure game rules, data contracts, persistence providers, and UI presentation.
 
 ## Executable Adaptation in AI Studio
 
@@ -10,7 +10,7 @@ In this preview environment, the repository runs as a single Vite + React + Type
 
 - `src/contracts/` — Shared TypeScript types for world state, economy, ledger, contributions, achievements, and service interfaces.
 - `src/game-rules/` — Pure deterministic functions (`iso.ts`, `definitions.ts`, `placement.ts`, `economy.ts` (also holds progression), `worldFactory.ts`). Zero React, Phaser, or DOM dependencies.
-- `src/game/` — Phaser 4 engine integration: `pixelArt.ts` procedural isometric sprite atlas generator, `DevTownScene.ts` rendering/input/camera/citizens, and `sound.ts` procedural Web Audio synthesizer.
+- `src/game/` — Phaser 4 engine integration: `pixelArt.ts` procedural isometric sprite atlas generator, `CommitopiaScene.ts` rendering/input/camera/citizens, and `sound.ts` procedural Web Audio synthesizer.
 - `src/services/` — `ContributionProvider` (`DemoContributionProvider` active in preview, no `GitHubApiAdapterContract` exists in code yet) and `CityRepository` (`LocalCityRepository` using validated `localStorage`; `load()` returns `empty`, `ok`, `corrupt` or `storage_unavailable`, and `save`/`clear` return typed failures).
 - `src/store/` — Zustand store (`useGameStore.ts`) connecting pure rules, repository persistence, notifications, and React HUD state.
 - `src/components/` — Focused HUD panels (`TitleOverlay`, `TopResourceBar`, `BuildToolbar`, `BuildingInspector`, `HudModals` (sync, stats, neighbors and settings modals in one file), `SaveDialogs` (import confirmation, corrupt-save recovery, storage-failure banner), `ToastStack`).

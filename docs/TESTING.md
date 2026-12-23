@@ -1,4 +1,4 @@
-# DevTown Testing Strategy
+# Commitopia Testing Strategy
 
 ## Unit and persistence tests (`npm test`, 38 tests)
 - `src/game-rules/gameRules.test.ts` (19): iso round trip, placement bounds/territory/terrain/collisions, resource debits and non-negative balances, upgrade/relocate/rotate/demolish, contribution dedup/daily caps/diminishing returns, territory expansion, save validation (9 `regression DT-004` cases), capped-event consumption (3 `R11` cases).
@@ -8,7 +8,7 @@
 - `src/game-rules/dt002.repro.test.ts` (3: R10, R11, R12) is run separately: `npx tsx --test src/game-rules/dt002.repro.test.ts`.
 
 ## E2E (`npm run test:e2e`)
-Playwright, Chromium only, 10 scenarios S01 to S10 in `e2e/gameplay.spec.ts`; screenshots in `docs/screenshots/`. Setup: `npx playwright install chromium`. It runs `vite` on port 3100 with `VITE_E2E=true` (test bridge `window.__DEVTOWN_E2E__`). Not covered: corrupt-save dialog, storage-failure banner, touch, other browsers.
+Playwright, Chromium only, 10 scenarios S01 to S10 in `e2e/gameplay.spec.ts`; screenshots in `docs/screenshots/`. Setup: `npx playwright install chromium`. It runs `vite` on port 3100 with `VITE_E2E=true` (test bridge `window.__COMMITOPIA_E2E__`). Not covered: corrupt-save dialog, storage-failure banner, touch, other browsers.
 
 ## Verification gates
 1. `npm run typecheck` (`tsc --noEmit`, strict).

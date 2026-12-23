@@ -55,7 +55,7 @@ function RecoveryDialog() {
 
   const handleDownload = () => {
     const raw = exportCorruptSave();
-    if (raw !== null) downloadText('devtown-damaged-save.json', raw);
+    if (raw !== null) downloadText('commitopia-damaged-save.json', raw);
   };
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {

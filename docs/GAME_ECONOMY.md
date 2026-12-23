@@ -1,4 +1,4 @@
-# DevTown Game Economy
+# Commitopia Game Economy
 
 Rules version: `1.0.0` (defined in `src/game-rules/definitions.ts`).
 

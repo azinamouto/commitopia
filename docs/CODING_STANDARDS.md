@@ -1,4 +1,4 @@
-# DevTown Coding Standards
+# Commitopia Coding Standards
 
 - TypeScript strict mode (`strict: true` target); no `any`, no silent catches, no suppressed errors.
 - Pure functions for all deterministic game rules in `src/game-rules/`.

@@ -1,4 +1,4 @@
-# DevTown Art Guide (DT-201)
+# Commitopia Art Guide (DT-201)
 
 Status: candidate. Not wired into the game. Source of truth for the new set under `assets/next/`.
 

@@ -13,17 +13,17 @@ import {
   waitForGame,
 } from './helpers';
 
-test.describe('DevTown core gameplay (real browser, demo mode)', () => {
+test.describe('Commitopia core gameplay (real browser, demo mode)', () => {
   test('S01 starter city initializes from the title screen', async ({ page }) => {
     const log = trackConsole(page);
     await page.goto('/');
-    await expect(page.getByRole('region', { name: 'DevTown Title Screen' })).toBeVisible();
-    await page.waitForFunction(() => Boolean(window.__DEVTOWN_E2E__));
+    await expect(page.getByRole('region', { name: 'Commitopia Title Screen' })).toBeVisible();
+    await page.waitForFunction(() => Boolean(window.__COMMITOPIA_E2E__));
     await page.waitForTimeout(800);
     await shot(page, '01a-title-screen');
 
     await page.getByRole('button', { name: 'Enter Town' }).click();
-    await expect(page.getByRole('region', { name: 'DevTown Title Screen' })).toHaveCount(0);
+    await expect(page.getByRole('region', { name: 'Commitopia Title Screen' })).toHaveCount(0);
     await expect(page.getByRole('navigation', { name: 'Town actions' })).toBeVisible();
     await page.waitForTimeout(600);
 
@@ -290,7 +290,7 @@ test.describe('DevTown core gameplay (real browser, demo mode)', () => {
     // Schema-invalid JSON (tampered balance).
     const tampered = { ...exported, resources: { ...exported.resources, materials: -5 } };
     await fileInput.setInputFiles({ name: 'tampered.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(tampered)) });
-    await expect(toast(page, /Invalid DevTown save file/)).toBeVisible();
+    await expect(toast(page, /Invalid Commitopia save file/)).toBeVisible();
     expect((await city(page)).name).toBe(original.name);
 
     // Valid file, then cancel.
@@ -324,11 +324,11 @@ test.describe('DevTown core gameplay (real browser, demo mode)', () => {
     await shot(page, '09a-day');
     await page.getByRole('button', { name: 'Switch to dusk lighting' }).click();
     await expect(page.getByRole('button', { name: 'Switch to day lighting' })).toBeVisible();
-    expect(await page.evaluate(() => window.__DEVTOWN_E2E__?.store().lighting)).toBe('dusk');
+    expect(await page.evaluate(() => window.__COMMITOPIA_E2E__?.store().lighting)).toBe('dusk');
     await page.waitForTimeout(500);
     await shot(page, '09b-dusk');
     await page.getByRole('button', { name: 'Switch to day lighting' }).click();
-    expect(await page.evaluate(() => window.__DEVTOWN_E2E__?.store().lighting)).toBe('day');
+    expect(await page.evaluate(() => window.__COMMITOPIA_E2E__?.store().lighting)).toBe('day');
     expect(log.errors).toEqual([]);
   });
 

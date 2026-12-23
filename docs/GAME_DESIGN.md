@@ -1,4 +1,4 @@
-# DevTown Game Design
+# Commitopia Game Design
 
 ## World Grid
 

@@ -1,6 +1,6 @@
-# DevTown — Engineering & Agent Rules
+# Commitopia — Engineering & Agent Rules
 
-Authoritative instruction file for human engineers and coding agents working on **DevTown** (ALZA.Net IT Solutions).
+Authoritative instruction file for human engineers and coding agents working on **Commitopia** (ALZA.Net IT Solutions).
 
 Read the relevant specification documents under `/docs` before modifying architecture, game economy, persistence, or GitHub integration.
 
@@ -23,11 +23,11 @@ Read the relevant specification documents under `/docs` before modifying archite
 
 - Install: `npm ci` (one lockfile, `package-lock.json`; never use `--legacy-peer-deps` or `--force`).
 - Dev: `npm run dev` (port 3000). Build: `npm run build`. Typecheck: `npm run lint` or `npm run typecheck` (`tsconfig.json` is `strict`).
-- Unit tests: `npm test` (38 tests: game rules, repository, store persistence). Gate without browser: `npm run check` (typecheck, test, build).
-- E2E: `npm run test:e2e` (Playwright, Chromium, port 3100; first run `npx playwright install chromium`). It sets `VITE_E2E=true`, which exposes `window.__DEVTOWN_E2E__`; never enable that flag in a shipped build.
-- CI: `.github/workflows/ci.yml` (npm ci, typecheck, test, build, E2E). Never run on GitHub: the repo is a local git repo on `main` with no remote. Do not claim CI is green.
+- Unit tests: `npm test` (42 tests: game rules, repository, store persistence). Gate without browser: `npm run check` (typecheck, test, build).
+- E2E: `npm run test:e2e` (Playwright, Chromium, port 3100; first run `npx playwright install chromium`). It sets `VITE_E2E=true`, which exposes `window.__COMMITOPIA_E2E__`; never enable that flag in a shipped build.
+- CI: `.github/workflows/ci.yml` (npm ci, typecheck, test, build, E2E). Remote: `https://github.com/azinamouto/commitopia`. Claim CI green only after reading the actual Actions run.
 - Not available: ESLint, Prettier, Firefox/WebKit E2E, `actionlint`.
-- Owner-pending: LICENSE and asset authorship (`docs/ASSET_PROVENANCE.md`), low-spec performance gate (`docs/PERFORMANCE_BASELINE.md`), remote repository.
+- Owner-pending: LICENSE and asset authorship (`docs/ASSET_PROVENANCE.md`), low-spec performance gate (`docs/PERFORMANCE_BASELINE.md`) (remote exists).
 
 ## Working rules learned in Sprint 0
 

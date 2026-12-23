@@ -12,7 +12,7 @@ Machine-readable copy: `assets/next/manifest.json` (`provenance` and per-sprite 
 
 For every group:
 
-- Author: the DevTown asset pipeline in `tools/asset-pipeline`, written for ALZA.Net IT Solutions in this workspace.
+- Author: the Commitopia asset pipeline in `tools/asset-pipeline`, written for ALZA.Net IT Solutions in this workspace.
 - Third-party material: none. No image, tileset, font, brush, texture, screenshot or pretrained model was used.
 - Generative AI: none. The output comes from deterministic code and a fixed palette. The same input gives byte-identical atlases (verified).
 - Existing art: `src/game/pixelArt.ts` was read for palette and projection only. Its drawing code and output were not copied.

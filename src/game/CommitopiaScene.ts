@@ -56,7 +56,7 @@ interface PopBurst {
 const ORIGIN_X = 0;
 const ORIGIN_Y = -120;
 
-export class DevTownScene extends Phaser.Scene {
+export class CommitopiaScene extends Phaser.Scene {
   private snapshot: SceneSnapshot | null = null;
   private onTileClick: ((gx: number, gy: number, buildingId: string | null) => void) | null = null;
 
@@ -107,7 +107,7 @@ export class DevTownScene extends Phaser.Scene {
   private isReady = false;
 
   constructor() {
-    super('DevTownScene');
+    super('CommitopiaScene');
   }
 
   public initSceneCallbacks(

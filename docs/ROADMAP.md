@@ -1,4 +1,4 @@
-# DevTown Roadmap
+# Commitopia Roadmap
 
 - **Phase 1 — Foundation** (Complete): AGENTS.md, `/docs` specs, Prisma schema blueprint, contracts, pure rule engine, unit tests.
 - **Phase 2 — Playable City** (Complete): True-isometric procedural pixel-art Phaser world, river & bridges, camera pan/zoom, placement preview, relocation, rotation, upgrades, demolition, animated citizens, day/dusk lighting, world-matched HUD.

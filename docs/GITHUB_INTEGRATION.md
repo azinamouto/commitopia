@@ -1,4 +1,4 @@
-# DevTown GitHub Integration
+# Commitopia GitHub Integration
 
 ## Provider Interface
 
