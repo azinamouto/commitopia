@@ -6,13 +6,13 @@
   "type": "commonjs",
   "engines": { "node": ">=22" },
   "scripts": {
-    "prisma:generate": "prisma generate --schema ../../prisma/schema.prisma",
+    "prisma:generate": "node scripts/prisma.mjs generate",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "tsx --test \"src/**/*.test.ts\"",
     "build": "node scripts/build.mjs",
     "start": "node dist/main.cjs",
     "dev": "tsx watch src/main.ts",
-    "db:migrate": "prisma migrate deploy --schema ../../prisma/schema.prisma",
+    "db:migrate": "node scripts/prisma.mjs migrate deploy",
     "db:seed": "tsx src/database/seed-cli.ts",
     "check": "npm run typecheck && npm test && npm run build"
   },

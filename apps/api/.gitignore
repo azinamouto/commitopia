@@ -1,0 +1,4 @@
+.prisma-schema/
+dist/
+node_modules/
+.env

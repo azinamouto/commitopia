@@ -95,6 +95,13 @@ export interface CitySnapshotDto {
   serverTime: string;
 }
 
+/** Returned by PATCH /city/settings. */
+export interface CityDto {
+  name: string;
+  isPublic: boolean;
+  slug: string;
+}
+
 export interface CommandResultDto {
   /** New revision after commit. Clients must adopt it before sending the next command. */
   revision: number;

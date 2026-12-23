@@ -564,3 +564,6 @@ FROM "LedgerEntry" e JOIN "LedgerLine" l ON l."entryId" = e."id"
 WHERE e."transferId" IS NOT NULL
 GROUP BY e."transferId", l."resource"
 HAVING sum(l."delta") <> 0;
+
+-- Exactly one OUT and one IN leg per treasury transfer, even under concurrent retries.
+CREATE UNIQUE INDEX ledger_transfer_leg_unique ON "LedgerEntry" ("transferId", "kind") WHERE "transferId" IS NOT NULL;
