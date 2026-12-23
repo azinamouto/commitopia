@@ -240,54 +240,6 @@ function drawIsoWindow(
   );
 }
 
-function makeTerrainTile(
-  top: string,
-  leftRim: string,
-  rightRim: string,
-  specks: Array<{ x: number; y: number; c: string; w?: number; h?: number }>,
-  slabH = 14,
-): HTMLCanvasElement {
-  const [c, ctx] = makeCanvas(W, H + slabH);
-  // Top diamond
-  drawPoly(ctx, [[HW, 0], [W - 1, HH], [HW, H - 1], [1, HH]], top);
-  // Left earth/cliff rim
-  drawPoly(ctx, [[1, HH], [HW, H - 1], [HW, H - 1 + slabH], [1, HH + slabH]], leftRim);
-  // Right shaded cliff rim
-  drawPoly(ctx, [[HW, H - 1], [W - 1, HH], [W - 1, HH + slabH], [HW, H - 1 + slabH]], rightRim);
-  // Crisp sunlit top edge lip
-  ctx.strokeStyle = 'rgba(255,255,235,0.18)';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(2, HH);
-  ctx.lineTo(HW, 1);
-  ctx.lineTo(W - 2, HH);
-  ctx.stroke();
-
-  for (const s of specks) {
-    px(ctx, s.x, s.y, s.w ?? 2, s.h ?? 1, s.c);
-  }
-  return c;
-}
-
-function makeWaterTile(phase: 0 | 1): HTMLCanvasElement {
-  const slabH = 14;
-  const [c, ctx] = makeCanvas(W, H + slabH);
-  drawPoly(ctx, [[HW, 0], [W - 1, HH], [HW, H - 1], [1, HH]], phase === 0 ? '#3f8eb3' : '#3a86ab');
-  drawPoly(ctx, [[1, HH], [HW, H - 1], [HW, H - 1 + slabH], [1, HH + slabH]], '#2a6280');
-  drawPoly(ctx, [[HW, H - 1], [W - 1, HH], [W - 1, HH + slabH], [HW, H - 1 + slabH]], '#214d66');
-
-  // Subtle pixel wave ripples
-  const off = phase === 0 ? 0 : 4;
-  px(ctx, 18 + off, 14, 7, 1, '#79c8e3');
-  px(ctx, 33 - off, 19, 9, 1, '#9cd9ec');
-  px(ctx, 25 + off, 10, 5, 1, '#6bb8d6');
-  px(ctx, 38 - off, 13, 4, 1, '#9cd9ec');
-  // Bank undercut shimmer
-  px(ctx, 12, 17, 6, 1, '#2c6f8e');
-  px(ctx, 44, 16, 6, 1, '#2c6f8e');
-  return c;
-}
-
 function makeRoadTile(mask: number): HTMLCanvasElement {
   // mask bits: 1 = N (-y), 2 = E (+x), 4 = S (+y), 8 = W (-x)
   const [c, ctx] = makeCanvas(W, H);
@@ -374,75 +326,6 @@ function makeBridgeTile(): HTMLCanvasElement {
   return c;
 }
 
-function makeDecorSprite(kind: string): HTMLCanvasElement {
-  const [c, ctx] = makeCanvas(64, 64);
-  const cx = 32;
-  const by = 48;
-
-  if (kind === 'tree_oak') {
-    // Ground shadow
-    ctx.fillStyle = 'rgba(20,30,15,0.28)';
-    ctx.beginPath();
-    ctx.ellipse(cx + 2, by, 12, 5, 0, 0, Math.PI * 2);
-    ctx.fill();
-    // Trunk
-    px(ctx, cx - 2, by - 14, 5, 14, '#6e472b');
-    px(ctx, cx + 1, by - 14, 2, 14, '#4d301c');
-    // Layered pixel oak canopy
-    px(ctx, cx - 10, by - 26, 20, 12, '#3d7231');
-    px(ctx, cx - 12, by - 23, 24, 8, '#4f8c3d');
-    px(ctx, cx - 8, by - 32, 16, 10, '#62a648');
-    px(ctx, cx - 5, by - 34, 10, 6, '#7dc25b');
-    px(ctx, cx - 9, by - 28, 5, 4, '#7dc25b');
-    px(ctx, cx + 4, by - 20, 6, 6, '#2f5925');
-    return c;
-  }
-
-  if (kind === 'tree_pine') {
-    ctx.fillStyle = 'rgba(20,30,15,0.28)';
-    ctx.beginPath();
-    ctx.ellipse(cx + 1, by, 9, 4, 0, 0, Math.PI * 2);
-    ctx.fill();
-    px(ctx, cx - 2, by - 10, 4, 10, '#5d3b22');
-    // Tiered conifer triangles
-    drawPoly(ctx, [[cx, by - 26], [cx + 11, by - 8], [cx - 11, by - 8]], '#2d5c40', '#1c3b28');
-    drawPoly(ctx, [[cx, by - 34], [cx + 9, by - 18], [cx - 9, by - 18]], '#3b7552', '#1c3b28');
-    drawPoly(ctx, [[cx, by - 40], [cx + 6, by - 26], [cx - 6, by - 26]], '#4f9668', '#1c3b28');
-    px(ctx, cx - 3, by - 32, 2, 3, '#69b581');
-    px(ctx, cx - 5, by - 21, 3, 2, '#5da874');
-    return c;
-  }
-
-  if (kind === 'bush') {
-    px(ctx, cx - 7, by - 6, 14, 6, '#39692d');
-    px(ctx, cx - 5, by - 9, 10, 5, '#54913f');
-    px(ctx, cx - 4, by - 8, 4, 2, '#78b85a');
-    px(ctx, cx + 2, by - 5, 2, 2, '#d9564e');
-    px(ctx, cx - 2, by - 6, 2, 1, '#f2c14e');
-    return c;
-  }
-
-  if (kind === 'flowers') {
-    const spots = [
-      [-6, -4, '#f2c14e'],
-      [-2, -7, '#ffffff'],
-      [4, -5, '#e87d6d'],
-      [7, -2, '#f2c14e'],
-      [-8, -1, '#9fd9e8'],
-      [1, -2, '#f2c14e'],
-    ] as const;
-    for (const [dx, dy, col] of spots) {
-      px(ctx, cx + dx, by + dy, 2, 2, col);
-      px(ctx, cx + dx, by + dy + 2, 1, 2, '#437a31');
-    }
-    return c;
-  }
-
-  // rock
-  drawPoly(ctx, [[cx - 7, by], [cx - 5, by - 7], [cx + 2, by - 9], [cx + 8, by - 3], [cx + 6, by]], '#8c8982', '#3e3c38');
-  drawPoly(ctx, [[cx - 5, by - 7], [cx + 2, by - 9], [cx + 1, by - 3], [cx - 3, by - 2]], '#b5b1a8');
-  return c;
-}
 
 function makeCitizenSprite(shirtColor: string, hairColor: string, frame: 0 | 1): HTMLCanvasElement {
   const [c, ctx] = makeCanvas(16, 24);
@@ -980,84 +863,10 @@ export function registerPixelArtTextures(scene: Phaser.Scene): void {
     tex?.setFilter(1); // NEAREST
   };
 
-  addCanvas(
-    'terrain_grass_0',
-    makeTerrainTile('#6fa653', '#8c6947', '#694c32', [
-      { x: 18, y: 14, c: '#7fb861', w: 2, h: 1 },
-      { x: 40, y: 18, c: '#5c8f43', w: 3, h: 1 },
-      { x: 30, y: 9, c: '#86c265', w: 2, h: 1 },
-    ]),
-  );
-  addCanvas(
-    'terrain_grass_1',
-    makeTerrainTile('#669c4c', '#856241', '#61452d', [
-      { x: 24, y: 19, c: '#7ab35c', w: 2, h: 1 },
-      { x: 37, y: 11, c: '#54853d', w: 2, h: 1 },
-      { x: 46, y: 16, c: '#7ab35c', w: 2, h: 1 },
-    ]),
-  );
-  addCanvas(
-    'terrain_grass_locked',
-    makeTerrainTile('#567d57', '#5c5347', '#453e35', [
-      { x: 22, y: 15, c: '#658f66', w: 2, h: 1 },
-      { x: 38, y: 17, c: '#486b49', w: 2, h: 1 },
-    ]),
-  );
-  addCanvas(
-    'terrain_stone',
-    makeTerrainTile('#c7bba6', '#8f8472', '#6e6456', [
-      { x: 22, y: 12, c: '#dbd0bd', w: 6, h: 2 },
-      { x: 34, y: 18, c: '#a89c88', w: 6, h: 2 },
-      { x: 26, y: 20, c: '#a89c88', w: 4, h: 1 },
-    ]),
-  );
-  addCanvas(
-    'terrain_sand',
-    makeTerrainTile('#d9c28c', '#9e8453', '#7d673e', [
-      { x: 20, y: 16, c: '#ebd8ab', w: 3, h: 1 },
-      { x: 38, y: 13, c: '#c4aa70', w: 2, h: 1 },
-    ]),
-  );
-  addCanvas('terrain_water_0', makeWaterTile(0));
-  addCanvas('terrain_water_1', makeWaterTile(1));
-
-  // Auto-tiling roads for all 16 neighbor bitmasks
-  for (let mask = 0; mask < 16; mask++) {
-    addCanvas(`road_${mask}`, makeRoadTile(mask));
-  }
-  addCanvas('bridge_1', makeBridgeTile());
-
-  // Environmental props
-  for (const decor of ['tree_oak', 'tree_pine', 'bush', 'flowers', 'rock']) {
-    addCanvas(`decor_${decor}`, makeDecorSprite(decor));
-  }
-
   // Construction scaffolding
   addCanvas('scaffold_1x1', makeScaffoldCanvas(false));
   addCanvas('scaffold_2x2', makeScaffoldCanvas(true));
 
-  // Buildings across all 3 upgrade levels
-  const ids: BuildingId[] = [
-    'town_hall',
-    'cottage',
-    'house',
-    'apartment',
-    'workshop',
-    'studio',
-    'research_lab',
-    'tech_hq',
-    'power_plant',
-    'park',
-    'library',
-    'community_center',
-  ];
-  for (const id of ids) {
-    for (let lvl = 1; lvl <= 3; lvl++) {
-      addCanvas(`bld_${id}_lv${lvl}`, makeBuildingCanvas(id, lvl));
-    }
-  }
-
-  // Animated citizen sprites
   const palettes = [
     ['#d9564e', '#402c1e'],
     ['#4ca3c7', '#291d14'],

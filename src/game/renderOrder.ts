@@ -21,3 +21,11 @@ export function buildingDepth(gx: number, gy: number, footprintW: number, footpr
 
 /** `cx`, `cy` are continuous tile coordinates of the citizen's feet (tile origin + progress). */
 export const citizenDepth = (cx: number, cy: number): number => OBJECT_BAND + (cx + cy) * 10 + 6;
+
+/** Ground overlays (shore, bank, blend) draw just above their own ground tile. */
+export const groundOverlayDepth = (gx: number, gy: number): number => GROUND_BAND + gx + gy + 0.1;
+
+/** Building shadows sit above roads and below every upright object. */
+export const SHADOW_BAND = 500;
+export const shadowDepth = (gx: number, gy: number, footprintW: number, footprintH: number): number =>
+  SHADOW_BAND + (gx + footprintW - 1 + gy + footprintH - 1);

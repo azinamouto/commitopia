@@ -26,6 +26,23 @@ import {
   midForZoomAt,
   pinchZoom,
 } from './cameraMath';
+import { ATLASES, SPRITES, type SpriteKey } from '../../assets/next/generated/spriteMeta';
+import {
+  WATER_FRAMES,
+  anchorWorld,
+  bridgeKey,
+  buildingKey,
+  buildingShadowKey,
+  groundKey,
+  landOverlayKeys,
+  pathMask,
+  rimKey,
+  roadKey,
+  tileHash,
+  waterOverlayKeys,
+} from '../../assets/next/autotile';
+import type { BuildingKey, TerrainKind } from '../../assets/next/types';
+import { ATLAS_URLS } from './atlasAssets';
 import { registerPixelArtTextures } from './pixelArt';
 import {
   OVERLAY_BAND,
@@ -33,8 +50,19 @@ import {
   citizenDepth,
   decorDepth,
   groundDepth,
+  groundOverlayDepth,
   roadDepth,
+  shadowDepth,
 } from './renderOrder';
+
+/** Existing decor ids map to several atlas sprites; the pick is a stable per-tile hash (never random). */
+const DECOR_SPRITES: Readonly<Record<NonNullable<CityTile['decor']>, readonly SpriteKey[]>> = {
+  tree_oak: ['tree_oak_s', 'tree_oak_m', 'tree_oak_l', 'tree_oak_autumn', 'tree_birch', 'tree_blossom'],
+  tree_pine: ['tree_pine_s', 'tree_pine_l'],
+  bush: ['bush_a', 'bush_berry', 'bush_blossom'],
+  flowers: ['flowers_mixed', 'flowers_wild'],
+  rock: ['rock_a', 'rock_b'],
+};
 
 export interface SceneSnapshot {
   screen: AppScreen;
@@ -141,7 +169,7 @@ export class CommitopiaScene extends Phaser.Scene {
   private dragStartMid = { x: 0, y: 0 };
   private hoverTile: { x: number; y: number } | null = null;
   private animTimer = 0;
-  private waterPhase: 0 | 1 = 0;
+  private waterFrame = 0;
   private tourAngle = 0;
   private targetZoom = DEFAULT_ZOOM;
   /** Screen point the eased zoom keeps fixed (wheel and pinch); null zooms about the viewport center. */
@@ -166,7 +194,21 @@ export class CommitopiaScene extends Phaser.Scene {
     this.onTileClick = onTileClick;
   }
 
+  preload() {
+    for (const a of ATLASES) this.load.atlas(a.key, ATLAS_URLS[a.key].image, ATLAS_URLS[a.key].data);
+  }
+
+  /** Adds an atlas sprite with the origin and anchor rule from docs/art/INTEGRATION_GUIDE.md section 3. */
+  private addSprite(key: SpriteKey, gx: number, gy: number): Phaser.GameObjects.Image {
+    const m = SPRITES[key];
+    const p = anchorWorld(gx, gy, m.footprint.w, m.footprint.h, ORIGIN_X, ORIGIN_Y);
+    return this.add.image(p.x, p.y, m.atlas, key).setOrigin(m.origin.x, m.origin.y);
+  }
+
   create() {
+    // Atlases are generated with 1px extrusion; NEAREST keeps pixel art crisp.
+    for (const a of ATLASES) this.textures.get(a.key).setFilter(Phaser.Textures.FilterMode.NEAREST);
+    // Only scaffolds and citizens remain procedural (DT-204 replaces them).
     registerPixelArtTextures(this);
 
     this.cameras.main.setBackgroundColor('#2b5570');
@@ -474,37 +516,42 @@ export class CommitopiaScene extends Phaser.Scene {
     this.buildingSprites.clear();
   }
 
-  /** Ground tiles and natural decor. Rebuilt only when terrain or territory changes, not on every placement. */
+  /** Ground tiles, shoreline/blend overlays and natural decor. Rebuilt only when terrain or territory changes. */
   private rebuildTerrain(city: CityState) {
     this.clearTerrainSprites();
 
+    const size = city.gridSize;
+    const at = (x: number, y: number): TerrainKind | null =>
+      x < 0 || y < 0 || x >= size || y >= size ? null : city.tiles[y * size + x].terrain;
+
     for (const tile of city.tiles) {
-      const pos = gridToIso(tile.x, tile.y, ORIGIN_X, ORIGIN_Y);
-      const unlocked = isTileInUnlockedBounds(tile.x, tile.y, city.gridSize, city.unlockedGridSize);
+      const { x, y } = tile;
+      const unlocked = isTileInUnlockedBounds(x, y, size, city.unlockedGridSize);
+      const nb = (dx: number, dy: number): TerrainKind | null => at(x + dx, y + dy);
 
-      let key = (tile.x + tile.y) % 2 === 0 ? 'terrain_grass_0' : 'terrain_grass_1';
-      if (tile.terrain === 'water') {
-        key = `terrain_water_${this.waterPhase}`;
-      } else if (tile.terrain === 'stone') {
-        key = 'terrain_stone';
-      } else if (tile.terrain === 'sand') {
-        key = 'terrain_sand';
-      } else if (!unlocked) {
-        key = 'terrain_grass_locked';
-      }
-
-      const sprite = this.add.image(pos.x, pos.y, key).setOrigin(0.5, 0).setDepth(groundDepth(tile.x, tile.y));
+      // Grass on the camera-facing map border uses the rim sprite (sand, stone and water have none).
+      const rim = tile.terrain === 'grass' ? rimKey(at(x, y + 1) === null, at(x + 1, y) === null) : null;
+      const key =
+        rim ?? groundKey(tile.terrain, x, y, { locked: tile.terrain === 'grass' && !unlocked, waterFrame: this.waterFrame });
+      const sprite = this.addSprite(key, x, y).setDepth(groundDepth(x, y));
       this.tileSprites.push(sprite);
+      if (tile.terrain === 'water') this.waterSprites.push({ sprite, gx: x, gy: y });
 
-      if (tile.terrain === 'water') {
-        this.waterSprites.push({ sprite, gx: tile.x, gy: tile.y });
+      const overlays =
+        tile.terrain === 'water'
+          ? waterOverlayKeys((dx, dy) => {
+              const n = nb(dx, dy);
+              return n !== null && n !== 'water';
+            })
+          : landOverlayKeys(tile.terrain, nb);
+      for (const o of overlays) {
+        this.tileSprites.push(this.addSprite(o, x, y).setDepth(groundOverlayDepth(x, y)));
       }
 
       if (tile.decor) {
-        const dSprite = this.add
-          .image(pos.x, pos.y + HALF_TILE_H, `decor_${tile.decor}`)
-          .setOrigin(0.5, 48 / 64)
-          .setDepth(decorDepth(tile.x, tile.y));
+        const options = DECOR_SPRITES[tile.decor];
+        const pick = options[Math.floor(tileHash(x, y, 3) * options.length)];
+        const dSprite = this.addSprite(pick, x, y).setDepth(decorDepth(x, y));
         if (!unlocked) dSprite.setAlpha(0.75);
         this.decorSprites.push(dSprite);
       }
@@ -513,7 +560,7 @@ export class CommitopiaScene extends Phaser.Scene {
     this.lastGridKey = '';
   }
 
-  /** Roads, bridges, buildings and citizens. */
+  /** Roads, bridges, buildings (with shadows) and citizens. */
   private rebuildObjects(city: CityState) {
     this.clearObjectSprites();
 
@@ -531,48 +578,41 @@ export class CommitopiaScene extends Phaser.Scene {
     }
 
     for (const b of city.buildings) {
-      const pos = gridToIso(b.x, b.y, ORIGIN_X, ORIGIN_Y);
+      if (b.definitionId !== 'road' && b.definitionId !== 'bridge') continue;
+      const mask = pathMask((dx, dy) => pathSet.has(`${b.x + dx},${b.y + dy}`));
       if (b.definitionId === 'road') {
-        let mask = 0;
-        if (pathSet.has(`${b.x},${b.y - 1}`)) mask |= 1;
-        if (pathSet.has(`${b.x + 1},${b.y}`)) mask |= 2;
-        if (pathSet.has(`${b.x},${b.y + 1}`)) mask |= 4;
-        if (pathSet.has(`${b.x - 1},${b.y}`)) mask |= 8;
-        const rSprite = this.add
-          .image(pos.x, pos.y, `road_${mask}`)
-          .setOrigin(0.5, 0)
-          .setDepth(roadDepth(b.x, b.y) + 0.5);
-        this.roadSprites.push(rSprite);
-      } else if (b.definitionId === 'bridge') {
-        const brSprite = this.add
-          .image(pos.x, pos.y, b.status === 'constructing' ? 'scaffold_1x1' : 'bridge_1')
-          .setOrigin(0.5, b.status === 'constructing' ? 80 / 96 : 0)
-          .setDepth(roadDepth(b.x, b.y) + 0.6);
-        this.roadSprites.push(brSprite);
+        this.roadSprites.push(this.addSprite(roadKey(mask), b.x, b.y).setDepth(roadDepth(b.x, b.y) + 0.5));
+      } else if (b.status === 'constructing') {
+        const anchor = gridToIso(b.x + 1, b.y + 1, ORIGIN_X, ORIGIN_Y);
+        this.roadSprites.push(
+          this.add.image(anchor.x, anchor.y, 'scaffold_1x1').setOrigin(0.5, 80 / 96).setDepth(roadDepth(b.x, b.y) + 0.6),
+        );
+      } else {
+        this.roadSprites.push(this.addSprite(bridgeKey(mask), b.x, b.y).setDepth(roadDepth(b.x, b.y) + 0.6));
       }
     }
 
     for (const b of city.buildings) {
       const def = BUILDING_DEFINITIONS[b.definitionId];
       if (def.isPath) continue;
-      const is2x2 = def.footprint.width === 2;
-      const anchor = gridToIso(b.x + def.footprint.width, b.y + def.footprint.height, ORIGIN_X, ORIGIN_Y);
-      const texKey =
-        b.status === 'constructing'
-          ? is2x2
-            ? 'scaffold_2x2'
-            : 'scaffold_1x1'
-          : `bld_${b.definitionId}_lv${b.level}`;
+      const { width: fw, height: fh } = def.footprint;
+      const depth = buildingDepth(b.x, b.y, fw, fh);
 
-      const sprite = this.add
-        .image(anchor.x, anchor.y, texKey)
-        .setOrigin(0.5, is2x2 ? 112 / 128 : 80 / 96)
-        .setDepth(buildingDepth(b.x, b.y, def.footprint.width, def.footprint.height));
-
-      if (def.rotatable && (b.rotation === 1 || b.rotation === 3)) {
-        sprite.setFlipX(true);
+      if (b.status === 'constructing') {
+        const anchor = gridToIso(b.x + fw, b.y + fh, ORIGIN_X, ORIGIN_Y);
+        const sprite = this.add
+          .image(anchor.x, anchor.y, fw === 2 ? 'scaffold_2x2' : 'scaffold_1x1')
+          .setOrigin(0.5, fw === 2 ? 112 / 128 : 80 / 96)
+          .setDepth(depth);
+        this.buildingSprites.set(b.id, sprite);
+        continue;
       }
-      this.buildingSprites.set(b.id, sprite);
+
+      // No mirroring for rotatable buildings: the art light comes from the left, so a flipped sprite is wrong.
+      const id = b.definitionId as BuildingKey;
+      const shadow = this.addSprite(buildingShadowKey(id, b.level), b.x, b.y).setDepth(shadowDepth(b.x, b.y, fw, fh));
+      this.roadSprites.push(shadow);
+      this.buildingSprites.set(b.id, this.addSprite(buildingKey(id, b.level), b.x, b.y).setDepth(depth));
     }
 
     this.syncCitizens(city);
@@ -904,11 +944,12 @@ export class CommitopiaScene extends Phaser.Scene {
 
     // Animated water shimmer
     this.animTimer += dt;
-    if (this.animTimer > 0.65) {
+    // Atlas water has 4 frames at about 3 fps; all water sprites advance together so the surface never tears.
+    if (this.animTimer > 0.33) {
       this.animTimer = 0;
-      this.waterPhase = this.waterPhase === 0 ? 1 : 0;
+      this.waterFrame = (this.waterFrame + 1) % WATER_FRAMES;
       for (const w of this.waterSprites) {
-        w.sprite.setTexture(`terrain_water_${this.waterPhase}`);
+        w.sprite.setFrame(groundKey('water', w.gx, w.gy, { waterFrame: this.waterFrame }));
       }
     }
 
