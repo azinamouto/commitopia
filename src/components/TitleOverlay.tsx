@@ -23,7 +23,7 @@ export function TitleOverlay() {
     <div
       className="pointer-events-none fixed inset-0 z-30 flex flex-col justify-between p-6 md:p-10"
       role="region"
-      aria-label="DevTown Title Screen"
+      aria-label="Commitopia Title Screen"
     >
       {/* Upper-left negative-space lockup over calm ocean beside the live isometric town */}
       <div className="flex flex-col items-start text-left">
@@ -35,7 +35,7 @@ export function TitleOverlay() {
           <svg
             viewBox="0 0 360 72"
             className="h-14 w-auto max-w-[300px] sm:h-16 sm:max-w-[360px]"
-            aria-label="DevTown"
+            aria-label="Commitopia"
             role="img"
           >
             {/* Isometric brick/house crest icon */}
@@ -59,7 +59,7 @@ export function TitleOverlay() {
               fontWeight="700"
               letterSpacing="2"
             >
-              DEVTOWN
+              COMMITOPIA
             </text>
             <rect x="68" y="56" width="276" height="3" fill="#e6a837" />
           </svg>

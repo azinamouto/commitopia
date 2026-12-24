@@ -1,4 +1,4 @@
-# DevTown UI Guidelines
+# Commitopia UI Guidelines
 
 - Full-viewport interactive isometric city canvas dominates the screen (>= 80% unobstructed during play).
 - Crisp true-isometric pixel art (`pixelArt: true`, nearest-neighbor rendering, zero smoothing).

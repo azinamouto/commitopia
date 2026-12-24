@@ -1,4 +1,4 @@
-﻿# DevTown Balance Findings
+# Commitopia Balance Findings
 
 Evidence: `SIMULATION_RESULTS.md` and `results/*.json`, produced by `prototypes/economy-simulation`. "Baseline" is production rules v1.0.0. "Proposed" is `proposed-1.1.0-alpha`. All values are value units (materials 1, coins 1.2, research 2, xp 1.5) unless stated.
 

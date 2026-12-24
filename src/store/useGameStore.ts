@@ -533,7 +533,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     }
     const valid = validateCityState(parsed);
     if (!valid) {
-      get().pushToast('error', 'Invalid DevTown save file. Your current town is unchanged.');
+      get().pushToast('error', 'Invalid Commitopia save file. Your current town is unchanged.');
       return false;
     }
     set({ pendingImport: valid });

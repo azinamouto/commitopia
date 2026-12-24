@@ -1,4 +1,4 @@
-# DevTown API Contract (NestJS Target)
+# Commitopia API Contract (NestJS Target)
 
 All request/response types mirror `src/contracts/index.ts`.
 

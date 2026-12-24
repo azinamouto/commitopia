@@ -1,8 +1,9 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { createStarterCityState } from '../game-rules';
 import {
   CORRUPT_BACKUP_KEY_PREFIX,
+  LEGACY_STORAGE_KEY,
   LocalCityRepository,
   STORAGE_KEY,
 } from './cityRepository';
@@ -88,5 +89,43 @@ describe('LocalCityRepository (DT-004 persistence)', () => {
       assert.equal(res.reason, 'write_failed');
       assert.match(res.message, /disk on fire/);
     }
+  });
+});
+
+describe('LocalCityRepository legacy Commitopia key migration', () => {
+  it('loads a legacy save, copies it to the new key and keeps the legacy copy', () => {
+    const storage = new FakeStorage();
+    const raw = JSON.stringify(createStarterCityState());
+    storage.data.set(LEGACY_STORAGE_KEY, raw);
+    const loaded = makeRepo(storage).load();
+    assert.equal(loaded.kind, 'ok');
+    assert.equal(storage.data.get(STORAGE_KEY), raw);
+    assert.equal(storage.data.get(LEGACY_STORAGE_KEY), raw);
+  });
+
+  it('prefers the new key over the legacy key', () => {
+    const storage = new FakeStorage();
+    const legacy = { ...createStarterCityState(), name: 'Legacy' };
+    const current = { ...createStarterCityState(), name: 'Current' };
+    storage.data.set(LEGACY_STORAGE_KEY, JSON.stringify(legacy));
+    storage.data.set(STORAGE_KEY, JSON.stringify(current));
+    const loaded = makeRepo(storage).load();
+    assert.equal(loaded.kind === 'ok' && loaded.state.name, 'Current');
+  });
+
+  it('reports a corrupt legacy save as corrupt and does not write the new key', () => {
+    const storage = new FakeStorage();
+    storage.data.set(LEGACY_STORAGE_KEY, '{broken');
+    const loaded = makeRepo(storage).load();
+    assert.equal(loaded.kind, 'corrupt');
+    assert.equal(storage.data.has(STORAGE_KEY), false);
+  });
+
+  it('clear removes both keys so a reset cannot resurrect the legacy save', () => {
+    const storage = new FakeStorage();
+    storage.data.set(LEGACY_STORAGE_KEY, JSON.stringify(createStarterCityState()));
+    storage.data.set(STORAGE_KEY, JSON.stringify(createStarterCityState()));
+    assert.deepEqual(makeRepo(storage).clear(), { ok: true });
+    assert.equal(storage.data.size, 0);
   });
 });

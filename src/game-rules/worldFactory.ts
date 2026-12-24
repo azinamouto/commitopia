@@ -116,8 +116,8 @@ export function createStarterCityState(nowMs = Date.now()): CityState {
 
   const state: CityState = {
     id: 'city_local_starter',
-    slug: 'my-devtown',
-    name: 'DevTown',
+    slug: 'my-commitopia',
+    name: 'Commitopia',
     ownerName: 'You (Demo)',
     rulesVersion: GAME_RULES_VERSION,
     gridSize: MAX_GRID_SIZE,

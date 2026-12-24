@@ -1,8 +1,8 @@
-# DevTown
+# Commitopia
 
 **Every contribution builds something.**
 
-DevTown is a browser-based isometric pixel-art city-building game powered by software development activity. Eligible commits, pull requests, reviews, resolved issues, releases, and consistent active days earn resources to construct, upgrade, and expand your town.
+Commitopia is a browser-based isometric pixel-art city-building game powered by software development activity. Eligible commits, pull requests, reviews, resolved issues, releases, and consistent active days earn resources to construct, upgrade, and expand your town.
 
 Built with React, TypeScript, Vite, Phaser 4 (`phaser ^4.3.0`), Tailwind CSS, and Zustand. Prepared for NestJS + PostgreSQL + Prisma + GitHub OAuth/GraphQL backend integration.
 
@@ -21,7 +21,7 @@ AI Studio runs a single Vite + React application at the repository root rather t
 
 ### Demo Mode Disclosure
 
-Real GitHub OAuth, server-side token storage, PostgreSQL persistence, and scheduled synchronization require the NestJS backend and GitHub OAuth credentials. In this preview, DevTown uses:
+Real GitHub OAuth, server-side token storage, PostgreSQL persistence, and scheduled synchronization require the NestJS backend and GitHub OAuth credentials. In this preview, Commitopia uses:
 
 - **`DemoContributionProvider`** — explicitly labeled deterministic demo contribution batches (never presented as real GitHub data).
 - **`LocalCityRepository`** — browser `localStorage` persistence with schema validation and JSON export/import.
@@ -36,24 +36,24 @@ npm ci
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Vite dev server on port 3000 |
+| `npm run dev` | Vite dev server on `127.0.0.1:3000` |
 | `npm run build` | Production build to `dist/` (warns: single JS chunk > 500 kB) |
 | `npm run lint` / `npm run typecheck` | `tsc --noEmit`. `tsconfig.json` has `strict: true` |
-| `npm test` | 38 unit tests: game rules, `LocalCityRepository`, store persistence and recovery |
-| `npm run test:e2e` | 10 Playwright scenarios in Chromium on port 3100 (first run: `npx playwright install chromium`) |
+| `npm test` | 42 unit tests: game rules, `LocalCityRepository`, store persistence and recovery |
+| `npm run test:e2e` | 15 Playwright scenarios in Chromium (S01-S10 gameplay, P01-P05 persistence) on port 3100 (first run: `npx playwright install chromium`) |
 | `npm run check` | typecheck, unit tests, build (does not run E2E) |
 
 `src/game-rules/dt002.repro.test.ts` (3 tests) is not in `npm test`. Run it with `npx tsx --test src/game-rules/dt002.repro.test.ts`.
 `npm run clean` uses `rm -rf` and does not work in plain PowerShell.
-The E2E run sets `VITE_E2E=true`, which exposes a test-only tile-geometry bridge (`window.__DEVTOWN_E2E__`). Production builds do not contain it.
+The E2E run sets `VITE_E2E=true`, which exposes a test-only tile-geometry bridge (`window.__COMMITOPIA_E2E__`). Production builds do not contain it.
 
 ## Saves
 
-Progress is stored in `localStorage` under `devtown.city_state.v1`. Import asks for confirmation before it replaces your town. A damaged save is never reset silently: the app copies it to `devtown.city_state.v1.corrupt_backup.<timestamp>`, pauses autosave, and offers download, import or a new town. Storage failures show an error and a "Retry save" banner. The recovery and banner flows are tested with a fake storage in node, not yet in a browser.
+Progress is stored in `localStorage` under `commitopia.city_state.v1`. Import asks for confirmation before it replaces your town. Saves from the DevTown era (`devtown.city_state.v1`) are copied to the new key on first load; the old copy is kept. A damaged save is never reset silently: the app copies it to `commitopia.city_state.v1.corrupt_backup.<timestamp>`, pauses autosave, and offers download, import or a new town. Storage failures show an error and a "Retry save" banner. The recovery, migration and storage-failure flows are tested in node and in Chromium (`e2e/persistence.spec.ts`).
 
 ## CI
 
-`.github/workflows/ci.yml` runs `npm ci`, typecheck, `npm test`, `npm run build`, Playwright browser install and `npm run test:e2e`. Every command was run locally in that order. **The workflow has never run on GitHub**: the repository has no remote. `actionlint` was not available, so only YAML syntax was checked.
+`.github/workflows/ci.yml` runs `npm ci`, typecheck, `npm test`, `npm run build`, Playwright browser install and `npm run test:e2e`. Every command was run locally in that order. CI results are recorded in `docs/DECISION_LOG.md` and the ticket thread only after a real run on GitHub. `actionlint` was not available, so only YAML syntax was checked.
 
 ## Status and limits
 

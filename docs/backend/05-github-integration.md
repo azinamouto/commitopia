@@ -21,7 +21,7 @@ Status: PROPOSED. Key and planning logic: `prototypes/backend-contracts/src/clai
 
 This distinction drives the dedupe design.
 
-| Data | Kind | Identity GitHub gives | Includes private repos | Source | Use in DevTown |
+| Data | Kind | Identity GitHub gives | Includes private repos | Source | Use in Commitopia |
 |---|---|---|---|---|---|
 | Calendar day count (`contributionCalendar.contributionDays`) | **Aggregate** (all contribution kinds mixed) | A date and a number | Counts only, if the user shares private counts and the token has `read:user` | GraphQL | Active-day bonus **only** |
 | `restrictedContributionsCount` | **Aggregate**, anonymous | None | Yes (that is its point) | GraphQL | Informational. Never itemized, never typed |
@@ -34,7 +34,7 @@ This distinction drives the dedupe design.
 
 Consequences:
 
-- Commits can only be rewarded as an aggregate with a quantity, because the documented `PushEvent` payload has no commit list and GraphQL gives per-repo, per-day counts. A commit "event" with a SHA is not obtainable without repository read access, which DevTown will not request.
+- Commits can only be rewarded as an aggregate with a quantity, because the documented `PushEvent` payload has no commit list and GraphQL gives per-repo, per-day counts. A commit "event" with a SHA is not obtainable without repository read access, which Commitopia will not request.
 - Private activity is visible only as an anonymous count. It can support the active-day bonus. It cannot earn typed rewards, so a private commit and a public commit are never confused.
 - A calendar day count mixes kinds, so using it for typed rewards would double-count against items. This is prevented by construction (section 5).
 
@@ -44,14 +44,14 @@ Consequences:
 
 **GitHub OAuth App**, web flow, `state` + PKCE (S256), expiring tokens (`offline_access`). Default requested scope: **empty** (public data only). Optional upgrade: the player chooses "Include my private contribution counts" and the app re-authorizes with scope `read:user`.
 
-Why not request more: `read:user` returns profile data and, per the GraphQL reference, is what lets contribution counts include private and internal repositories. It does not grant repository access. DevTown requests no `repo`, `public_repo`, `repo:status`, `user:email`, `read:org` or any write scope. `user:email` is not needed because DevTown does not collect email.
+Why not request more: `read:user` returns profile data and, per the GraphQL reference, is what lets contribution counts include private and internal repositories. It does not grant repository access. Commitopia requests no `repo`, `public_repo`, `repo:status`, `user:email`, `read:org` or any write scope. `user:email` is not needed because Commitopia does not collect email.
 
-Why an OAuth App and not a GitHub App: GitHub recommends GitHub Apps in general, and a zero-permission GitHub App would also read public data. But the only documented route to private contribution counts is the `read:user` scope, and GitHub Apps have no scopes (their tokens are limited to app permissions). Whether a zero-permission GitHub App user token can see private counts is unverified (V-1). The `GitHubGateway` port hides the difference. If V-1 shows a GitHub App with no permissions gives everything DevTown needs, switching is a configuration change plus the login URL. Decision D-9.
+Why an OAuth App and not a GitHub App: GitHub recommends GitHub Apps in general, and a zero-permission GitHub App would also read public data. But the only documented route to private contribution counts is the `read:user` scope, and GitHub Apps have no scopes (their tokens are limited to app permissions). Whether a zero-permission GitHub App user token can see private counts is unverified (V-1). The `GitHubGateway` port hides the difference. If V-1 shows a GitHub App with no permissions gives everything Commitopia needs, switching is a configuration change plus the login URL. Decision D-9.
 
 ### Flow
 
 ```
-Browser                    DevTown API                          GitHub
+Browser                    Commitopia API                          GitHub
   | GET /auth/github/start?returnTo&includePrivateCounts
   |------------------------>| state = 32 random bytes; verifier = 32 random bytes
   |                         | store AuthFlow{hash(state), enc(verifier), returnTo, expires +10m}
@@ -75,7 +75,7 @@ Rules:
 - `redirect_uri` is fixed in config, never taken from the request. `returnTo` is a validated relative path.
 - The client secret and tokens never reach the browser, logs or error messages. Token exchange uses a server-side `fetch`; the response is never logged.
 - Granted scopes come from the token response, stored as `grantedScopes`. If `read:user` was requested but not granted, the account runs in public-only mode and the UI says so.
-- Identity key is GitHub's numeric `databaseId`. `login` is refreshed on each sync because it can change. A GitHub account links to one DevTown user (`githubUserId` unique).
+- Identity key is GitHub's numeric `databaseId`. `login` is refreshed on each sync because it can change. A GitHub account links to one Commitopia user (`githubUserId` unique).
 - Sign-in with an existing session and a different GitHub account is refused with a clear message; linking a second GitHub account is out of scope.
 - Session fixation: a new session id is issued at callback. The previous one is revoked.
 
@@ -160,7 +160,7 @@ Filtering rules applied before anything is stored:
 | Commits to a public repo on a day | `gh:agg:commit:<repo databaseId>:<YYYY-MM-DD>` | `COMMIT` | AGGREGATE_REPO_DAY | `commitCount` |
 | Calendar day with count >= 1 | `gh:cal:active_day:<YYYY-MM-DD>` | `ACTIVE_DAY_BONUS` | AGGREGATE_DAY | 1 |
 
-Day policy: every claim belongs to the **UTC** day of the timestamp GitHub returns (`utcDayKey`). GitHub's own graph uses time zones differently for commits, PRs and issues, so a player's DevTown day can differ from the day on their profile. This is a stated limitation, not a bug. `contributionDays.date` is used as given for the active-day bonus.
+Day policy: every claim belongs to the **UTC** day of the timestamp GitHub returns (`utcDayKey`). GitHub's own graph uses time zones differently for commits, PRs and issues, so a player's Commitopia day can differ from the day on their profile. This is a stated limitation, not a bug. `contributionDays.date` is used as given for the active-day bonus.
 
 The review key is the PR node id, not the review id, because GitHub returns only the latest review per PR. A review-id key would pay again when a second review replaces the first.
 
@@ -170,7 +170,7 @@ Three layers, any one sufficient:
 
 1. **Namespaced keys** (table above). Item keys are GitHub node ids. Aggregates are `(repo, day)`. A key belongs to exactly one namespace and one granularity; a `CHECK` verifies they agree.
 2. **High-water mark.** `ContributionEvent.consumedQuantity` records units already rewarded or capped for a claim. `planClaims` pays only `observedQuantity - consumedQuantity` (floor 0). Properties proved by tests: replay pays nothing; an upward revision pays only the difference; a downward revision pays nothing and never claws back; two observations of one key in a batch merge to the larger.
-3. **Database uniqueness.** `UNIQUE (githubUserId, claimKey)`. Keyed on the GitHub numeric id, so unlinking and relinking to another DevTown account cannot re-earn.
+3. **Database uniqueness.** `UNIQUE (githubUserId, claimKey)`. Keyed on the GitHub numeric id, so unlinking and relinking to another Commitopia account cannot re-earn.
 
 ### No double reward between aggregate and event sources
 

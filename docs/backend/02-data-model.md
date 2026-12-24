@@ -64,7 +64,7 @@ ClaimTombstone (standalone)     Achievement 1-* UserAchievement
 | `BuildingCategory` lacks `SPECIAL` | `town_hall` is `'special'` in `src/contracts` | Add `SPECIAL` |
 | `PlacedBuilding.status` is a free string; `rotation` unchecked | Typos pass silently | Enum plus `CHECK` |
 | No occupancy table | Overlap protection depends only on code | `BuildingCell` |
-| `ContributionEvent`: `UNIQUE (userId, externalKey)` | A user who unlinks and relinks under another DevTown account could re-earn | `UNIQUE (githubUserId, claimKey)` |
+| `ContributionEvent`: `UNIQUE (userId, externalKey)` | A user who unlinks and relinks under another Commitopia account could re-earn | `UNIQUE (githubUserId, claimKey)` |
 | `ContributionEvent` has no notion of aggregate versus item, no revision handling | A recount (commit count 3 then 5) is either lost or double-paid | `granularity`, `observedQuantity`, `consumedQuantity` high-water mark |
 | No daily usage state | Caps would be recomputed by scanning events | `DailyContributionUsage` |
 | `ContributionSync.status` free string; no lease, window, or rate-limit fields | Cannot coalesce, retry or explain a failure | Enum, `windowFrom/To`, lease, `failureCode`, `rateLimit*` |

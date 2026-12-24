@@ -1,7 +1,9 @@
 import type { CityLoadResult, CityRepository, CitySaveResult, CityState } from '../contracts';
 import { validateCityState } from '../game-rules';
 
-export const STORAGE_KEY = 'devtown.city_state.v1';
+export const STORAGE_KEY = 'commitopia.city_state.v1';
+/** Pre-rename key (DevTown). Read once for migration; never deleted except by an explicit clear. */
+export const LEGACY_STORAGE_KEY = 'devtown.city_state.v1';
 export const CORRUPT_BACKUP_KEY_PREFIX = `${STORAGE_KEY}.corrupt_backup.`;
 
 export interface StorageLike {
@@ -56,9 +58,14 @@ export class LocalCityRepository implements CityRepository {
   load(): CityLoadResult {
     let storage: StorageLike;
     let raw: string | null;
+    let migratedFromLegacy = false;
     try {
       storage = this.getStorage();
       raw = storage.getItem(STORAGE_KEY);
+      if (raw === null) {
+        raw = storage.getItem(LEGACY_STORAGE_KEY);
+        migratedFromLegacy = raw !== null;
+      }
     } catch (err) {
       return {
         kind: 'storage_unavailable',
@@ -75,7 +82,15 @@ export class LocalCityRepository implements CityRepository {
     }
     const state = validateCityState(parsed);
     if (!state) {
-      return { kind: 'corrupt', reason: 'Saved data failed validation against the DevTown save format.', raw };
+      return { kind: 'corrupt', reason: 'Saved data failed validation against the Commitopia save format.', raw };
+    }
+    if (migratedFromLegacy) {
+      // Copy, don't move: the legacy value stays as a rollback copy. A failed copy is retried on the next load.
+      try {
+        storage.setItem(STORAGE_KEY, raw);
+      } catch {
+        // State is still returned; autosave reports write failures to the player.
+      }
     }
     return { kind: 'ok', state };
   }
@@ -107,7 +122,9 @@ export class LocalCityRepository implements CityRepository {
 
   clear(): CitySaveResult {
     try {
-      this.getStorage().removeItem(STORAGE_KEY);
+      const storage = this.getStorage();
+      storage.removeItem(STORAGE_KEY);
+      storage.removeItem(LEGACY_STORAGE_KEY);
       return { ok: true };
     } catch (err) {
       return failure(err);

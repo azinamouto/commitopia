@@ -1,4 +1,4 @@
-# DevTown Economy Workstream (Sprint 3 foundation)
+# Commitopia Economy Workstream (Sprint 3 foundation)
 
 Status: proposal and prototype. Sprint 3 is not complete. Final integration depends on the Sprint 0 to 2 gates.
 

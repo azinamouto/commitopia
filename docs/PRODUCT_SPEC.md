@@ -1,4 +1,4 @@
-# DevTown Product Specification
+# Commitopia Product Specification
 
 **Tagline:** Every contribution builds something.
 

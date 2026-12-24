@@ -91,7 +91,7 @@ enum GitHubLinkStatus {
 
 model User {
   id          String   @id @default(cuid())
-  username    String   @unique // DevTown handle; derived from GitHub login at first sign-in, then independent
+  username    String   @unique // Commitopia handle; derived from GitHub login at first sign-in, then independent
   displayName String
   avatarUrl   String?
   createdAt   DateTime @default(now())
@@ -369,7 +369,7 @@ model ContributionSync {
 model ContributionEvent {
   id               String                  @id @default(cuid())
   userId           String
-  githubUserId     BigInt // lets uniqueness survive unlink + relink to another DevTown user
+  githubUserId     BigInt // lets uniqueness survive unlink + relink to another Commitopia user
   claimKey         String
   source           ContributionSource
   granularity      ContributionGranularity

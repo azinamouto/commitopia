@@ -76,11 +76,11 @@ The target is **Sprint 7 completion**, not merely documentation or a frontend re
   Fix crashes, invalid grid selection, state inconsistencies, duplicate rewards, negative balances, invalid save restoration and broken controls discovered in the audit.  
   **Acceptance:** All P0 baseline scenarios pass; regression tests cover corrected defects.
 
-- [ ] **DT-005 — Engineering tooling and CI (P0; DT-001)**  
+- [x] **DT-005 — Engineering tooling and CI (P0; DT-001)**  
   Establish repeatable install, dev, typecheck, lint, unit test, E2E and production build scripts. Pin dependencies and runtime; configure CI with a clean install and required checks. Add repository hygiene and environment examples.  
   **Acceptance:** Clean checkout builds with documented prerequisites; CI is green; no secrets or generated dependencies committed.
 
-- [ ] **DT-006 — Documentation and alpha backlog (P0; DT-003, DT-004, DT-005)**  
+- [x] **DT-006 — Documentation and alpha backlog (P0; DT-003, DT-004, DT-005)**  
   Align root/scoped AGENTS.md, README and existing /docs. Maintain a decision log, task status and issue-to-test mapping. Validate asset provenance and flag missing licenses.  
   **Acceptance:** Docs match working code; unresolved risks and owner decisions are listed; future-agent rules are actionable.
 
@@ -488,3 +488,26 @@ See `docs/DECISION_LOG.md` "Owner decisions still needed": LICENSE and authorshi
 - Status: Blocked (gate items above). Sprint 1 not started. No remote added, nothing pushed.
 - Changed modules this phase: docs and `AGENTS.md`/`README.md` only.
 - Known limitations: demo mode, client-authoritative economy, Chromium only, 1.88 MB single chunk.
+
+## Sprint 0 conditional close (Commitopia, 2026-12-24)
+
+Product renamed to Commitopia (D-16). Ticket IDs unchanged. Evidence from branch `feature/sprint0-close-rebrand`, PR #1, commit `cfc470a`:
+
+- Local: `npm ci` clean; `npm run typecheck` exit 0 (strict); `npm test` 42/42; `npm run build` exit 0; `npm run test:e2e` 15 passed in Chromium (S01-S10 and P01-P05).
+- GitHub Actions run 51400210439 (pull_request): every step success (npm ci, typecheck, test, build, Playwright install, test:e2e).
+- Regression check against defective behavior: with `LocalCityRepository.load()` mutated to turn invalid JSON into `empty`, `npm test` failed 8 tests and E2E P01 failed. The mutation was reverted.
+- `npm run dev` (`vite --port=3000 --host=127.0.0.1`) returned HTTP 200 with the Commitopia title.
+- Secrets scan of tracked files and all history: no matches except `.env.example`.
+
+| Ticket | Status | Basis |
+|---|---|---|
+| DT-005 | **Done** [x] | Clean install, strict typecheck, tests, build, E2E and a real green GitHub Actions run. Lint is `tsc --noEmit` only: ESLint is not configured (not claimed). |
+| DT-006 | **Done, conditional** [x] | Specs re-audited (GAME_ECONOMY 18 -> 20 materials, TESTING counts, ROADMAP status); decision log, issue matrix, audit classification written. Asset provenance stays UNKNOWN where unverifiable (D-22). |
+
+| Gate requirement | Result |
+|---|---|
+| Reproducible demo, stable gameplay, CI | **Completed** |
+| Corrupt-save and storage-failure behavior in a browser | **Completed** (P01-P05) |
+| Performance on target low-spec hardware | **Deferred to Sprint 7** by owner (D-21). Not validated. |
+| LICENSE file and asset authorship | **Externally blocked** (owner). UNKNOWN assets must not ship publicly. |
+| Firefox/WebKit E2E, ESLint, actionlint | Not available; not claimed. |

@@ -1,6 +1,6 @@
 # Current Artwork Audit
 
-Scope: `src/game/pixelArt.ts` (1071 lines) and its use in `src/game/DevTownScene.ts`. Read only. Nothing was changed.
+Scope: `src/game/pixelArt.ts` (1071 lines) and its use in `src/game/CommitopiaScene.ts`. Read only. Nothing was changed.
 
 ## What exists
 

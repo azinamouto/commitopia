@@ -11,7 +11,7 @@ Inventory method: the `git ls-files` run for image, font and audio extensions ma
 | Asset | Where | Source | Author | License / usage rights | Status |
 |---|---|---|---|---|---|
 | Terrain, roads, bridge, buildings (12 types x 3 levels), decor, scaffolds, citizens | Drawn at startup onto canvases by `registerPixelArtTextures()` in `src/game/pixelArt.ts`. No image files. | Procedural code in this repo | **UNKNOWN.** The code came with the AI Studio prototype (README, thread). Whether a person or a generative model wrote it is not recorded. | **UNKNOWN.** No LICENSE file. No third-party image is embedded. | Flag: owner must confirm authorship and rights |
-| Particles, construction effects | `src/game/DevTownScene.ts` | Procedural code | UNKNOWN (as above) | UNKNOWN | Flag |
+| Particles, construction effects | `src/game/CommitopiaScene.ts` | Procedural code | UNKNOWN (as above) | UNKNOWN | Flag |
 | Sound effects | `src/game/sound.ts` | Web Audio oscillators synthesized at runtime. No audio files. | UNKNOWN (as above) | UNKNOWN | Flag |
 | Icons | `lucide-react` `^0.546.0`, imported in 6 component files | npm package | Lucide Contributors; portions Cole Bemis (Feather) | ISC. Read from `node_modules/lucide-react/package.json` (`"license": "ISC"`) and its `LICENSE` file | Known |
 | Fonts: DM Sans, JetBrains Mono, Pixelify Sans | `index.html` link to `fonts.googleapis.com`; `src/index.css` | Google Fonts CDN, loaded at runtime | UNKNOWN in repo | **UNKNOWN in repo.** Each family's license was not checked in Phase 6. Check each family's page before release. | Flag. Also a runtime third-party request (IP disclosed to Google). Self-hosting is an owner decision. |
@@ -26,7 +26,7 @@ Library code (not art, for completeness): `phaser` MIT (Richard Davey, Phaser St
 
 | Asset | Files | Source and author | License | Status |
 |---|---|---|---|---|
-| Atlases: terrain, nature, buildings | `assets/next/atlases/{terrain,nature,buildings}.{png,json}`, `assets/next/manifest.json`, `assets/next/generated/spriteMeta.ts` | Deterministic code in `tools/asset-pipeline`, palette in `palette.ts`. `src/game/pixelArt.ts` was read for palette and projection only. Per `tools/asset-pipeline/src/provenance.ts`: no third-party image, font, texture, model or generative-AI output. | "Original work for the DevTown project. Rights holder: ALZA.Net IT Solutions (to be confirmed...)." **Unconfirmed.** | Flag. Groups: terrain-ground, terrain-transition, infrastructure, vegetation, buildings |
+| Atlases: terrain, nature, buildings | `assets/next/atlases/{terrain,nature,buildings}.{png,json}`, `assets/next/manifest.json`, `assets/next/generated/spriteMeta.ts` | Deterministic code in `tools/asset-pipeline`, palette in `palette.ts`. `src/game/pixelArt.ts` was read for palette and projection only. Per `tools/asset-pipeline/src/provenance.ts`: no third-party image, font, texture, model or generative-AI output. | "Original work for the Commitopia project. Rights holder: ALZA.Net IT Solutions (to be confirmed...)." **Unconfirmed.** | Flag. Groups: terrain-ground, terrain-transition, infrastructure, vegetation, buildings |
 | Autotile logic | `assets/next/autotile.ts`, `types.ts` | Same pipeline | Same | Flag |
 | Sheets and previews | `docs/art/sheets/*.png`, `docs/art/previews/*.png` | Rendered from the above | Same | Flag |
 | Art preview page | `prototypes/art-preview/` | Same pipeline output | Same | Flag |
@@ -43,7 +43,7 @@ I did not re-run `tools/asset-pipeline` or its `verify.ts` in Phase 6, so the cl
 
 ## D. Open items for the owner
 1. Confirm copyright holder and license; add a `LICENSE` file.
-2. Confirm authorship of `src/game/pixelArt.ts`, `DevTownScene.ts` effects and `sound.ts` (AI Studio origin).
+2. Confirm authorship of `src/game/pixelArt.ts`, `CommitopiaScene.ts` effects and `sound.ts` (AI Studio origin).
 3. Check licenses of the three Google Fonts families, and decide on self-hosting.
 4. Decide when `assets/next/` replaces the runtime art (DT-201 to DT-203). New or commissioned art needs its own group in `tools/asset-pipeline/src/provenance.ts` first.
 5. Public product name and asset clearance (DT-705).

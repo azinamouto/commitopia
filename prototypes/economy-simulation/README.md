@@ -1,6 +1,6 @@
 # Economy Simulation Prototype
 
-Isolated, deterministic simulation of the DevTown economy. Not wired into the game. It adds no dependency and no package script.
+Isolated, deterministic simulation of the Commitopia economy. Not wired into the game. It adds no dependency and no package script.
 
 ## Run
 
